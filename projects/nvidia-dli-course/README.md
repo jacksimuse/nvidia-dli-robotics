@@ -44,6 +44,7 @@ python3 /workspaces/isaac_ros-dev/mask_counter.py --ros-args -p use_sim_time:=tr
 ## 진행 현황
 | 날짜 | 내용 | 상태 |
 |---|---|---|
+| 2026-11-30 | 5-3 Action Graph 분석, 코드로 재생성하는 `src/build_cmdvel_graph.py` ([로그](../../logs/2026/11/2026-11-30_action-graph-as-code.md)) | ✅ 원본과 차이 0건 |
 | 2026-12-01 | Day05–06 강의 자료 정리, mask_counter 사람 수 기반 속도 제어 ([로그](../../logs/2026/12/2026-12-01_people-speed-control-and-lecture-notes.md)) | ✅ 가짜 마스크로 확인, 실제 UNet 연동은 미확인 |
 
 ---
