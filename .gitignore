@@ -70,10 +70,9 @@ docs/
 labs/
 INDEX.md
 
-# ── 로컬 전용: 아직 내용이 없는 폴더 (내용이 생기면 이 줄을 지우고 올림) ──
-projects/isaac-sim-franka-pick-place/
-projects/unity-digital-twin/
-projects/robot-arm-comparison/
+# ── 로컬 전용: 과정 외 내용 · 작업 로그 (이 저장소는 DLI 로보틱스 과정 전용) ──
+projects/
 capstone/
 roadmap/
-logs/2026/12/2026-12-01_github-repo-setup.md
+logs/
+course/
