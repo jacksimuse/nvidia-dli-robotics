@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  simple_robot.usd (/World/SimpleRobot) 를 URDF로 옮긴 것.
+  - 단위: m, kg, rad
+  - base_link 원점 = USD의 Cube(몸체) 중심. USD에서는 로봇이 z=0.4 에 놓여 있음.
+  - 질량은 set_mass.py 값 사용 (USD 파일 자체에는 MassAPI 없음 -> 기본 밀도 1000kg/m^3 로 계산됨)
+  - 관성은 균일 밀도 박스/원기둥 공식으로 계산
+-->
+<robot name="simplerobot">
+
+   <material name="gray">  <color rgba="0.6 0.6 0.6 1"/> </material>
+   <material name="black"> <color rgba="0.1 0.1 0.1 1"/> </material>
+   <material name="blue">  <color rgba="0.2 0.4 0.9 1"/> </material>
+
+   <!-- ===== 몸체: USD Cube, scale (2, 1, 0.5) ===== -->
+   <link name="base_link">
+      <visual>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <geometry> <box size="2.0 1.0 0.5"/> </geometry>
+         <material name="gray"/>
+      </visual>
+      <collision>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <geometry> <box size="2.0 1.0 0.5"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <mass value="40.0"/>
+         <!-- m/12*(y^2+z^2), m/12*(x^2+z^2), m/12*(x^2+y^2) -->
+         <inertia ixx="4.166667" ixy="0" ixz="0" iyy="14.166667" iyz="0" izz="16.666667"/>
+      </inertial>
+   </link>
+
+   <!-- ===== 바퀴 4개: USD Cylinder r=0.5*0.75=0.375, h=1*0.25=0.25, X축 90도 회전 -> 축이 Y ===== -->
+   <!-- 원기둥 관성: Iyy(회전축)=m*r^2/2, Ixx=Izz=m*(3r^2+h^2)/12 -->
+   <link name="front_left_wheel_link">
+      <visual>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+         <material name="black"/>
+      </visual>
+      <collision>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <mass value="3.0"/>
+         <inertia ixx="0.121094" ixy="0" ixz="0" iyy="0.210938" iyz="0" izz="0.121094"/>
+      </inertial>
+   </link>
+
+   <link name="front_right_wheel_link">
+      <visual>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+         <material name="black"/>
+      </visual>
+      <collision>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <mass value="3.0"/>
+         <inertia ixx="0.121094" ixy="0" ixz="0" iyy="0.210938" iyz="0" izz="0.121094"/>
+      </inertial>
+   </link>
+
+   <link name="rear_left_wheel_link">
+      <visual>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+         <material name="black"/>
+      </visual>
+      <collision>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <mass value="3.0"/>
+         <inertia ixx="0.121094" ixy="0" ixz="0" iyy="0.210938" iyz="0" izz="0.121094"/>
+      </inertial>
+   </link>
+
+   <link name="rear_right_wheel_link">
+      <visual>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+         <material name="black"/>
+      </visual>
+      <collision>
+         <origin rpy="1.5707963 0 0" xyz="0 0 0"/>
+         <geometry> <cylinder length="0.25" radius="0.375"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <mass value="3.0"/>
+         <inertia ixx="0.121094" ixy="0" ixz="0" iyy="0.210938" iyz="0" izz="0.121094"/>
+      </inertial>
+   </link>
+
+   <!-- ===== 전면 센서 마운트: USD Front_Sensor/Sensor_Mount, 0.1m 큐브 ===== -->
+   <link name="sensor_mount_link">
+      <visual>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <geometry> <box size="0.1 0.1 0.1"/> </geometry>
+         <material name="blue"/>
+      </visual>
+      <collision>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <geometry> <box size="0.1 0.1 0.1"/> </geometry>
+      </collision>
+      <inertial>
+         <origin rpy="0 0 0" xyz="0 0 0"/>
+         <!-- USD 기본 밀도로 계산되는 값(0.001 m^3 * 1000) -->
+         <mass value="1.0"/>
+         <inertia ixx="0.001667" ixy="0" ixz="0" iyy="0.001667" iyz="0" izz="0.001667"/>
+      </inertial>
+   </link>
+
+   <!-- 센서 프레임 (형상/질량 없음). X 전방, Z 위 -->
+   <link name="camera_link"/>
+   <link name="lidar_link"/>
+
+   <!-- ===== 조인트 ===== -->
+   <!-- USD: Front_*_joint 는 드라이브 없음(자유 회전),
+        Rear_*_joint 는 PhysicsDriveAPI:angular (damping 10000, targetVelocity -50 deg/s) = 후륜 구동.
+        URDF에는 드라이브 개념이 없으므로 임포트 후 Isaac Sim에서 다시 설정해야 함.
+        여기서는 +Y 축 기준 양(+)의 회전 = 로봇이 +X(전방)로 전진. -->
+   <joint name="front_left_joint" type="continuous">
+      <origin rpy="0 0 0" xyz="0.5 0.75 0"/>
+      <axis xyz="0 1 0"/>
+      <parent link="base_link"/>
+      <child link="front_left_wheel_link"/>
+   </joint>
+
+   <joint name="front_right_joint" type="continuous">
+      <origin rpy="0 0 0" xyz="0.5 -0.75 0"/>
+      <axis xyz="0 1 0"/>
+      <parent link="base_link"/>
+      <child link="front_right_wheel_link"/>
+   </joint>
+
+   <joint name="rear_left_joint" type="continuous">
+      <origin rpy="0 0 0" xyz="-0.5 0.75 0"/>
+      <axis xyz="0 1 0"/>
+      <parent link="base_link"/>
+      <child link="rear_left_wheel_link"/>
+   </joint>
+
+   <joint name="rear_right_joint" type="continuous">
+      <origin rpy="0 0 0" xyz="-0.5 -0.75 0"/>
+      <axis xyz="0 1 0"/>
+      <parent link="base_link"/>
+      <child link="rear_right_wheel_link"/>
+   </joint>
+
+   <!-- USD FixedJoint localPos0 = (0.45, 0, 0.6) in Cube 좌표 * scale(2,1,0.5) = (0.9, 0, 0.3) -->
+   <joint name="sensor_mount_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0.9 0 0.3"/>
+      <parent link="base_link"/>
+      <child link="sensor_mount_link"/>
+   </joint>
+
+   <!-- USD Robot_Camera translate (0.5,0,0) * Sensor_Mount scale 0.1 = 0.05 m (마운트 앞면) -->
+   <joint name="camera_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0.05 0 0"/>
+      <parent link="sensor_mount_link"/>
+      <child link="camera_link"/>
+   </joint>
+
+   <!-- USD Lidar translate (0, 0, 0.1) in Front_Sensor -->
+   <joint name="lidar_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="0 0 0.1"/>
+      <parent link="sensor_mount_link"/>
+      <child link="lidar_link"/>
+   </joint>
+
+</robot>

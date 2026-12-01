@@ -1,0 +1,320 @@
+{
+ "obstacles": [
+  {
+   "name": "L01_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    0.0,
+    -2.004
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L02_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    2.053,
+    -1.968
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L03_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    3.502,
+    -1.177
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L04_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    4.273,
+    -0.073
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L05_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    4.628,
+    1.577
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L06_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    4.186,
+    3.204
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L07_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    3.054,
+    4.452
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L08_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    1.479,
+    5.051
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L09_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    -0.197,
+    5.291
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L10_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    -1.607,
+    6.214
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L11_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    -2.445,
+    7.677
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L12_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    -2.527,
+    9.36
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L13_Cylinder",
+   "side": "left",
+   "type": "Cylinder",
+   "xy": [
+    -1.836,
+    10.898
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "L14_Cone",
+   "side": "left",
+   "type": "Cone",
+   "xy": [
+    -0.523,
+    11.954
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R01_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    7.051,
+    -2.004
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R02_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    9.104,
+    -1.968
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R03_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    10.553,
+    -1.177
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R04_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    11.324,
+    -0.073
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R05_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    11.679,
+    1.577
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R06_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    11.237,
+    3.204
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R07_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    10.105,
+    4.452
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R08_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    8.53,
+    5.051
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R09_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    6.854,
+    5.291
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R10_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    5.444,
+    6.214
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R11_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    4.606,
+    7.677
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R12_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    4.524,
+    9.36
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R13_Cylinder",
+   "side": "right",
+   "type": "Cylinder",
+   "xy": [
+    5.215,
+    10.898
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  },
+  {
+   "name": "R14_Cone",
+   "side": "right",
+   "type": "Cone",
+   "xy": [
+    6.528,
+    11.954
+   ],
+   "radius": 0.5,
+   "height": 1.0
+  }
+ ],
+ "goal": [
+  2.525,
+  14.522
+ ],
+ "start_line": [
+  5.66,
+  -1.6
+ ]
+}
