@@ -16,7 +16,7 @@ related: []
 
 ## 한 일
 1. Isaac Sim 브리지(`~/nvidia_dli/claude_bridge/isaac_exec.py`)로 실행 중인 장면의 `/World/ActionGraph` 노드 · 연결 · 입력값 · 그래프 설정을 읽어 분석.
-2. 같은 그래프를 `og.Controller.edit()` 한 번으로 만드는 스크립트 작성 → [`src/build_cmdvel_graph.py`](../../../projects/nvidia-dli-course/src/build_cmdvel_graph.py) (원본 위치 `~/nvidia_dli/work/day05/build_cmdvel_graph.py`).
+2. 같은 그래프를 `og.Controller.edit()` 한 번으로 만드는 스크립트 작성 → [`src/build_cmdvel_graph.py`](../../../projects/nvidia-dli-course/src/day05/build_cmdvel_graph.py) (원본 위치 `~/nvidia_dli/work/day05/build_cmdvel_graph.py`).
 3. 스크립트로 `/World/ActionGraph_verify` 사본을 만들어 원본과 비교한 뒤 사본 삭제.
 
 ## 결과
@@ -45,7 +45,7 @@ related: []
 ## 바뀐 파일
 | 파일 | 변경 내용 |
 |---|---|
-| `projects/nvidia-dli-course/src/build_cmdvel_graph.py` | Action Graph 생성 스크립트 (2026-12-01 에 저장소로 복사) |
+| `projects/nvidia-dli-course/src/day05/build_cmdvel_graph.py` | Action Graph 생성 스크립트 (2026-12-01 에 저장소로 복사) |
 | (저장소 밖) `~/nvidia_dli/work/day05/build_cmdvel_graph.py` | 원본 |
 
 ## 다음 할 일

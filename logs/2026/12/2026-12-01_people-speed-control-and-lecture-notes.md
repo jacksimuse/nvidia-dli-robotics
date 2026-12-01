@@ -17,7 +17,7 @@ related: [TS-001]
 ## 한 일
 1. Isaac Sim 브리지(`~/nvidia_dli/claude_bridge`, 127.0.0.1:8226)로 장면 확인 — `carter_warehouse_apriltags_worker.usd`, `/World/Nova_Carter_ROS/differential_drive` 그래프가 `/cmd_vel` 구독, `maxLinearSpeed=1.0`.
 2. 컨테이너에서 토픽이 안 받아지는 문제 → `FASTDDS_BUILTIN_TRANSPORTS=UDPv4` 로 해결 ([TS-001](../../../troubleshooting/TS-001_container-fastdds-shm.md)).
-3. `mask_counter.py` 수정 ([`src/mask_counter.py`](../../../projects/nvidia-dli-course/src/mask_counter.py)):
+3. `mask_counter.py` 수정 ([`src/mask_counter.py`](../../../projects/nvidia-dli-course/src/day06/mask_counter.py)):
    - 사람 픽셀(클래스 1)의 연결 성분(`cv2.connectedComponentsWithStats`)을 세어 사람 수로 사용, 화면 0.2% 미만 덩어리는 잡음으로 버림.
    - 속도표 `speeds=[0.5, 0.3, 0.15, 0.0]` (0명 · 1명 · 2명 · 3명 이상, m/s).
    - 사람 픽셀이 15% 넘으면 가깝다고 보고 정지 (`near_ratio`).
@@ -53,7 +53,7 @@ python3 /workspaces/isaac_ros-dev/mask_counter.py --ros-args -p use_sim_time:=tr
 | 파일 | 변경 내용 |
 |---|---|
 | `projects/nvidia-dli-course/README.md` | 새 프로젝트, Day05–06 강의 노트 · 활용법 |
-| `projects/nvidia-dli-course/src/mask_counter.py` | 사람 수 기반 `/cmd_vel` 속도 제어 노드 |
+| `projects/nvidia-dli-course/src/day06/mask_counter.py` | 사람 수 기반 `/cmd_vel` 속도 제어 노드 |
 | `troubleshooting/TS-001_container-fastdds-shm.md` | 컨테이너 FastDDS 공유메모리 문제 |
 | (저장소 밖) `~/nvidia_dli/isaac_ros-dev/mask_counter.py` | 위 src 와 같은 코드 (컨테이너 실행용) |
 | (저장소 밖) `~/nvidia_dli/lectures/` | 강의 자료 정리 |

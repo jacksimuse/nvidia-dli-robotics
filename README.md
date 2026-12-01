@@ -1,31 +1,31 @@
-# Physical AI Lab
+# 🤖 Physical AI Lab
 
-로봇 제어(ROS2 · MoveIt2 · Nav2) 직무를 목표로 진행하는 **Physical AI 학습·프로젝트 기록 저장소**입니다.
-시뮬레이션(Isaac Sim · Unity 디지털트윈)부터 캡스톤 로봇 DEUX 실물 제어까지의 과정, 실험의 성공·실패, 문제 해결 기록을 모두 남깁니다.
+로봇 제어(ROS 2 · MoveIt 2 · Nav2) 직무를 목표로 하는 **Physical AI 학습 기록**입니다.
+지금은 NVIDIA DLI 로보틱스 과정(Isaac Sim 5.1 · ROS 2 Jazzy)을 들으며 배운 내용과 직접 확장한 실습을 정리하고 있습니다.
 
-## 한눈에 보기
+## 📘 수업 정리 — NVIDIA DLI 로보틱스 과정
+
+**👉 [전체 지도 보기](course/README.md)**
+
+| 일차 | 주제 | 내가 만든 것 |
+|:---:|---|---|
+| [01](course/day01.md) | 자율로봇 전체 그림 · 차동구동 · PID · A* | 강의 실습 실행 |
+| [02](course/day02.md) | 첫 로봇 조립 · OmniGraph 조종 · ROS 2 센서 | 🌕 달 탐사 로버 게임, 주행 튜닝 (선회 5°/s → 60°/s) |
+| [03](course/day03.md) | URDF 로봇 가져오기 · ROS 2 · RViz | 🏁 S자 코스 자율주행 1.6 m/s · 충돌 0 |
+| [04](course/day04.md) | 통합 미션 — 로봇 + 물체 + 장면 | 🦾 UR10e 머그컵 픽앤플레이스 3/3 |
+| [05](course/day05.md) | SIL · HIL 개념 · `/cmd_vel` 로 구동 | ⚙️ Action Graph 를 코드로 재생성 |
+| [06](course/day06.md) | Isaac ROS 영상 분할 (UNet · TensorRT) | 🚶 사람 수 → 속도 제어 노드 |
+
+## 📂 폴더
 
 | 폴더 | 담는 것 |
 |---|---|
-| [`projects/`](projects/) | 프로젝트별 README · 실험 기록(`experiments/EXP-번호`) · 작은 코드 |
-| [`logs/`](logs/) | 작업 세션 로그 (날짜별) — Claude Code `/log` 로 생성 |
-| [`troubleshooting/`](troubleshooting/) | 문제 해결 기록 (`TS-번호`) — 에러 원문으로 검색 가능 |
-| [`docs/concepts/`](docs/concepts/) | 이론 개념 노트 (회전행렬, 기구학 …) |
-| [`docs/parts/`](docs/parts/) | 부품 카드 (모터·감속기·센서·그리퍼 …, 그림 포함) |
-| [`labs/`](labs/) | 개념 노트와 짝을 이루는 실습 페이지(HTML) — GitHub Pages로 공개 |
-| [`capstone/`](capstone/) | 캡스톤 디자인 주간 정복 주제 기록 |
-| [`roadmap/`](roadmap/) | 로봇 제어 역량 보강 로드맵 |
-| [`INDEX.md`](INDEX.md) | 전체 목차 (자동 생성) |
+| [`course/`](course/) | 일차별 수업 노트 (개념 · 다이어그램 · 함정 · 확장 실습 결과) |
+| [`projects/nvidia-dli-course/src/`](projects/nvidia-dli-course/) | 일차별 실습 코드 |
+| [`troubleshooting/`](troubleshooting/) | 문제 해결 기록 (`TS-번호`) — 에러 원문으로 검색 |
+| [`logs/`](logs/) | 날짜별 작업 로그 · 데일리 |
 
-## 프로젝트
-
-| 프로젝트 | 상태 | 요약 | 코드 위치 |
-|---|---|---|---|
-| [Isaac Sim Franka 픽앤플레이스](projects/isaac-sim-franka-pick-place/) | 진행 중 | MCP(Model Context Protocol)로 Isaac Sim을 제어해 Franka Panda 픽앤플레이스, 성공·실패 실험 기록 | 이 저장소 `src/` |
-| [Unity 물류 라인 디지털트윈](projects/unity-digital-twin/) | 진행 중 | Unity + ROS2(WSL) 연동 물류 라인 트윈 (AMR · SCARA · UR20 · DEUX) | 별도 저장소 (README 참고) |
-| [로봇팔 3종 픽앤플레이스 비교](projects/robot-arm-comparison/) | 진행 중 | Franka · UR5e · Kinova Gen3 최적 동선·끝점 좌표 비교 | 팀 저장소 `Zero-Iron-J/pickNplace` |
-
-## 최근 기록
+## 🕒 최근 기록
 
 <!-- INDEX:START -->
 
@@ -33,17 +33,13 @@
 |---|---|---|---|---|
 | 2026-12-01 | ✅ | 문제 해결 | [TS-001 · 컨테이너에서 호스트 Isaac Sim ROS 2 토픽 안 보임 — FastDDS 공유메모리](troubleshooting/TS-001_container-fastdds-shm.md) | nvidia-dli-course |
 | 2026-12-01 | ✅ | 작업 로그 | [mask_counter 사람 수 기반 속도 제어 · DLI Day05–06 강의 자료 정리](logs/2026/12/2026-12-01_people-speed-control-and-lecture-notes.md) | nvidia-dli-course |
-| 2026-12-01 | ✅ | 작업 로그 | [GitHub 기록 저장소 구성](logs/2026/12/2026-12-01_github-repo-setup.md) | general |
 | 2026-12-01 | ✅ | 작업 로그 | [2026-12-01 데일리](logs/2026/12/2026-12-01_daily.md) | general |
 | 2026-11-30 | ✅ | 작업 로그 | [2026-11-30 데일리](logs/2026/11/2026-11-30_daily.md) | general |
 | 2026-11-30 | ✅ | 작업 로그 | [Action Graph 분석과 코드로 다시 만들기 (cmd_vel → Nova Carter)](logs/2026/11/2026-11-30_action-graph-as-code.md) | nvidia-dli-course |
 
-진행 중·막힌 항목 **0개** — 전체 목록은 [INDEX.md](INDEX.md)
+진행 중·막힌 항목 **0개** — 수업 정리는 [course/](course/README.md)
 
 <!-- INDEX:END -->
 
-## 기록 방법
-
-- 규칙: [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md)
-- 처음 설정·업로드: [`SETUP.md`](SETUP.md)
-- Claude Code 명령: `/log` `/exp` `/trouble` `/concept` `/part` `/weekly` `/migrate` `/ship`
+> **표시 규칙** ✅ 직접 실행해서 확인 · ⚠️ 코드만 작성했거나 아직 확인 못 함
+> 강의 원본(PDF · 슬라이드 · 강사 배포 코드)은 저작권이 PinkLAB 에 있어 올리지 않습니다.
