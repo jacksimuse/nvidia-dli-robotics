@@ -33,3 +33,10 @@
 1. `python3 scripts/build_index.py` — `INDEX.md`, README 최근 기록 갱신
 2. `python3 scripts/check_docs.py` — 규칙 검사 (오류 0개여야 함)
 3. 커밋·푸시는 사용자가 `/ship`을 실행했을 때만, 사용자 확인 후에 한다.
+
+## 하루 마무리 · 노션
+- 노션은 **최재훈님의 워크스페이스**만 쓴다. `notion-get-self` 이름이 `config/notion.json` 의 `workspace_name` 과 다르면 노션 작업을 하지 않는다 (회사 공용 워크스페이스 사용 금지).
+- 원본은 GitHub 저장소다. 노션 `📚 학습 기록` 은 문서 1개 = 1행 (키: `GitHub 경로`), 본문은 요약 + 링크만.
+- claude.ai 대화에서 정리된 내용은 노션 `📥 반영 대기` 로 들어온다 → `/daily` 에서 문서로 옮기고 `✅ 반영됨` 으로 바꾼다.
+- 평일 하루 끝에 `/daily` (세션 수집 → 빠진 기록 채우기 → 데일리 로그 → 검사·커밋·푸시 → 노션 반영). 처음이거나 며칠 밀렸으면 `/notion-sync`.
+- Claude Code 대화 원문(`~/.claude/projects/*.jsonl`)은 저장소에 올리지 않는다. `scripts/collect_sessions.py` 요약만 쓴다.

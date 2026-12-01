@@ -18,7 +18,8 @@
       "Bash(python3 scripts/check_docs.py:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
-      "Bash(git log:*)"
+      "Bash(git log:*)",
+      "Bash(python3 scripts/collect_sessions.py:*)"
     ],
     "ask": [
       "Bash(git commit:*)",
