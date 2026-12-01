@@ -89,7 +89,7 @@ def build():
     recent = [(r, m) for r, m in docs if m["type"] != "project"][:10]
     block = [START, ""]
     block += [HEAD] + [row(r, m) for r, m in recent] if recent else ["아직 기록이 없습니다."]
-    block += ["", f"진행 중·막힌 항목 **{len(open_docs)}개** — 전체 목록은 [INDEX.md](INDEX.md)", "", END]
+    block += ["", f"진행 중·막힌 항목 **{len(open_docs)}개** — 수업 정리는 [course/](course/README.md)", "", END]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if START in readme and END in readme:
         pre, rest = readme.split(START, 1)

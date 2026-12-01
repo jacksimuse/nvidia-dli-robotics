@@ -10,7 +10,7 @@ import subprocess
 import sys
 from urllib.parse import unquote
 
-from frontmatter import ROOT, SKIP_DIRS, iter_docs, parse
+from frontmatter import ROOT, SKIP_DIRS, _git_ignored, iter_docs, parse
 
 RULES = {
     "log": ({"done", "wip", "blocked"}, r"logs/\d{4}/\d{2}/\d{4}-\d{2}-\d{2}_[a-z0-9-]+\.md"),
@@ -89,8 +89,12 @@ def check_docs():
             seen_ids[key] = rel
         check_links(rel, path)
 
-    for p in ROOT.rglob("*.md"):
+    all_md = list(ROOT.rglob("*.md"))
+    ignored = _git_ignored([q.relative_to(ROOT).as_posix() for q in all_md])
+    for p in all_md:
         rel = p.relative_to(ROOT).as_posix()
+        if rel in ignored:
+            continue
         if rel.startswith(MANAGED) and p.name != "README.md" and rel not in with_meta:
             errors.append(f"{rel}: frontmatter 없음 — scripts/new_doc.py 로 만들어야 함")
 
