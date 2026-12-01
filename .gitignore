@@ -1,0 +1,57 @@
+# ── 임시 수집 폴더 (이관 전 원본) ──
+_inbox/
+
+# ── 비밀 정보 ──
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# ── Claude Code 개인 설정 ──
+.claude/settings.local.json
+
+# ── Python ──
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ── ROS2 (colcon) ──
+build/
+install/
+log/
+rosbag2_*/
+*.db3
+
+# ── Unity (혹시 작은 Unity 예제를 넣을 때) ──
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+# 주의: Unity의 Logs/ 는 여기서 무시하지 않음 (기록 폴더 logs/ 와 이름이 겹침)
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+
+# ── Isaac Sim / Omniverse ──
+.cache/
+*.usd.bak
+kit/logs/
+
+# ── 데이터셋 · 대용량 결과 (링크로 남기기) ──
+datasets/
+checkpoints/
+*.ckpt
+*.pt
+*.onnx
+
+# ── OS · 에디터 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
