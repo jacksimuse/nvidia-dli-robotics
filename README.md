@@ -35,6 +35,8 @@
 | 2026-12-01 | ✅ | 작업 로그 | [mask_counter 사람 수 기반 속도 제어 · DLI Day05–06 강의 자료 정리](logs/2026/12/2026-12-01_people-speed-control-and-lecture-notes.md) | nvidia-dli-course |
 | 2026-12-01 | ✅ | 작업 로그 | [GitHub 기록 저장소 구성](logs/2026/12/2026-12-01_github-repo-setup.md) | general |
 | 2026-12-01 | ✅ | 작업 로그 | [2026-12-01 데일리](logs/2026/12/2026-12-01_daily.md) | general |
+| 2026-11-30 | ✅ | 작업 로그 | [2026-11-30 데일리](logs/2026/11/2026-11-30_daily.md) | general |
+| 2026-11-30 | ✅ | 작업 로그 | [Action Graph 분석과 코드로 다시 만들기 (cmd_vel → Nova Carter)](logs/2026/11/2026-11-30_action-graph-as-code.md) | nvidia-dli-course |
 
 진행 중·막힌 항목 **0개** — 전체 목록은 [INDEX.md](INDEX.md)
 
