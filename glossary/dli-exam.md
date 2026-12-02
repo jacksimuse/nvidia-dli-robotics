@@ -31,6 +31,7 @@ flowchart LR
 | — | Ingesting Robot Assets | 03 |
 | S-OV-31 | Developing Robots With SIL in Isaac Sim (L1~L8) | 05 · 06 |
 | S-OV-32 | Leveraging ROS 2 and HIL in Isaac Sim (L1~L4) | 05 · 07 |
+| S-OV-30 | Synthetic Data Generation for Perception Model Training in Isaac Sim (L1~L5) | 07 |
 
 > 공식 본문은 Isaac Sim 4.5 · Ubuntu 22.04 · Humble 기준입니다. 퀴즈는 공식 본문 기준이라 **이름이 바뀐 메뉴 · import 경로**를 양쪽 다 알아 두세요 (아래 4절).
 
@@ -178,6 +179,58 @@ CUDA 13 · TensorRT 10 등이 Isaac Lab(PyTorch) 등과 섞이지 않게 (공식
 분할 노드 · 엔진은 그대로, **입력 토픽만** rosbag → Isaac Sim 카메라로 바뀜. 실제 로봇도 같은 토픽 이름이면 그대로 동작.
 </details>
 
+### Day 07 · HIL · 합성 데이터 (S-OV-32 L3~L4 · S-OV-30 L1~L5)
+
+<details><summary>HIL 에서 처음 드러나는 문제 세 가지는?</summary>
+
+메모리 부족 · 처리 속도가 카메라를 못 따라감 · 네트워크 전송 지연.
+</details>
+
+<details><summary>HIL 실습에서 두 PC 를 무엇으로, 어떻게 연결하나?</summary>
+
+**유선 LAN** (큰 데이터 · 실시간성 · 안정성), 같은 공유기, 고정 IP, 같은 `ROS_DOMAIN_ID`. Isaac ROS 컨테이너는 `--network host` 라 바로 통신.
+</details>
+
+<details><summary>Jetson 의 자원 상태를 ROS 2 로 보는 방법은? (공식)</summary>
+
+jetson-stats(jtop) · Isaac ROS Jetson Stats → `/diagnostics` → rqt Diagnostics Viewer. 처리 속도는 `ros2 topic hz`.
+</details>
+
+<details><summary>CPU 를 0.5코어로 줄여도 UNet 이 거의 그대로인 이유는?</summary>
+
+NITROS 로 영상을 GPU 메모리에 둔 채 TensorRT 로 GPU 에서 계산 → CPU 를 거의 안 씀. 병목은 GPU.
+</details>
+
+<details><summary>합성 데이터(SDG)의 장점은?</summary>
+
+시뮬레이터가 물체 위치를 알아 **레이블이 자동 · 정확**, 원하는 양과 상황(드물고 위험한 장면), 비용 · 시간 절약.
+</details>
+
+<details><summary>도메인 랜덤화로 바꾸는 네 가지는? (공식)</summary>
+
+물체(자세 · 크기 · 질감 · 색) · 조명(세기 · 시간대 · 채도) · 배경(그림 · 질감) · 질감과 색.
+</details>
+
+<details><summary>도메인 갭의 두 종류와 줄이는 방법은?</summary>
+
+외관 차이 → 더 사실적인 렌더링, 내용 차이 → 더 다양한 장면(방해물). 도메인 랜덤화는 둘 다 줄임. 실제 사진을 조금 섞는 것도 방법.
+</details>
+
+<details><summary>Replicator 로 데이터를 만드는 세 단계는?</summary>
+
+① 장면 · 물체 (`semantics` 로 레이블 지정) ② `rep.trigger.on_frame` 안에서 프레임마다 랜덤화 ③ Writer(KittiWriter 등) + render product 로 기록.
+</details>
+
+<details><summary>mAP50 이란?</summary>
+
+예측 상자와 정답 상자가 50% 이상 겹치면 맞은 것으로 칠 때의 평균 정밀도 — 물체 탐지의 대표 점수. (공식 예시 모델 mAP 78%)
+</details>
+
+<details><summary>합성 데이터만으로 학습한 모델을 실제 사진에서 확인할 때 주의할 점은?</summary>
+
+정답 상자가 없으면 mAP 를 못 냄 → 눈으로 확인. **상자를 많이 찾았다 = 좋다가 아님** (오탐). 두 모델 비교는 **같은 검증셋**으로.
+</details>
+
 ---
 
 ## 3. OpenUSD 자격시험 (NCP-OUSD)
@@ -258,6 +311,7 @@ flowchart LR
 | 그래프 값이 저장 후 사라짐 | 실행 중 그래프에만 쓰고 USD 속성(레이어)에 안 씀 | 02 |
 | 로봇이 1000 kg | MassAPI 없음 → 밀도 기본값 | 02 |
 | 창고를 넣을 World 가 없음 | Default Prim 미지정 | 04 |
+| 팔레트잭이 100배 크게 나옴 | cm 단위 에셋 (`metersPerUnit` 0.01) → `scale=0.01` | 07 |
 | `missing xformstack reset when child of another enabled rigid body` | 강체 Prim 아래 강체 Prim (계층 설계 오류) | 04 |
 
 ### 공부 자료

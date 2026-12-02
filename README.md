@@ -30,7 +30,7 @@ flowchart LR
 | | [04](01-robotics-foundations/day04-integration-mission/) | 🎯 통합 미션 — 로봇 + 물체 + 장면 | 🦾 UR10e 머그컵 픽앤플레이스 3/3 | ✅ |
 | [**DLI 2** · SIL · HIL](02-sil-hil/) | [05](02-sil-hil/day05-sil-hil-ros2/) | SIL · HIL 개념 · `/cmd_vel` 로 구동 | ⚙️ Action Graph 를 코드로 재생성 | ✅ |
 | | [06](02-sil-hil/day06-isaac-ros-segmentation/) | Isaac ROS 영상 분할 (UNet · TensorRT) | 🚶 사람 수 → 속도 제어 노드 | 🔄 |
-| | 07 | HIL — PC 두 대로 | | ⏳ |
+| | [07](02-sil-hil/day07-hil-sdg/) | HIL (PC 두 대) · 합성 데이터(SDG) · YOLO 미세조정 | 📦 같은 검증셋 비교: 600장 모델 mAP50 0.95 vs 100장 0.63 | ✅ |
 | | 08 | 🎯 통합 미션 | | ⏳ |
 | DLI 3 ~ 8 | 09~30 | 강화학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
 

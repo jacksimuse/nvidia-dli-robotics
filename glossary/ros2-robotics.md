@@ -70,6 +70,9 @@ flowchart TB
 | `ros2 bag play --clock` | 녹화 시각으로 `/clock` 도 재생 → sim time 노드와 시간 맞춤 | 06 |
 | colcon | ROS 2 워크스페이스 빌드 도구 (`colcon build`) | 01 |
 | `teleop_twist_keyboard` | 키보드 → `/cmd_vel` | 05 |
+| `/diagnostics` (`diagnostic_msgs/DiagnosticArray`) | 노드 상태 표준 메시지 — 이름 · level(OK/WARN/ERROR) · 키-값 | 07 |
+| `rqt_runtime_monitor` · `rqt_robot_monitor` | `/diagnostics` 를 바로 보기 · 집계기 출력 `/diagnostics_agg` 보기 | 07 |
+| `docker update --cpus N` | 떠 있는 컨테이너의 CPU 를 바로 제한 (저사양 흉내, `0` 은 해제 안 됨) | 07 |
 
 ## 4. 좌표 · 시간 · 주요 메시지
 
@@ -131,6 +134,17 @@ flowchart TB
 | 센서 융합 (Sensor Fusion) | 여러 센서로 서로 약점 보완 | 01 |
 | 파운데이션 모델 · VLM · VLA | 크게 한 번 학습한 모델 · 영상+언어 · 영상+언어 → 행동 | 01 |
 | Embodied AI | 몸(센서 · 모터)으로 물리 세계와 상호작용하는 AI | 01 |
+| 물체 탐지 (Object Detection) · 2D 바운딩 박스 | 무엇이 어디에 — 물체마다 상자와 클래스 | 07 |
+| 미세조정 (Fine-tuning) | 미리 학습된 모델을 내 과제에 맞게 조금 더 학습 (예: COCO 로 학습된 `yolo11n.pt` → 팔레트잭) | 07 |
+| **SDG** (Synthetic Data Generation) | 시뮬레이터로 그림과 정답 레이블을 함께 생성 | 07 |
+| **도메인 랜덤화** (Domain Randomization) | 물체 · 조명 · 배경 · 질감을 계속 바꿔 본질적인 특징만 배우게 함 | 07 |
+| 도메인 갭 (Domain Gap) | 합성으로 배운 모델이 실제에서 떨어지는 차이 — 외관 차이 · 내용 차이 | 07 |
+| 방해물 (Distractor) | 레이블 없이 넣은 물체 → "찾는 대상이 아닌 것"을 배우게 함 | 07 |
+| YOLO (Ultralytics) | 한 번에 상자 · 클래스를 예측하는 실시간 탐지 모델 (`yolo11n` = 가장 작은 것) | 07 |
+| KITTI · YOLO 레이블 형식 | `클래스 ... x1 y1 x2 y2` (픽셀) / `클래스 x중심 y중심 너비 높이` (0~1) | 07 |
+| 정밀도 P · 재현율 R | 찾은 것 중 맞은 비율 · 있는 것 중 찾은 비율 | 07 |
+| **mAP50 · mAP50-95** | 탐지 대표 점수. 상자가 50% 이상 겹치면 정답 · 50~95% 기준 평균 (더 엄격) | 07 |
+| 오탐 (False Positive) · 데이터 누수 | 없는 것을 찾음 · 검증 데이터가 학습에 섞여 점수가 부풀려짐 | 07 |
 
 ## 8. NVIDIA 로봇 스택
 
@@ -145,6 +159,9 @@ flowchart TB
 | Nova Carter | NVIDIA AMR 참조 플랫폼 (실제는 AGX Orin) | 01 |
 | Cosmos | NVIDIA 월드 파운데이션 모델 (Transfer · Predict · Reason) | 01 |
 | `isaac-ros activate` | Isaac ROS 개발 컨테이너에 들어가기 | 06 |
+| **Replicator** (`omni.replicator.core`) | Isaac Sim 합성 데이터 플러그인 — 랜덤화 · 렌더링 · KITTI/COCO 저장 | 07 |
+| TAO Toolkit | NVIDIA 의 모델 미세조정 도구 (공식 과정은 DetectNet_v2) | 07 |
+| jtop · Isaac ROS Jetson Stats | Jetson 자원을 `/diagnostics` 로 보내는 도구 (이 과정은 `gpu_diag_node.py`, pynvml) | 07 |
 
 ## 9. 시뮬레이션 (Isaac Sim · USD · 물리)
 

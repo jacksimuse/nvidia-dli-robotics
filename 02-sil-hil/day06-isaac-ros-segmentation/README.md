@@ -1,6 +1,6 @@
 # Day 06 · SIL 실습 — Isaac ROS 영상 분할
 
-[← Day 05](../day05-sil-hil-ros2/README.md) · [전체 지도](../../README.md)
+[← Day 05](../day05-sil-hil-ros2/README.md) · [전체 지도](../../README.md) · [Day 07 →](../day07-hil-sdg/README.md)
 
 > **공식 과정** DLI SIL 과정 L5~L8
 > **오늘의 질문** 로봇 카메라 영상을 GPU 로 실시간 이해하는 인식 파이프라인을, 실제 로봇 없이 어떻게 시험하나?
