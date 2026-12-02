@@ -1,0 +1,15 @@
+{
+  "charts": [
+    {
+      "file": "speed_table.svg",
+      "type": "hbar",
+      "title": "사람 수에 따른 속도 명령 (사람 픽셀 15% 넘으면 무조건 정지)",
+      "categories": ["0명", "1명", "2명", "3명 이상"],
+      "values": [0.5, 0.3, 0.15, 0.0],
+      "highlight": "max",
+      "unit": "m/s",
+      "xlabel": "/cmd_vel linear.x",
+      "source": "mask_counter.py 속도표 · 가짜 마스크 0명 · 2명 · 끊김으로 확인 (실제 UNet 연동은 미확인)"
+    }
+  ]
+}

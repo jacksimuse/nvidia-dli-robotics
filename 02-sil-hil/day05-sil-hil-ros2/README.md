@@ -5,7 +5,29 @@
 > **공식 과정** DLI SIL 과정(S-OV-31) L1~L4 · HIL 과정(S-OV-32) L1~L2
 > **오늘의 질문** 실제 로봇 없이 로봇 소프트웨어를 어떻게 시험하나? ROS 2 명령 한 줄이 어떻게 바퀴를 돌리나?
 
-## 🎯 한 장 요약
+## 한눈에
+
+<div class="grid cards" markdown>
+
+-   **노드 11 · 연결 13**
+
+    cmd_vel → Nova Carter Action Graph (실행 3 + 데이터 10)
+
+-   **차이 0건**
+
+    GUI 그래프를 코드로 다시 만들어 비교 ✅
+
+-   **0.2 m/s × 5 s ≈ 0.84 m**
+
+    ros2 topic pub 한 줄로 이동 (강사 PC)
+
+</div>
+
+> [!WARNING]
+> **오늘의 함정** — `ros2 topic pub` 을 Ctrl+C 해도 마지막 명령대로 계속 간다 → 0 을 `--once` 로 보내야 멈춤.
+
+
+## 한 장 요약
 
 ```mermaid
 flowchart LR
@@ -27,7 +49,7 @@ flowchart LR
 
 **Jetson 모듈**: Orin Nano 34 TOPS ~ AGX Orin 275 TOPS ~ Thor. (TOPS = Tera Operations Per Second). Nova Carter 실제 제품은 AGX Orin.
 
-## 📨 ROS 2 핵심 — `Twist` 와 sim time
+## ROS 2 핵심 — `Twist` 와 sim time
 
 ```text
 geometry_msgs/Twist
@@ -38,7 +60,7 @@ geometry_msgs/Twist
 
 - **sim time**: 노드가 벽시계 대신 Isaac Sim 시계(`/clock`)를 따름 → `use_sim_time:=true`.
 
-## 🧪 5-3 · OmniGraph 로 Nova Carter 구동
+## 5-3 · OmniGraph 로 Nova Carter 구동
 
 ```mermaid
 flowchart LR
@@ -62,11 +84,12 @@ ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{}"            # 멈추�
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```
 
-**함정 (강사 PC 확인)**
-- ⚠️ Make Array 에 `input1` 을 추가하지 않으면 `shape mismatch: value array of shape (1,2) could not be broadcast ...` → 로봇이 안 움직임.
-- ⚠️ `ros2 topic pub` 을 Ctrl+C 해도 **마지막 명령대로 계속 감** → 0 을 `--once` 로 보내야 멈춤.
+> [!WARNING]
+> **함정 (강사 PC 확인)**
+> - Make Array 에 `input1` 을 추가하지 않으면 `shape mismatch: value array of shape (1,2) could not be broadcast ...` → 로봇이 안 움직임.
+> - `ros2 topic pub` 을 Ctrl+C 해도 **마지막 명령대로 계속 감** → 0 을 `--once` 로 보내야 멈춤.
 
-## 🐍 5-4 · Python 스크립팅
+## 5-4 · Python 스크립팅
 
 같은 "바닥 + 떨어지는 상자"를 두 API 로:
 
@@ -80,7 +103,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 ---
 
-## 🚀 확장 실습 — Action Graph 를 코드로 (✅ 원본과 차이 0건)
+## 확장 실습 — Action Graph 를 코드로 (✅ 원본과 차이 0건)
 
 GUI 로 만든 5-3 그래프를 분석해 `og.Controller.edit()` 한 번으로 다시 만드는 스크립트 → [`build_cmdvel_graph.py`](code/build_cmdvel_graph.py)
 
@@ -98,14 +121,14 @@ og.Controller.edit(graph, {
 - 🔑 `ConstructArray.inputs:input1` 은 **동적 속성** → 코드에서는 `CREATE_ATTRIBUTES` 로 직접 만들어야 함. 빠지면 위 `shape mismatch` 가 남.
 - 스크립트 맨 위 설정값(관절 이름 · 바퀴 치수 · 토픽)만 바꾸면 다른 차동구동 로봇에도 재사용 (예: Day 03 Carter `left_wheel`/`right_wheel`, 간격 0.62).
 
-### 📝 내 실습 기록 (2026-11-30)
+### 내 실습 기록 (2026-11-30)
 
 - 실행 중인 장면의 `/World/ActionGraph` 노드 · 연결 · 입력값 · 그래프 설정을 읽어 분석 → 같은 그래프를 만드는 스크립트 작성 → `/World/ActionGraph_verify` 사본을 만들어 비교 후 삭제.
 - 그래프를 코드로 만들거나 지우면 Stage 가 "수정됨" 상태가 되므로 저장할 때 주의.
 - [ ] 빈 장면 + Nova Carter 에서 스크립트만으로 그래프를 만들고 teleop 으로 운전되는지 확인
 - [ ] 같은 스크립트를 Day 03 URDF Carter(관절 `left_wheel` · `right_wheel`, 간격 0.62)에 적용
 
-## ❓ 해 볼 것
+## 해 볼 것
 
 - 공식 과정(Isaac Sim 4.5 · Humble) 과 이 과정(5.1 · Jazzy) 의 차이 표를 먼저 읽기 — 버전 차이로 막히는 곳이 거의 다 여기.
 - "강사 PC" 수치를 내 결과와 비교 — 크게 다르면 설정 문제 신호.

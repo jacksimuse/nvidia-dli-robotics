@@ -1,0 +1,13 @@
+{
+  "charts": [
+    {
+      "file": "pick_place_progress.svg",
+      "type": "line",
+      "title": "픽앤플레이스 성공 수 — 원인을 하나씩 고칠 때마다",
+      "x": ["처음", "충돌 바닥", "준비 자세\n(관절 공간)", "이동 높이\n1.25 m", "파지 높이 ·\n손가락 힘 40"],
+      "series": [{"name": "성공 (3개 중)", "role": "main", "values": [0, 0, 1, 2, 3]}],
+      "ylabel": "성공 / 3",
+      "source": "직접 실행 (확인) · pick_place.py --headless --test · 최종 3/3 을 2회 연속 확인"
+    }
+  ]
+}

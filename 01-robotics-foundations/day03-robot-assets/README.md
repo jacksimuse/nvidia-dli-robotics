@@ -7,7 +7,31 @@
 >
 > ℹ️ 이 날의 강의 PDF 는 로컬에 없어 **내 실습 기록 위주**로 정리했습니다. 강의 자료를 받으면 개념 부분을 보강합니다.
 
-## 🎯 한 장 요약
+## 한눈에
+
+<div class="grid cards" markdown>
+
+-   **11.87 s**
+
+    S자 코스 랩 · 최고 1.6 m/s · 충돌 0 ✅
+
+-   **24.43 → 11.87 s**
+
+    첫 자율주행(0.7 m/s) 대비 절반 ✅
+
+-   **2.0 m/s 이상 ❌**
+
+    S자 코너에서 스핀아웃 — 상한을 1.6 m/s 로
+
+</div>
+
+![S자 코스 랩 기록](assets/lap_times.svg)
+
+> [!WARNING]
+> **오늘의 함정** — Script Editor 스크립트들은 같은 전역 변수 공간을 씀 — 상수 이름이 겹치면 서로 덮어씀 (`AD_` · `LR_` 접두어).
+
+
+## 한 장 요약
 
 ```mermaid
 flowchart LR
@@ -19,7 +43,7 @@ flowchart LR
     AD --> LR["⏱️ 랩 타이머<br/>시간 · 충돌 기록"]
 ```
 
-## 📄 URDF → USD
+## URDF → USD
 
 | 개념 | 한 줄 |
 |---|---|
@@ -30,7 +54,7 @@ flowchart LR
 - 연습: Day 02 의 `SimpleRobot` (USD) 를 거꾸로 URDF 로 다시 씀 → 링크 8개 · 조인트 7개, 관성은 박스 · 원기둥 공식으로 직접 계산 ([`simplerobot.urdf`](../day02-first-robot/code/simplerobot.urdf)). ⚠️ XML · 트리 구조만 검사, 다시 임포트해 보지는 않음.
 - 가져온 Carter: 바퀴 반지름 0.24 m, 바퀴 간격 0.62 m, 관절 `left_wheel` · `right_wheel`.
 
-## 📡 ROS 2 그래프 · RViz2
+## ROS 2 그래프 · RViz2
 
 [`ros2_setup.py`](code/ros2_setup.py) 하나로 그래프를 만든다.
 
@@ -47,7 +71,7 @@ flowchart LR
 
 ---
 
-## 🚗 확장 실습 — 자율주행 + 랩 타이머 (✅ 측정으로 확인)
+## 확장 실습 — 자율주행 + 랩 타이머 (✅ 측정으로 확인)
 
 ```mermaid
 flowchart LR

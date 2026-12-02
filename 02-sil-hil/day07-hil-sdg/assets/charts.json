@@ -1,0 +1,131 @@
+{
+  "charts": [
+    {
+      "file": "compare_same_val.svg",
+      "type": "grouped_bar",
+      "title": "같은 검증셋(60장)으로 다시 잰 두 모델",
+      "categories": [
+        "정밀도 P",
+        "재현율 R",
+        "mAP50",
+        "mAP50-95"
+      ],
+      "series": [
+        {
+          "name": "plain · 방해물 없는 100장",
+          "values": [
+            0.697,
+            0.537,
+            0.634,
+            0.451
+          ],
+          "role": "base"
+        },
+        {
+          "name": "all · 방해물 포함 600장",
+          "values": [
+            0.924,
+            0.896,
+            0.953,
+            0.819
+          ],
+          "role": "main"
+        }
+      ],
+      "reference": {
+        "name": "강의 수치",
+        "values": [
+          [
+            0.75,
+            0.54,
+            0.66,
+            0.48
+          ],
+          [
+            0.92,
+            0.86,
+            0.93,
+            0.83
+          ]
+        ]
+      },
+      "ylim": [
+        0,
+        1.08
+      ],
+      "source": "직접 실행 2026-12-02 · code/compare_models.py · 검증 60장 중 11장이 plain 학습 그림(누수)"
+    },
+    {
+      "file": "deploy_latency_p95.svg",
+      "type": "hbar",
+      "title": "배포 형식별 p95 지연 — 모두 예산 안 (정확도 하락 0)",
+      "src": "practice/results/benchmark.json#rows.*.p95_ms",
+      "limit": 33.3,
+      "limit_label": "예산",
+      "unit": "ms",
+      "xlabel": "p95 지연 (전처리 + 추론 + 후처리, 배치 1)",
+      "source": "직접 실행 2026-12-02 · practice/deploy_benchmark.py · 실제 창고 사진 42장 × 300회"
+    },
+    {
+      "file": "hil_cpu_limit_hz.svg",
+      "type": "line",
+      "title": "컨테이너 CPU를 줄여도 UNet 출력은 0.5코어까지 버팀 (강사 PC 수치)",
+      "x": [
+        16,
+        2,
+        1,
+        0.5,
+        0.25
+      ],
+      "xticklabels": [
+        "16 (제한 없음)",
+        "2",
+        "1",
+        "0.5",
+        "0.25"
+      ],
+      "series": [
+        {
+          "name": "UNet 출력 Hz",
+          "role": "main",
+          "values": [
+            11.9,
+            10.8,
+            10.6,
+            10.5,
+            2.0
+          ],
+          "band": [
+            [
+              10.5,
+              13.3
+            ],
+            [
+              10.8,
+              10.8
+            ],
+            [
+              10.6,
+              10.6
+            ],
+            [
+              9.2,
+              11.8
+            ],
+            [
+              2.0,
+              2.0
+            ]
+          ]
+        }
+      ],
+      "hline": {
+        "y": 5,
+        "label": "감속 노드 워치독 5 Hz"
+      },
+      "xlabel": "컨테이너 CPU 코어 (docker update --cpus)",
+      "ylabel": "Hz",
+      "source": "강의 자료의 강사 PC 측정값 — 내 PC 에서는 아직 안 잼 ⚠️"
+    }
+  ]
+}

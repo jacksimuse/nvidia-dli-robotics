@@ -5,7 +5,29 @@
 > **공식 과정** Simulating Your First Robot in Isaac Sim (L1~L4)
 > **오늘의 질문** Day 01 에 Python 으로 계산한 차동구동 로봇을, Isaac Sim 안에서 직접 만들어 움직이려면?
 
-## 🎯 한 장 요약
+## 한눈에
+
+<div class="grid cards" markdown>
+
+-   **선회 5 → 60 °/s**
+
+    달리면서 방향 바꾸기 — 튜닝 전후 ✅
+
+-   **정지 0.5 초**
+
+    키를 뗀 뒤 — 튜닝 전 1.5초 뒤에도 2.3 m/s ✅
+
+-   **몸체 1000 → 40 kg**
+
+    질량 미지정이면 밀도 1000 kg/m³ 로 계산됨
+
+</div>
+
+> [!WARNING]
+> **오늘의 함정** — USD 관절 위치는 몸체 scale 이 적용된 로컬 좌표 — (0.25, 0.75, 0) 이 실제로는 0.5 m.
+
+
+## 한 장 요약
 
 ```mermaid
 flowchart LR
@@ -14,7 +36,7 @@ flowchart LR
     C --> D["📡 센서 → ROS 2<br/>라이다 /scan_lidar<br/>카메라 /rgb → RViz2"]
 ```
 
-## 🧱 내가 만든 로봇 `SimpleRobot`
+## 내가 만든 로봇 `SimpleRobot`
 
 | 부품 | 값 | 메모 |
 |---|---|---|
@@ -23,9 +45,10 @@ flowchart LR
 | 센서 마운트 | `Front_Sensor` (FixedJoint) | 카메라 · 라이다 장착 |
 | 조종 그래프 | `/Graphs/differential_controller` | WASD → Differential Controller → Articulation Controller |
 
-> ⚠️ **USD 좌표 함정**: 관절 위치 `localPos0 = (0.25, 0.75, 0)` 은 몸체 scale 이 적용된 **로컬 좌표**라 실제로는 0.5 m. URDF 로 옮길 때는 미터 값으로 환산해야 함 → [`simplerobot.urdf`](code/simplerobot.urdf)
+> [!WARNING]
+> **USD 좌표 함정** — 관절 위치 `localPos0 = (0.25, 0.75, 0)` 은 몸체 scale 이 적용된 **로컬 좌표**라 실제로는 0.5 m. URDF 로 옮길 때는 미터 값으로 환산해야 함 → [`simplerobot.urdf`](code/simplerobot.urdf)
 
-## 📡 L4 · ROS 2 로 센서 데이터 보내기
+## L4 · ROS 2 로 센서 데이터 보내기
 
 ```mermaid
 flowchart LR
@@ -48,7 +71,7 @@ flowchart LR
 
 ---
 
-## 🚀 확장 실습 — 주행 튜닝 (✅ 측정으로 확인)
+## 확장 실습 — 주행 튜닝 (✅ 측정으로 확인)
 
 **문제**: 달리면서 방향을 바꾸거나 멈추는 게 잘 안 된다. → 원인을 측정해서 찾음.
 
@@ -71,7 +94,7 @@ flowchart LR
 - 4륜 차동은 바퀴가 옆으로 미끄러져야 돌기 때문에 명령(2 rad/s)보다 덜 돈다.
 - 질량을 줄이니 명령 속도를 그대로 냄 (1.5 · 3 · 5 m/s 모두 도달) — 모터 힘 제한이 없어서이지 물리 한계가 아님.
 
-## 🌕 확장 실습 — 달 탐사 로버 게임
+## 확장 실습 — 달 탐사 로버 게임
 
 | 기능 | 내용 | 코드 |
 |---|---|---|

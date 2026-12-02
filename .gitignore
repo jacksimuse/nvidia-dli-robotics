@@ -62,7 +62,10 @@ CLAUDE.md
 SETUP.md
 ADDON_README.md
 .claude/
-.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/site.yml
 claude-commands/
 scripts/
 templates/
@@ -77,3 +80,8 @@ capstone/
 roadmap/
 logs/
 course/
+
+# ── 사이트 빌드 결과 ──
+_site_src/
+_site/
+_mkdocs.gen.yml

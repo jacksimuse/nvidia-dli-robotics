@@ -1,0 +1,14 @@
+{
+  "charts": [
+    {
+      "file": "lap_times.svg",
+      "type": "hbar",
+      "title": "S자 코스 랩 기록 — 최고 속도를 올릴수록 (2.0 m/s 이상은 완주 실패)",
+      "categories": ["첫 자율주행 · 0.7 m/s", "속도 올림 · 1.6 m/s"],
+      "values": [24.43, 11.87],
+      "unit": "s",
+      "xlabel": "랩 시간 (시뮬레이션 시간 기준, 충돌 0)",
+      "source": "직접 실행 (확인) · lap_recorder.py · 2.0 · 2.5 · 3.0 m/s 는 S자 코너에서 스핀아웃 (실패)"
+    }
+  ]
+}

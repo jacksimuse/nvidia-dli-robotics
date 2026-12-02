@@ -5,7 +5,35 @@
 > **공식 과정** DLI SIL 과정 L5~L8
 > **오늘의 질문** 로봇 카메라 영상을 GPU 로 실시간 이해하는 인식 파이프라인을, 실제 로봇 없이 어떻게 시험하나?
 
-## 🎯 한 장 요약
+## 한눈에
+
+<div class="grid cards" markdown>
+
+-   **67 ms · 17~20 Hz**
+
+    UNet 분할 지연 · 출력 주기 (강사 PC)
+
+-   **0.5 → 0.15 m/s**
+
+    사람 0명 → 2명 · 가짜 마스크로 확인 ✅
+
+-   **끊기면 정지**
+
+    마스크 1초 끊김 → 워치독이 0 m/s ✅
+
+-   **[실험실 열기](lab/index.html)**
+
+    마스크 → 속도 판단 · 인식이 끊겼을 때 블라인드 거리
+
+</div>
+
+![사람 수에 따른 속도 명령](assets/speed_table.svg)
+
+> [!WARNING]
+> **오늘의 함정** — 속도 명령은 마지막 값이 유지된다 → 입력이 끊길 때 멈추는 워치독이 꼭 필요.
+
+
+## 한 장 요약
 
 ```mermaid
 flowchart LR
@@ -21,7 +49,7 @@ flowchart LR
 
 > **SIL 의 핵심**: 분할 노드는 그대로 두고 **입력만** rosbag → 시뮬 카메라로 바꾼다. 나중에 실제 카메라로 바꿔도 노드는 같다.
 
-## 🧠 개념
+## 개념
 
 | 용어 | 한 줄 |
 |---|---|
@@ -31,7 +59,7 @@ flowchart LR
 | TensorRT | ONNX → **이 GPU 전용** 엔진 `model.plan` (다른 PC 엔진 복사 금지) |
 | 순서 | rosbag 으로 소프트웨어만 먼저 검증 → 그다음 Isaac Sim 카메라 |
 
-## 🐳 6-2 · Isaac ROS 개발 컨테이너
+## 6-2 · Isaac ROS 개발 컨테이너
 
 ```mermaid
 flowchart LR
@@ -43,7 +71,7 @@ flowchart LR
 - 컨테이너는 `--rm` → **첫 터미널을 닫으면 삭제**. 그래서 apt 설치는 매번 (스크립트로 만들어 두기).
 - 폴더 연결: `~/nvidia_dli/isaac_ros-dev` ↔ `/workspaces/isaac_ros-dev`
 
-## 🧪 6-3 · rosbag 으로 분할 · 6-4 · Isaac Sim 카메라로 SIL
+## 6-3 · rosbag 으로 분할 · 6-4 · Isaac Sim 카메라로 SIL
 
 | | 6-3 rosbag | 6-4 Isaac Sim |
 |---|---|---|
@@ -51,18 +79,19 @@ flowchart LR
 | 장면 | 녹화 영상 | Robotics Examples > ROS2 > Isaac ROS > Sample Scene (창고 · 작업자 2명 · Nova Carter) |
 | 확인 | 토픽으로 인코더 → 추론 → 디코더 흐름 | **Worker 를 옮기면 마스크가 따라옴** |
 
-**함정 (강사 PC 확인)**
-- 강제 종료 뒤 남은 `component_container_mt` 때문에 노드 이름 중복 → `ps -ef | grep component_container` 로 찾아 kill.
-- 6-4 용 launch 에서는 `/segmentation_image_overlay` 가 안 나옴 → 마스크와 입력을 따로 봄.
+> [!WARNING]
+> **함정 (강사 PC 확인)**
+> - 강제 종료 뒤 남은 `component_container_mt` 때문에 노드 이름 중복 → `ps -ef | grep component_container` 로 찾아 kill.
+> - 6-4 용 launch 에서는 `/segmentation_image_overlay` 가 안 나옴 → 마스크와 입력을 따로 봄.
 
-## 📏 6-5 · 마스크 세기 노드 · sim time · 지연
+## 6-5 · 마스크 세기 노드 · sim time · 지연
 
 - `mask_counter.py` 로 사람 비율 · 지연 측정 (강사 PC 67 ms, 17~20 Hz).
 - rosbag 에 붙이면 지연이 엉뚱한 이유 = **녹화 시각 vs 현재 시각** → `ros2 bag play --clock`.
 
 ---
 
-## 🚀 확장 실습 — 사람 수 기반 속도 제어 (✅ 가짜 마스크로 확인)
+## 확장 실습 — 사람 수 기반 속도 제어 (✅ 가짜 마스크로 확인)
 
 [`mask_counter.py`](code/mask_counter.py) 를 "보고 → 판단해 → 움직이는" SIL 루프로 확장.
 
@@ -86,7 +115,7 @@ flowchart LR
 - 장면이 무거우면 sim time 이 실제보다 느리게 흐름 → 타이머 · 지연은 `use_sim_time:=true` 기준.
 - 예제 장면의 Carter 는 이미 `/cmd_vel` 구독 그래프가 있어서 Twist 만 보내면 움직임 — 소프트웨어는 실제 로봇과 같다.
 
-## 🧯 컨테이너에서 Isaac Sim 토픽이 안 보일 때
+## 컨테이너에서 Isaac Sim 토픽이 안 보일 때
 
 ```bash
 export FASTDDS_BUILTIN_TRANSPORTS=UDPv4   # 컨테이너 터미널마다, ROS 2 명령 전에
@@ -95,7 +124,7 @@ python3 /workspaces/isaac_ros-dev/mask_counter.py --ros-args -p use_sim_time:=tr
 
 컨테이너(root)와 호스트 사용자가 달라 FastDDS 공유메모리 전송이 막힘(추정) → UDP 로 강제하니 바로 수신 ✅ → [TS-001](../../troubleshooting/TS-001_container-fastdds-shm.md)
 
-### 📝 내 실습 기록 (2026-12-01)
+### 내 실습 기록 (2026-12-01)
 
 - 장면 `carter_warehouse_apriltags_worker.usd` 의 `/World/Nova_Carter_ROS/differential_drive` 그래프가 이미 `/cmd_vel` 을 구독 (`maxLinearSpeed=1.0`).
 - UNet launch 가 꺼져 있어 **가짜 마스크**(960 × 544, 사람 0명 · 2명 사각형)를 발행해 시험.
@@ -103,11 +132,11 @@ python3 /workspaces/isaac_ros-dev/mask_counter.py --ros-args -p use_sim_time:=tr
 - [ ] `speeds` · `min_blob` · `near_ratio` 튜닝, 사람이 화면 중앙에 있는지도 반영할지 검토
 - [ ] shuffleseg 모델과 비교 (6-5 해 볼 것)
 
-## 🏋️ 자습 — 산업 예제
+## 자습 — 산업 예제
 
 [`practice/`](practice/) — 🔧 6-1 안전 감속 노드 고도화 (히스테리시스 · 가감속 제한 · 워치독 · `/diagnostics` · pytest 16개, 실행 중 버그 2개 발견) · 📝 6-2 rosbag 회귀 테스트 · 📝 6-3 화면 영역별 감속
 
-## ⏭️ 다음 (Day 07 예고 · HIL)
+## 다음 (Day 07 예고 · HIL)
 
 - 같은 구조를 PC 두 대로 나눠 HIL 흉내 → 짝과 `ROS_DOMAIN_ID` 맞추기, 두 PC 간 DDS 전송 확인
 - 실제 UNet 출력으로 속도 제어 확인, shuffleseg 모델 비교, `ros2 bag play --clock` 으로 지연 재기

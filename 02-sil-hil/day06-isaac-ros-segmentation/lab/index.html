@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 06 실험실 · 사람 감지 안전 감속</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e2da;--text:#2c2c2a;--sub:#5f5e5a;--main:#1d9e75;--base:#9a9890;--warn:#ba7517;--bad:#a32d2d;--accent:#185fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232321;--line:#3a3a37;--text:#ecebe6;--sub:#b4b2a9;--base:#7d7b74;--accent:#85b7eb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}h1{font-size:24px;font-weight:600;margin:6px 0 4px}h2{font-size:18px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.row{display:flex;gap:12px;align-items:center;margin:8px 0}.row label{width:150px;font-size:14px;color:var(--sub)}.row input{flex:1}.row output{width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.metric{background:var(--bg);border-radius:10px;padding:10px 12px}.metric p{margin:0;font-size:13px;color:var(--sub)}.metric b{font-size:22px;font-weight:600}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600}.ok{background:#e1f5ee;color:#085041}.no{background:#fcebeb;color:#791f1f}
+@media (prefers-color-scheme:dark){.ok{background:#085041;color:#9fe1cb}.no{background:#791f1f;color:#f7c1c1}}
+.btns{display:flex;gap:8px;margin:10px 0}.btns button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.btns button.on{border-color:var(--main);color:var(--main);font-weight:600}
+.bar{display:grid;grid-template-columns:190px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.track{height:16px;background:var(--bg);border-radius:4px;position:relative;overflow:hidden}.fill{height:100%;border-radius:4px;transition:width .35s}
+.ticks{display:flex;gap:4px;margin-top:8px}.ticks span{flex:1;text-align:center;font-size:11px;padding:4px 0;border-radius:4px}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}svg text{fill:var(--sub);font-size:12px}
+
+.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Day 06 노트</a>
+<h1>Day 06 실험실 · 사람을 보고 줄이고, 못 보면 멈춘다</h1>
+<p class="sub">mask_counter 속도표 (✅ 가짜 마스크로 확인)와 자습 6-1 의 블라인드 거리 식</p>
+
+<section class="card">
+<h2>① 마스크 → 속도 명령</h2>
+<div class="row"><label>보이는 사람 수</label><input id="n" type="range" min="0" max="4" step="1" value="1"><output id="no"></output></div>
+<div class="row"><label>사람 픽셀 비율</label><input id="ratio" type="range" min="0" max="30" step="0.5" value="4.6"><output id="ratioo"></output></div>
+<div class="row"><label>마스크가 끊긴 시간</label><input id="gap" type="range" min="0" max="3" step="0.1" value="0"><output id="gapo"></output></div>
+<div class="grid"><div class="metric"><p>/cmd_vel linear.x</p><b id="spd"></b></div><div class="metric"><p>판단</p><b id="why" style="font-size:16px"></b></div></div>
+<p class="note">0명 0.5 · 1명 0.3 · 2명 0.15 · 3명 이상 0 m/s · 비율 15% 넘으면 정지 · 1초 끊기면 정지. 겹친 두 사람은 한 덩어리로 세어진다 — 가까움은 비율로, 혼잡도는 수로.</p>
+</section>
+
+<section class="card">
+<h2>② 인식이 끊기면 얼마나 더 가나 — 블라인드 거리</h2>
+<div class="row"><label>주행 속도 v</label><input id="bv" type="range" min="0.1" max="2" step="0.05" value="0.5"><output id="bvo"></output></div>
+<div class="row"><label>끊김 판단 timeout</label><input id="to" type="range" min="0.1" max="2" step="0.05" value="1.0"><output id="too"></output></div>
+<div class="row"><label>최대 감속</label><input id="dec" type="range" min="0.3" max="3" step="0.1" value="1.5"><output id="deco"></output></div>
+<div class="row"><label>카메라가 보는 거리</label><input id="see" type="range" min="0.5" max="5" step="0.1" value="2.0"><output id="seeo"></output></div>
+<svg id="bar" viewBox="0 0 520 70" width="100%" style="display:block;margin:6px 0"></svg>
+<div class="grid"><div class="metric"><p>블라인드 거리</p><b id="bd"></b></div><div class="metric"><p>판정</p><b id="ok"></b></div></div>
+<p class="note">블라인드 거리 = v·timeout + v²/(2·감속). 기본값 0.5 m/s · 1.0 s · 1.5 m/s² → 약 0.58 m (자습 6-1). timeout 을 줄이면 짧아지지만 인식이 잠깐 흔들려도 자주 멈춘다 — 안전 거리와 가동률의 균형.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const TABLE=[0.5,0.3,0.15,0.0];
+function sp(){const n=+$('n').value,ra=+$('ratio').value,g=+$('gap').value;$('no').textContent=n>=3?n+'명 (3명 이상)':n+'명';$('ratioo').textContent=ra+'%';$('gapo').textContent=g.toFixed(1)+' s';
+let v,w;if(g>=1){v=0;w='마스크 끊김 → 워치독 정지'}else if(ra>15){v=0;w='너무 가까움 (15% 초과) → 정지'}else{v=TABLE[Math.min(n,3)];w=n===0?'빈 통로':n+'명 → 감속'}
+$('spd').textContent=v.toFixed(2)+' m/s';$('spd').style.color=v===0?'var(--bad)':'var(--main)';$('why').textContent=w;}
+function bl(){const v=+$('bv').value,t=+$('to').value,d=+$('dec').value,s=+$('see').value;$('bvo').textContent=v.toFixed(2)+' m/s';$('too').textContent=t.toFixed(2)+' s';$('deco').textContent=d.toFixed(1)+' m/s²';$('seeo').textContent=s.toFixed(1)+' m';
+const a=v*t,b=v*v/(2*d),tot=a+b,max=Math.max(tot,s)*1.1,X=x=>10+x/max*500;
+$('bar').innerHTML=`<rect x="10" y="18" width="${X(a)-10}" height="22" fill="#ba7517" fill-opacity=".75"/><rect x="${X(a)}" y="18" width="${X(tot)-X(a)}" height="22" fill="#ba7517" fill-opacity=".4"/><line x1="${X(s)}" x2="${X(s)}" y1="8" y2="52" stroke="var(--main)" stroke-width="3"/><text x="12" y="62">알아채기 전 ${a.toFixed(2)} m</text><text x="${Math.min(X(a)+4,380)}" y="12">감속 중 ${b.toFixed(2)} m</text><text x="${Math.min(X(s)+4,430)}" y="62" style="fill:var(--main)">시야 ${s.toFixed(1)} m</text>`;
+$('bd').textContent=tot.toFixed(2)+' m';$('ok').innerHTML=tot<s?'<span class="pill ok">시야 안에서 멈춤</span>':'<span class="pill no">시야 밖까지 감</span>';}
+['n','ratio','gap'].forEach(i=>$(i).addEventListener('input',sp));['bv','to','dec','see'].forEach(i=>$(i).addEventListener('input',bl));sp();bl();
+</script>
+</body>
+</html>

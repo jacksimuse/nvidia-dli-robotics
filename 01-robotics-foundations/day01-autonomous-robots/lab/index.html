@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 01 실험실 · 차동구동과 오도메트리</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e2da;--text:#2c2c2a;--sub:#5f5e5a;--main:#1d9e75;--base:#9a9890;--warn:#ba7517;--bad:#a32d2d;--accent:#185fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232321;--line:#3a3a37;--text:#ecebe6;--sub:#b4b2a9;--base:#7d7b74;--accent:#85b7eb}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--accent)}h1{font-size:24px;font-weight:600;margin:6px 0 4px}h2{font-size:18px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.row{display:flex;gap:12px;align-items:center;margin:8px 0}.row label{width:150px;font-size:14px;color:var(--sub)}.row input{flex:1}.row output{width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.metric{background:var(--bg);border-radius:10px;padding:10px 12px}.metric p{margin:0;font-size:13px;color:var(--sub)}.metric b{font-size:22px;font-weight:600}
+.pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;font-weight:600}.ok{background:#e1f5ee;color:#085041}.no{background:#fcebeb;color:#791f1f}
+@media (prefers-color-scheme:dark){.ok{background:#085041;color:#9fe1cb}.no{background:#791f1f;color:#f7c1c1}}
+.btns{display:flex;gap:8px;margin:10px 0}.btns button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.btns button.on{border-color:var(--main);color:var(--main);font-weight:600}
+.bar{display:grid;grid-template-columns:190px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.track{height:16px;background:var(--bg);border-radius:4px;position:relative;overflow:hidden}.fill{height:100%;border-radius:4px;transition:width .35s}
+.ticks{display:flex;gap:4px;margin-top:8px}.ticks span{flex:1;text-align:center;font-size:11px;padding:4px 0;border-radius:4px}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}svg text{fill:var(--sub);font-size:12px}
+
+.legend{display:flex;gap:16px;font-size:13px;color:var(--sub);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<a href="../">← Day 01 노트</a>
+<h1>Day 01 실험실 · 바퀴만 믿으면 어디까지 틀어지나</h1>
+<p class="sub">Nova Carter 크기 (바퀴 반지름 0.14 m · 간격 0.413 m). 엔코더는 "명령대로 돌았다"고 믿고 위치를 계산한다.</p>
+
+<section class="card">
+<h2>① 바퀴 속도 → 로봇 움직임 (정 · 역기구학)</h2>
+<div class="row"><label>전진 속도 v</label><input id="v" type="range" min="0" max="1" step="0.05" value="0.5"><output id="vo"></output></div>
+<div class="row"><label>회전 속도 ω</label><input id="w" type="range" min="-1.5" max="1.5" step="0.05" value="0.5"><output id="wo"></output></div>
+<div class="grid">
+<div class="metric"><p>오른쪽 바퀴 ωR</p><b id="wr"></b></div>
+<div class="metric"><p>왼쪽 바퀴 ωL</p><b id="wl"></b></div>
+<div class="metric"><p>도는 반지름 v/ω</p><b id="rad"></b></div>
+</div>
+<p class="note">ωR = (v + ω·L/2) / r · ωL = (v − ω·L/2) / r — 바깥 바퀴가 더 빨리 돈다. 둘이 반대면 제자리 회전.</p>
+</section>
+
+<section class="card">
+<h2>② 미끄럼과 마모가 쌓이면</h2>
+<div class="row"><label>바퀴 미끄럼</label><input id="slip" type="range" min="0" max="10" step="0.5" value="3"><output id="slipo"></output></div>
+<div class="row"><label>오른쪽 바퀴 마모</label><input id="wear" type="range" min="0" max="5" step="0.5" value="1"><output id="wearo"></output></div>
+<div class="row"><label>달린 시간</label><input id="T" type="range" min="5" max="120" step="1" value="72"><output id="To"></output></div>
+<svg id="path" viewBox="0 0 520 300" width="100%" style="display:block;margin:8px auto;max-width:620px"></svg>
+<div class="legend"><span><i style="background:var(--base)"></i>엔코더가 믿는 경로</span><span><i style="background:var(--main)"></i>실제 경로</span></div>
+<div class="grid"><div class="metric"><p>위치 오차</p><b id="err"></b></div><div class="metric"><p>방향 오차</p><b id="herr"></b></div></div>
+<p class="note">이 실험실의 단순 모델 값이다 (실습 노트: 미끄럼 3% · 마모 1% → 72초 뒤 약 1 m — 실습 조건은 기록이 없어 그대로 재현되지는 않음). 핵심은 <b>오차가 시간에 따라 커진다</b>는 것 → 라이다 · 카메라로 보정하는 이유.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const r=0.14,L=0.413;
+function kin(){const v=+$('v').value,w=+$('w').value;$('vo').textContent=v.toFixed(2)+' m/s';$('wo').textContent=w.toFixed(2)+' rad/s';
+$('wr').textContent=((v+w*L/2)/r).toFixed(2)+' rad/s';$('wl').textContent=((v-w*L/2)/r).toFixed(2)+' rad/s';
+$('rad').textContent=Math.abs(w)<1e-6?'직진':(v===0?'제자리':(v/Math.abs(w)).toFixed(2)+' m');drift();}
+function drift(){const v=+$('v').value,w=+$('w').value,slip=+$('slip').value/100,wear=+$('wear').value/100,T=+$('T').value;
+$('slipo').textContent=$('slip').value+'%';$('wearo').textContent=$('wear').value+'%';$('To').textContent=T+' s';
+const wR=(v+w*L/2)/r,wL=(v-w*L/2)/r,dt=0.02;let e={x:0,y:0,t:0},t={x:0,y:0,t:0};const pe=[[0,0]],pt=[[0,0]];
+const rR=r*(1-wear)*(1-slip),rL=r*(1-slip);
+for(let k=0;k<T/dt;k++){const ve=r*(wR+wL)/2,we=r*(wR-wL)/L,vt=(rR*wR+rL*wL)/2,wt=(rR*wR-rL*wL)/L;
+e.x+=ve*Math.cos(e.t)*dt;e.y+=ve*Math.sin(e.t)*dt;e.t+=we*dt;t.x+=vt*Math.cos(t.t)*dt;t.y+=vt*Math.sin(t.t)*dt;t.t+=wt*dt;
+if(k%10==0){pe.push([e.x,e.y]);pt.push([t.x,t.y]);}}
+const all=pe.concat(pt),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);const mnx=Math.min(...xs),mxx=Math.max(...xs),mny=Math.min(...ys),mxy=Math.max(...ys);
+const s=Math.min(480/Math.max(mxx-mnx,0.5),260/Math.max(mxy-mny,0.5));const P=p=>`${20+(p[0]-mnx)*s},${280-(p[1]-mny)*s}`;
+$('path').innerHTML=`<polyline points="${pe.map(P).join(' ')}" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="${pt.map(P).join(' ')}" fill="none" stroke="var(--main)" stroke-width="2.5"/><circle cx="${P([e.x,e.y]).split(',')[0]}" cy="${P([e.x,e.y]).split(',')[1]}" r="5" fill="var(--base)"/><circle cx="${P([t.x,t.y]).split(',')[0]}" cy="${P([t.x,t.y]).split(',')[1]}" r="5" fill="var(--main)"/>`;
+$('err').textContent=Math.hypot(e.x-t.x,e.y-t.y).toFixed(2)+' m';let dh=(e.t-t.t)*180/Math.PI;$('herr').textContent=Math.abs(dh).toFixed(1)+'°';}
+['v','w'].forEach(i=>$(i).addEventListener('input',kin));['slip','wear','T'].forEach(i=>$(i).addEventListener('input',drift));kin();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "charts": [
+    {
+      "file": "astar_vs_dijkstra.svg",
+      "type": "hbar",
+      "title": "같은 최단 경로(29.2 m)를 찾는 데 살펴본 칸 수",
+      "categories": ["Dijkstra", "A*"],
+      "values": [200000, 70000],
+      "fmt": "{:,.0f}",
+      "unit": "칸",
+      "xlabel": "탐색한 칸 (약)",
+      "source": "실습 ③ · carter_warehouse_navigation.png (1픽셀 5 cm) · 장애물을 0.35 m 부풀림"
+    }
+  ]
+}

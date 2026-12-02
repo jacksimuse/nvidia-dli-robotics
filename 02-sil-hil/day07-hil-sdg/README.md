@@ -5,7 +5,37 @@
 > **공식 과정** HIL 과정(S-OV-32) L3~L4 · 합성 데이터 생성 과정(S-OV-30) L1~L5
 > **오늘의 질문** 인식 소프트웨어를 로봇 컴퓨터로 옮겨도 버티나? 그 인식 모델을 학습시킬 데이터는 시뮬레이터로 만들 수 있나?
 
-## 🎯 한 장 요약
+## 한눈에
+
+<div class="grid cards" markdown>
+
+-   **0.95 vs 0.63**
+
+    같은 검증셋 mAP50 — 방해물 포함 600장 모델 vs 100장 모델 ✅
+
+-   **9~12 Hz @ CPU 0.5코어**
+
+    CPU를 줄여도 UNet은 버팀 → 병목은 GPU (강사 PC)
+
+-   **TensorRT p95 7.5 ms**
+
+    예산 33.3 ms 안 · 4개 형식 정확도 하락 0 ✅
+
+-   **[실험실 열기](lab/index.html)**
+
+    IoU 슬라이더 · 같은 시험지 비교 · 지연 예산 계산기
+
+</div>
+
+![같은 검증셋으로 다시 잰 두 모델](assets/compare_same_val.svg)
+
+> [!WARNING]
+> **오늘의 함정** — 학습 로그의 mAP는 모델마다 자기 검증셋으로 잰 점수라 비교할 수 없다. plain 0.975 → 같은 시험지로는 0.634.
+
+> [!NOTE]
+> **캡처 자리** — Replicator 장면 1장 · LOCO 예측 그림(plain/all 같은 사진) 1장을 `assets/` 에 넣고 여기에 붙인다.
+
+## 한 장 요약
 
 ```mermaid
 flowchart LR
@@ -27,7 +57,7 @@ flowchart LR
 
 ---
 
-## 🔌 7-1 · HIL 환경 — Jetson 대신 PC 두 대
+## 7-1 · HIL 환경 — Jetson 대신 PC 두 대
 
 ```mermaid
 flowchart LR
@@ -45,7 +75,7 @@ flowchart LR
 - 고정 IP(`192.168.50.x / 255.255.255.0`) → `ping -c 4 <상대 IP>` 0% 손실 확인 → PC B 에 `openssh-server` → 두 PC `ROS_DOMAIN_ID` 통일.
 - 한계: PC B 의 GPU 가 Jetson 보다 훨씬 강해서 "저사양에서 버티나"는 그대로 재현되지 않음 → 7-2 에서 자원 제한으로 일부 흉내.
 
-## 📊 7-2 · HIL 실습 — PC B 에서 인식 · 자원 확인
+## 7-2 · HIL 실습 — PC B 에서 인식 · 자원 확인
 
 | 순서 | 어디서 | 무엇을 |
 |:---:|---|---|
@@ -67,19 +97,22 @@ flowchart LR
 | 0.5코어 | 9.2 ~ 11.8 Hz | 89 ~ 101% |
 | 0.25코어 | **약 2 Hz** | 100% |
 
+![CPU 제한에 따른 UNet 출력 Hz](assets/hil_cpu_limit_hz.svg)
+
 <details><summary>💡 왜 CPU 를 줄여도 버티나?</summary>
 
 Isaac ROS 는 영상을 GPU 메모리에 둔 채(NITROS) GPU 에서 계산(TensorRT)하므로 CPU 를 거의 쓰지 않는다. 진짜 병목은 GPU — 한 PC 에서는 Isaac Sim 과 나눠 써서 98%. 그래서 HIL 은 인식을 **다른 장치의 GPU 로 옮겨 "그 장치에서 몇 Hz 가 나오나"** 를 잰다.
 </details>
 
-**함정**
-- `rqt_robot_monitor` 는 `/diagnostics_agg`(집계기 출력)를 읽어 이 노드만으로는 비어 있음 → `rqt_runtime_monitor` 사용.
-- `docker update --cpus 0` 은 제한을 풀지 못함 → `--cpus 16` 처럼 숫자로 되돌림.
-- `ros2 topic hz` 도 컨테이너 안에서 돌면 같은 CPU 제한을 받음 (재는 도구도 느려짐). ±2 Hz 정도 흔들림.
+> [!WARNING]
+> **함정**
+> - `rqt_robot_monitor` 는 `/diagnostics_agg`(집계기 출력)를 읽어 이 노드만으로는 비어 있음 → `rqt_runtime_monitor` 사용.
+> - `docker update --cpus 0` 은 제한을 풀지 못함 → `--cpus 16` 처럼 숫자로 되돌림.
+> - `ros2 topic hz` 도 컨테이너 안에서 돌면 같은 CPU 제한을 받음 (재는 도구도 느려짐). ±2 Hz 정도 흔들림.
 
 ---
 
-## 🧪 7-3 · 합성 데이터(SDG) 와 도메인 랜덤화
+## 7-3 · 합성 데이터(SDG) 와 도메인 랜덤화
 
 ```mermaid
 flowchart LR
@@ -96,7 +129,7 @@ flowchart LR
 | 도메인 갭 (Domain Gap) | 합성으로 배운 모델이 실제 사진에서 떨어지는 차이. **외관 차이**(렌더링) · **내용 차이**(장면에 없던 물체) |
 | Replicator (`omni.replicator.core`) | Isaac Sim 의 합성 데이터 플러그인: 랜덤화 → 렌더링 → KITTI · COCO 로 저장 |
 
-## 🏭 7-4 · Replicator 로 팔레트잭 데이터셋
+## 7-4 · Replicator 로 팔레트잭 데이터셋
 
 ```python
 # ① 장면과 물체 — 창고 + SimReady 팔레트잭 3종 × 2대 + 방해물 10종 × 2개 (레이블 없음)
@@ -116,7 +149,7 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 - 조명 범위는 결과를 보며 맞춤: 대부분 켜고 20000~200000 → 그림이 하얗게 날아감 → 3000~25000 · 3개 중 2개 켜기.
 - KITTI 한 줄 `palletjack 0.00 0 0.00 776 325 959 396 ...` = 클래스 · 잘림 · 가림 · 각도 · **x1 y1 x2 y2** · (3D 값).
 
-## 🎯 7-5 · YOLO 미세조정 · 실제 사진으로 검증
+## 7-5 · YOLO 미세조정 · 실제 사진으로 검증
 
 | | 공식 과정 | 이 과정 |
 |---|---|---|
@@ -127,11 +160,14 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 - YOLO 레이블 = `클래스 x중심 y중심 너비 높이` (그림 크기로 나눈 0~1).
 - `yolo11n.pt` = COCO 80종으로 미리 학습된 가장 작은 YOLO → 팔레트잭 한 종으로 미세조정.
 - **mAP50** = 예측 상자와 정답이 50% 이상 겹치면 맞은 것으로 칠 때의 평균 정밀도. mAP50-95 는 50~95% 기준 평균 (더 엄격).
-- 함정: `project=` 는 **절대 경로**로 (ultralytics 8.4 는 상대 경로를 한 단계 더 깊이 저장). YOLO 전용 가상환경 `venv_yolo` 를 따로 (Isaac Sim 의 PyTorch 와 섞지 않음).
+
+
+> [!WARNING]
+> **함정** — `project=` 는 **절대 경로**로 (ultralytics 8.4 는 상대 경로를 한 단계 더 깊이 저장). YOLO 전용 가상환경 `venv_yolo` 를 따로 (Isaac Sim 의 PyTorch 와 섞지 않음).
 
 ---
 
-## 🚀 내 실습 — 두 모델을 "같은 검증셋"으로 다시 비교 (✅ 2026-12-02)
+## 내 실습 — 두 모델을 "같은 검증셋"으로 다시 비교 (✅ 2026-12-02)
 
 | 모델 | 학습 데이터 | 학습 시간 (40 epoch) |
 |---|---|---|
@@ -155,8 +191,10 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 | **all** | **0.924** | **0.896** | **0.953** | **0.819** |
 | (강의 수치) | plain 0.75 · all 0.92 | 0.54 · 0.86 | 0.66 · 0.93 | 0.48 · 0.83 |
 
-- 강의 수치와 거의 같음. plain 은 방해물을 본 적이 없어 **절반 가까이 놓치고(R 0.54) 헷갈림(P 0.70)**.
-- ⚠️ **누수 확인**: 검증 60장 중 **11장이 plain 의 학습 그림**이었음 (`yolo_all` 과 `yolo_plain` 을 따로 나누면서 방해물 없는 그림이 겹침). plain 에게 유리한 조건인데도 크게 짐 → 결론은 더 확실. 다음에는 검증셋을 먼저 떼고 학습셋을 만들 것.
+- 강의 수치와 거의 같음. plain 은 방해물을 본 적이 없어 **절반 가까이 놓치고(R 0.54) 헷갈림(P 0.70)**. (그래프는 맨 위 [한눈에](#한눈에))
+
+> [!CAUTION]
+> **누수 확인** — 검증 60장 중 **11장이 plain 의 학습 그림**이었음 (`yolo_all` 과 `yolo_plain` 을 따로 나누면서 방해물 없는 그림이 겹침). plain 에게 유리한 조건인데도 크게 짐 → 결론은 더 확실. 다음에는 검증셋을 먼저 떼고 학습셋을 만들 것 → 자습 [7-1](practice/README.md)에서 해결.
 
 ### ③ 실제 창고 사진 (LOCO 42장, conf 0.4)
 
@@ -174,7 +212,7 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 
 ---
 
-## 🔭 어디에 쓰고 어떻게 응용하나
+## 어디에 쓰고 어떻게 응용하나
 
 **HIL 이 필요한 상황** — 개발 PC 에서 되던 모델을 Jetson 같은 작은 컴퓨터에 올리기 전 · 센서 데이터를 네트워크로 보내는 구조(엣지 ↔ 서버) · 로봇 하드웨어가 아직 없을 때 실제 장치 위에서 먼저 검증.
 
@@ -189,12 +227,12 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 | LOCO 오탐 줄이기: 철망 카고 · 선반 짐 · 랩 씌운 팔레트를 방해물로 추가 · 바닥/벽 재질 랜덤화 (`rep.randomizer.materials`) · 실제 사진 몇 장 섞기 — **하나씩 바꿔 비교** | 7-5 해 볼 것 | ⏳ |
 | Day 04 장면에서 **머그컵 탐지** 데이터셋을 만들어 하드코딩 위치 대신 카메라로 찾아 집기 | [Day 04](../../01-robotics-foundations/day04-integration-mission/README.md) | ⏳ |
 
-## ❓ 해 볼 것 (강의)
+## 해 볼 것 (강의)
 
 - 공식 스크립트처럼 바닥 · 벽 재질 랜덤화를 넣어 보기 (`rep.create.material_omnipbr` + `rep.randomizer.materials`).
 - `--distractors none` 100장만으로 학습하면 실제 사진에서 어떻게 될까? → 위 ② ③ 에서 확인.
 
-## 📁 실습 코드
+## 실습 코드
 
 | 파일 | 하는 일 |
 |---|---|
@@ -202,10 +240,12 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 
 강의 배포 파일 `gpu_diag_node.py` · `sdg_palletjack.py` · `kitti_to_yolo.py` 는 PinkLAB 저작물이라 올리지 않음 (로컬 `~/nvidia_dli/work/day07/labs/`).
 
-## 🏋️ 자습 — 산업 예제
+## 자습 — 산업 예제
 
-[`practice/`](practice/) — 🔧 7-1 누수 없는 데이터셋 · 모델 카드 (공통 시험지 test mAP50: all 0.944 · plain 0.673) · 🔧 7-2 배포 형식별 지연 예산 (TensorRT p95 7.5 ms, 4형식 정확도 동일) · 📝 7-3 오탐 줄이기 SDG · 📝 7-4 실제 조건 지연 · 📝 7-5 FP16 · INT8
+[`practice/`](practice/README.md) — 🔧 7-1 누수 없는 데이터셋 · 모델 카드 (공통 시험지 test mAP50: all 0.944 · plain 0.673) · 🔧 7-2 배포 형식별 지연 예산 (TensorRT p95 7.5 ms, 4형식 정확도 동일) · 📝 7-3 오탐 줄이기 SDG · 📝 7-4 실제 조건 지연 · 📝 7-5 FP16 · INT8
 
-## ⏭️ 다음 (Day 08)
+![배포 형식별 p95 지연](assets/deploy_latency_p95.svg)
+
+## 다음 (Day 08)
 
 Kit App Streaming — Omniverse Kit 앱을 브라우저로 스트리밍하는 디지털 트윈 앱 만들기 · 배포, DLI 2 통합 리뷰 (🎯 통합 미션).
