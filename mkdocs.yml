@@ -1,0 +1,67 @@
+# 학습 기록 사이트 — 저장소의 마크다운을 그대로 사이트로 (GitHub Pages)
+# 로컬 미리보기:  python3 tools/build_site.py serve   → http://127.0.0.1:8000
+site_name: NVIDIA DLI 로보틱스 학습 기록
+site_description: Isaac Sim 5.1 · ROS 2 Jazzy 로 듣는 30일 과정 — 일차 노트 · 실습 · 실험실
+docs_dir: _site_src
+site_dir: _site
+use_directory_urls: true
+repo_url: https://github.com/jacksimuse/nvidia-dli-robotics
+edit_uri: edit/main/
+
+theme:
+  name: material
+  language: ko
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: teal
+      toggle: {icon: material/weather-night, name: 어두운 화면}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: teal
+      toggle: {icon: material/weather-sunny, name: 밝은 화면}
+  font:
+    text: Noto Sans KR
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])'
+  - callouts            # GitHub 알림 문법 > [!WARNING] → 강조 박스 (GitHub 화면과 같은 원본)
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html          # <div class="grid cards" markdown> 숫자 카드
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.tasklist: {custom_checkbox: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - assets/site.css
+
+exclude_docs: |
+  practice/results/*.json
