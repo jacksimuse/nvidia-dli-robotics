@@ -1,0 +1,52 @@
+{
+ "plain": {
+  "weights": "runs_v1/plain/weights/best.pt",
+  "data": "~/nvidia_dli/work/day07/ds_v1/plain/data.yaml",
+  "val": {
+   "P": 0.599,
+   "R": 0.588,
+   "mAP50": 0.619,
+   "mAP50_95": 0.457,
+   "ms_per_img": 2.05
+  },
+  "test": {
+   "P": 0.74,
+   "R": 0.536,
+   "mAP50": 0.673,
+   "mAP50_95": 0.491,
+   "ms_per_img": 1.74
+  },
+  "loco": {
+   "images": 42,
+   "images_with_det": 33,
+   "boxes": 67,
+   "conf": 0.4,
+   "sec": 0.5
+  }
+ },
+ "all": {
+  "weights": "runs_v1/all/weights/best.pt",
+  "data": "~/nvidia_dli/work/day07/ds_v1/all/data.yaml",
+  "val": {
+   "P": 0.954,
+   "R": 0.894,
+   "mAP50": 0.948,
+   "mAP50_95": 0.826,
+   "ms_per_img": 1.51
+  },
+  "test": {
+   "P": 0.917,
+   "R": 0.901,
+   "mAP50": 0.944,
+   "mAP50_95": 0.828,
+   "ms_per_img": 1.55
+  },
+  "loco": {
+   "images": 42,
+   "images_with_det": 39,
+   "boxes": 66,
+   "conf": 0.4,
+   "sec": 0.3
+  }
+ }
+}

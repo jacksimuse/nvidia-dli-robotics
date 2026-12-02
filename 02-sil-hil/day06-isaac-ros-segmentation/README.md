@@ -103,6 +103,10 @@ python3 /workspaces/isaac_ros-dev/mask_counter.py --ros-args -p use_sim_time:=tr
 - [ ] `speeds` · `min_blob` · `near_ratio` 튜닝, 사람이 화면 중앙에 있는지도 반영할지 검토
 - [ ] shuffleseg 모델과 비교 (6-5 해 볼 것)
 
+## 🏋️ 자습 — 산업 예제
+
+[`practice/`](practice/) — 🔧 6-1 안전 감속 노드 고도화 (히스테리시스 · 가감속 제한 · 워치독 · `/diagnostics` · pytest 16개, 실행 중 버그 2개 발견) · 📝 6-2 rosbag 회귀 테스트 · 📝 6-3 화면 영역별 감속
+
 ## ⏭️ 다음 (Day 07 예고 · HIL)
 
 - 같은 구조를 PC 두 대로 나눠 HIL 흉내 → 짝과 `ROS_DOMAIN_ID` 맞추기, 두 PC 간 DDS 전송 확인

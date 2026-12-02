@@ -202,6 +202,10 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 
 강의 배포 파일 `gpu_diag_node.py` · `sdg_palletjack.py` · `kitti_to_yolo.py` 는 PinkLAB 저작물이라 올리지 않음 (로컬 `~/nvidia_dli/work/day07/labs/`).
 
+## 🏋️ 자습 — 산업 예제
+
+[`practice/`](practice/) — 🔧 7-1 누수 없는 데이터셋 · 모델 카드 (공통 시험지 test mAP50: all 0.944 · plain 0.673) · 🔧 7-2 배포 형식별 지연 예산 (TensorRT p95 7.5 ms, 4형식 정확도 동일) · 📝 7-3 오탐 줄이기 SDG · 📝 7-4 실제 조건 지연 · 📝 7-5 FP16 · INT8
+
 ## ⏭️ 다음 (Day 08)
 
 Kit App Streaming — Omniverse Kit 앱을 브라우저로 스트리밍하는 디지털 트윈 앱 만들기 · 배포, DLI 2 통합 리뷰 (🎯 통합 미션).

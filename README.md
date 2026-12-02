@@ -36,6 +36,15 @@ flowchart LR
 
 ✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정
 
+## 🏋️ 자습
+
+수업 노트 다음에 일차 폴더의 `practice/` 에서 **산업 상황으로 다시 푸는 예제**를 한다 — 방법과 체크리스트: [PRACTICE.md](PRACTICE.md)
+
+| 일차 | 🔧 풀이 예제 | 📝 자습 과제 |
+|:---:|---|---|
+| [06](02-sil-hil/day06-isaac-ros-segmentation/practice/) | 안전 감속 노드 고도화 | rosbag 회귀 테스트 · 화면 영역별 감속 |
+| [07](02-sil-hil/day07-hil-sdg/practice/) | 누수 없는 데이터셋 · 모델 카드 · 배포 지연 예산 | 오탐 줄이기 SDG · 실제 조건 지연 · FP16/INT8 |
+
 ## 📂 저장소 구조
 
 ```
@@ -44,7 +53,8 @@ flowchart LR
 │  ├─ README.md                    모듈 요약 · 통합 미션
 │  └─ dayNN-<주제>/
 │     ├─ README.md                 일차 노트
-│     └─ code/                     내 실습 코드
+│     ├─ code/                     내 실습 코드
+│     └─ practice/                 자습 — 산업 예제 (PRACTICE.md)
 ├─ 02-sil-hil/                     DLI 2 (5~8일차)
 ├─ glossary/                       📗 ROS 2 · 로봇 용어 · 📕 DLI 시험 · 퀴즈 대비
 ├─ troubleshooting/                막힌 문제 기록 (TS-번호)
