@@ -85,3 +85,7 @@ course/
 _site_src/
 _site/
 _mkdocs.gen.yml
+
+# ── 로컬 전용: 작성 규칙 · 로컬 설정 안내 (GitHub 는 공부 기록만) ──
+tools/VISUAL_RULES.md
+tools/local-setup/
