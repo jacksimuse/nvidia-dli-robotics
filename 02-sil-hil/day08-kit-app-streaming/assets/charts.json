@@ -1,0 +1,37 @@
+{
+  "charts": [
+    {
+      "file": "first_launch_app_ready.svg",
+      "type": "grouped_bar",
+      "title": "USD Viewer 앱 첫 실행 → app ready 까지 (초)",
+      "categories": [
+        "데스크톱 앱 첫 실행",
+        "스트리밍 앱 첫 실행"
+      ],
+      "series": [
+        {
+          "name": "강사 PC (강의 자료)",
+          "values": [
+            449,
+            124
+          ],
+          "role": "base"
+        },
+        {
+          "name": "내 PC · RTX 5070 Ti Laptop",
+          "values": [
+            81.4,
+            10.1
+          ],
+          "role": "main"
+        }
+      ],
+      "ylim": [
+        0,
+        500
+      ],
+      "fmt": ".1f",
+      "source": "직접 실행 2026-12-03 · Kit 로그의 app ready · 첫 실행은 RTX 셰이더 컴파일, 스트리밍 앱은 그 캐시를 같이 씀"
+    }
+  ]
+}

@@ -248,4 +248,4 @@ writer = rep.WriterRegistry.get("KittiWriter"); writer.attach(rep.create.render_
 
 ## 다음 (Day 08)
 
-Kit App Streaming — Omniverse Kit 앱을 브라우저로 스트리밍하는 디지털 트윈 앱 만들기 · 배포, DLI 2 통합 리뷰 (🎯 통합 미션).
+[Kit App Streaming](../day08-kit-app-streaming/README.md) — Omniverse Kit 앱을 브라우저로 스트리밍하는 디지털 트윈 앱 만들기 · 배포, DLI 2 통합 리뷰 (🎯 통합 미션).

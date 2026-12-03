@@ -12,7 +12,7 @@ charts.json 형식 (차트 하나 = 항목 하나):
                 {"name": "all",   "values": [...], "role": "main"}],
      "reference": {"name": "강의 수치", "values": [[...], [...]]},   # 선택 — 시리즈별 눈금
     {"type": "hbar", ..., "highlight": "min" | "max" | "none"}   # 초록 강조 막대 (기본 min)
-     "ylim": [0, 1], "source": "출처 한 줄"},
+     "ylim": [0, 1], "fmt": ".2f", "source": "출처 한 줄"},   # fmt = 막대 값 표시 형식 (기본 .2f)
     {"type": "hbar", "categories": [...], "values": [...], "limit": 33.3, "limit_label": "...", "unit": "ms"},
     {"type": "line", "x": [...], "series": [...], "xlabel": "...", "ylabel": "...", "invert_x": true}
   ]}
@@ -90,9 +90,15 @@ def grouped_bar(spec, out):
         color = C_MAIN if s.get("role") == "main" else C_BASE
         xs = [c + (i - (n - 1) / 2) * w for c in range(len(cats))]
         bars = ax.bar(xs, s["values"], width=w * 0.92, color=color, label=s["name"], zorder=2)
-        for b, v in zip(bars, s["values"]):   # 값은 막대 안쪽 위에 (기준 눈금과 겹치지 않게)
-            ax.text(b.get_x() + b.get_width() / 2, v / 2, f"{v:.2f}",
-                    ha="center", va="center", fontsize=9, color="white")
+        top = spec.get("ylim", [0, max(max(x["values"]) for x in series)])[1]
+        for b, v in zip(bars, s["values"]):   # 값은 막대 안쪽에 (기준 눈금과 겹치지 않게), 짧은 막대는 위에
+            label = format(v, spec.get("fmt", ".2f"))
+            if v < top * 0.12:
+                ax.text(b.get_x() + b.get_width() / 2, v + top * 0.02, label,
+                        ha="center", va="bottom", fontsize=9, color=color, fontweight="bold")
+            else:
+                ax.text(b.get_x() + b.get_width() / 2, v / 2, label,
+                        ha="center", va="center", fontsize=9, color="white")
         if ref:
             for x, rv in zip(xs, ref["values"][i]):
                 ax.plot([x - w * 0.46, x + w * 0.46], [rv, rv], color=C_REF, lw=1.6, zorder=3)

@@ -109,8 +109,10 @@ days:
     status: done
   - id: day08
     module: dli2
-    label: 통합 미션
-    topic: DLI 2 통합 미션
+    folder: day08-kit-app-streaming
+    label: Kit App Streaming
+    topic: Kit 앱을 GPU 서버에서 돌리고 브라우저로 스트리밍 · 웹 ↔ Kit 커스텀 메시지 · 컨테이너 · DLI 2 리뷰 · 미션
+    made: USD Viewer 앱 생성 · 빌드 · 실행 — 첫 실행 81 s (강사 PC 449 s), 스트리밍 앱 10 s
     requires: [day07]
-    status: planned
+    status: wip
     mission: true

@@ -5,7 +5,7 @@
 **Isaac Sim 5.1 · ROS 2 Jazzy 로 듣는 30일 로보틱스 과정을, 하루 한 폴더씩 정리하는 공부 블로그**
 
 [![Days](https://img.shields.io/badge/%EC%99%84%EB%A3%8C-6%20%2F%2030%EC%9D%BC%EC%B0%A8-76b900)](#커리큘럼)
-[![Hours](https://img.shields.io/badge/%EC%88%98%EC%97%85-56%EC%8B%9C%EA%B0%84-818cf8)](#커리큘럼)
+[![Hours](https://img.shields.io/badge/%EC%88%98%EC%97%85-64%EC%8B%9C%EA%B0%84-818cf8)](#커리큘럼)
 [![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-5.1-76b900?logo=nvidia&logoColor=white)](https://docs.isaacsim.omniverse.nvidia.com/)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/jazzy/)
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
@@ -47,7 +47,7 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | [**DLI 2** · SIL · HIL](02-sil-hil/) | [05](02-sil-hil/day05-sil-hil-ros2/) | SIL · HIL 개념 · `/cmd_vel` 로 구동 | ⚙️ Action Graph 를 코드로 재생성 | ✅ |
 | | [06](02-sil-hil/day06-isaac-ros-segmentation/) | Isaac ROS 영상 분할 (UNet · TensorRT) | 🚶 사람 수 → 속도 제어 노드 | 🔄 |
 | | [07](02-sil-hil/day07-hil-sdg/) | HIL (PC 두 대) · 합성 데이터(SDG) · YOLO 미세조정 | 📦 같은 검증셋 비교: 600장 모델 mAP50 0.95 vs 100장 0.63 | ✅ |
-| | 08 | 🎯 통합 미션 | | ⏳ |
+| | [08](02-sil-hil/day08-kit-app-streaming/) | 🎯 Kit App Streaming · 웹 ↔ Kit 메시지 · DLI 2 미션 | 🖥️ USD Viewer 앱 첫 실행 81 s (강사 PC 449 s) · 스트리밍 앱 10 s | 🔄 |
 | DLI 3 ~ 8 | 09~30 | 강화학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
 
 ✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차
