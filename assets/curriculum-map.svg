@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 800" width="1040" height="800" font-family="'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" role="img" aria-label="커리큘럼 지도: 가운데 시작점에서 모듈별로 일차가 뻗어 나간다">
+<rect width="1040" height="800" rx="18" fill="#0f172a"/>
+<path d="M520,400 L208.2,580.0 A360,360 0 0 1 265.4,145.4 Z" fill="#76b900" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="208.2" y2="580.0" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="24.0" y="356.4" text-anchor="start" font-size="15" font-weight="700" fill="#76b900">DLI 1 · Robotics Foundations</text>
+<path d="M520,400 L265.4,145.4 A360,360 0 0 1 700.0,88.2 Z" fill="#2dd4bf" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="265.4" y2="145.4" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="460.6" y="36.2" text-anchor="middle" font-size="15" font-weight="700" fill="#2dd4bf">DLI 2 · SIL · HIL 검증</text>
+<path d="M520,400 L700.0,88.2 A360,360 0 0 1 880.0,400.0 Z" fill="#a78bfa" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="700.0" y2="88.2" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="1016.0" y="219.0" text-anchor="end" font-size="15" font-weight="700" fill="#a78bfa">DLI 3 · 로봇 학습</text>
+<path d="M520,400 L880.0,400.0 A360,360 0 0 1 700.0,711.8 Z" fill="#fbbf24" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="880.0" y2="400.0" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="1016.0" y="591.0" text-anchor="end" font-size="15" font-weight="700" fill="#fbbf24">DLI 4 · ROS 2 가속</text>
+<path d="M520,400 L700.0,711.8 A360,360 0 0 1 426.8,747.7 Z" fill="#60a5fa" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="700.0" y2="711.8" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="579.4" y="773.8" text-anchor="middle" font-size="15" font-weight="700" fill="#60a5fa">DLI 5 · 6 · 디지털 트윈</text>
+<path d="M520,400 L426.8,747.7 A360,360 0 0 1 208.2,580.0 Z" fill="#f472b6" fill-opacity=".07"/>
+<line x1="520" y1="400" x2="426.8" y2="747.7" stroke="#475569" stroke-dasharray="3 6" stroke-opacity=".6"/>
+<text x="243.0" y="700.1" text-anchor="middle" font-size="15" font-weight="700" fill="#f472b6">DLI 7 · 8 · 종합 · 인증</text>
+<path d="M520.0,400.0 Q476.1,394.6 412.8,386.8" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M412.8,386.8 Q403.0,404.9 341.8,425.1" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M341.8,425.1 Q344.6,395.9 270.5,364.9" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M270.5,364.9 Q285.8,401.8 198.4,439.5" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M341.8,425.1 Q400.3,340.4 533.2,292.8" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M533.2,292.8 Q515.1,283.0 494.9,221.8" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M494.9,221.8 Q524.1,224.6 555.1,150.5" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M555.1,150.5 Q518.2,165.8 480.5,78.4" fill="none" stroke="#475569" stroke-opacity="0.9" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="736.5" cy="275.0" r="34" fill="#0f172a" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="736.5" y="280.0" text-anchor="middle" font-size="13" fill="#a78bfa">예정</text>
+<text x="736.5" y="331.0" text-anchor="middle" font-size="13" fill="#94a3b8">로봇 학습 (강화학습)</text>
+<circle cx="736.5" cy="525.0" r="34" fill="#0f172a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="736.5" y="530.0" text-anchor="middle" font-size="13" fill="#fbbf24">예정</text>
+<text x="736.5" y="581.0" text-anchor="middle" font-size="13" fill="#94a3b8">ROS 2 가속 (Isaac ROS)</text>
+<circle cx="554.8" cy="647.6" r="34" fill="#0f172a" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="554.8" y="652.6" text-anchor="middle" font-size="13" fill="#60a5fa">예정</text>
+<text x="554.8" y="703.6" text-anchor="middle" font-size="13" fill="#94a3b8">디지털 트윈</text>
+<circle cx="366.1" cy="597.0" r="34" fill="#0f172a" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="366.1" y="602.0" text-anchor="middle" font-size="13" fill="#f472b6">예정</text>
+<text x="366.1" y="653.0" text-anchor="middle" font-size="13" fill="#94a3b8">종합 · 인증</text>
+<circle cx="520" cy="400" r="46" fill="#1e293b" stroke="#e2e8f0" stroke-opacity=".5" stroke-width="2"/>
+<text x="520" y="396" text-anchor="middle" font-size="15" font-weight="700" fill="#e2e8f0">시작</text>
+<text x="520" y="416" text-anchor="middle" font-size="11" fill="#94a3b8">2026-11-23</text>
+<g >
+<title>Day 01 · 자율로봇 전체 그림</title>
+<circle class="dot" cx="412.8" cy="386.8" r="24" fill="#76b900"/>
+<text x="412.8" y="392.8" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">01</text>
+<text x="412.8" y="351.8" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">자율로봇 전체 그림</text>
+</g>
+<g >
+<title>Day 02 · 첫 로봇 조립</title>
+<circle class="dot" cx="341.8" cy="425.1" r="24" fill="#76b900"/>
+<text x="341.8" y="431.1" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">02</text>
+<text x="341.8" y="470.1" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">첫 로봇 조립</text>
+</g>
+<g >
+<title>Day 03 · 로봇 에셋 가져오기</title>
+<circle class="dot" cx="270.5" cy="364.9" r="24" fill="#76b900"/>
+<text x="270.5" y="370.9" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">03</text>
+<text x="270.5" y="329.9" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">로봇 에셋 가져오기</text>
+</g>
+<g >
+<title>Day 04 · 통합 미션 · 픽앤플레이스</title>
+<circle cx="198.4" cy="439.5" r="31" fill="none" stroke="#76b900" stroke-width="2" stroke-opacity=".8"/>
+<circle class="dot" cx="198.4" cy="439.5" r="24" fill="#76b900"/>
+<text x="198.4" y="445.5" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">04</text>
+<text x="198.4" y="490.5" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">통합 미션 · 픽앤플레이스</text>
+</g>
+<g >
+<title>Day 05 · SIL · HIL · /cmd_vel</title>
+<circle class="dot" cx="533.2" cy="292.8" r="24" fill="#2dd4bf"/>
+<text x="533.2" y="298.8" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">05</text>
+<text x="567.2" y="297.8" text-anchor="start" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">SIL · HIL · /cmd_vel</text>
+</g>
+<g >
+<title>Day 06 · Isaac ROS 영상 분할</title>
+<circle class="dot" cx="494.9" cy="221.8" r="24" fill="#2dd4bf" fill-opacity=".28" stroke="#2dd4bf" stroke-width="3"/>
+<path d="M494.9,197.8 A24,24 0 0 1 494.9,245.8 Z" fill="#2dd4bf"/>
+<text x="494.9" y="227.8" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="3">06</text>
+<text x="460.9" y="226.8" text-anchor="end" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">Isaac ROS 영상 분할</text>
+</g>
+<g >
+<title>Day 07 · HIL · 합성 데이터</title>
+<circle class="dot" cx="555.1" cy="150.5" r="24" fill="#2dd4bf"/>
+<text x="555.1" y="156.5" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">07</text>
+<text x="589.1" y="155.5" text-anchor="start" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">HIL · 합성 데이터</text>
+</g>
+<g >
+<title>Day 08 · 통합 미션</title>
+<circle cx="480.5" cy="78.4" r="31" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-opacity=".8"/>
+<circle class="dot" cx="480.5" cy="78.4" r="24" fill="#0f172a" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="480.5" y="84.4" text-anchor="middle" font-size="16" font-weight="700" fill="#2dd4bf">08</text>
+<text x="440.5" y="83.4" text-anchor="end" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">통합 미션</text>
+</g>
+<g font-size="12" fill="#94a3b8">
+<circle cx="38" cy="708" r="8" fill="#e2e8f0"/><text x="54" y="712">완료</text>
+<circle cx="38" cy="732" r="8" fill="#e2e8f0" fill-opacity=".28" stroke="#e2e8f0" stroke-width="2"/><path d="M38,724 A8,8 0 0 1 38,740 Z" fill="#e2e8f0"/><text x="54" y="736">일부 실습 남음</text>
+<circle cx="38" cy="756" r="8" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="54" y="760">예정</text>
+<circle cx="38" cy="780" r="7" fill="none" stroke="#e2e8f0"/><circle cx="38" cy="780" r="10" fill="none" stroke="#e2e8f0"/><text x="54" y="784">통합 미션</text>
+</g>
+<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">6 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
+</svg>

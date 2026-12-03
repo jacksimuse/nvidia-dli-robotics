@@ -45,8 +45,23 @@ def collect():
             shutil.copy2(src, dst)
         n += 1
     (SRC / "assets").mkdir(exist_ok=True)
-    shutil.copy2(ROOT / "tools" / "site" / "site.css", SRC / "assets" / "site.css")
+    for f in ("site.css", "map.js"):
+        shutil.copy2(ROOT / "tools" / "site" / f, SRC / "assets" / f)
+    interactive_map()
     print(f"파일 {n}개 → {SRC.relative_to(ROOT)}/")
+
+
+def interactive_map():
+    """첫 화면(README)의 지도 그림을 누를 수 있는 지도 + 오른쪽 요약 창으로 바꾼다 (GitHub 에서는 그림 그대로)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import make_map
+    readme = SRC / "README.md"
+    text = readme.read_text(encoding="utf-8").replace('<div align="center">', '<div align="center" markdown>', 1)
+    block = ('<div class="cmap">\n<div class="cmap-stage">\n' + make_map.svg(interactive=True) +
+             '\n</div>\n<aside class="cmap-panel"><p class="cmap-hint">원을 누르면 그 일차의 요약이 여기 열립니다.</p></aside>\n</div>\n'
+             '<script type="application/json" id="cmap-data">' + make_map.panel_data().replace("</", "<\\/") + '</script>\n')
+    new, n = re.subn(r"^!\[[^\]]*\]\(assets/curriculum-map\.svg\)\s*$", lambda m: block, text, count=1, flags=re.M)
+    readme.write_text("---\nhide:\n  - navigation\n  - toc\n---\n" + new, encoding="utf-8")   # 첫 화면은 지도를 넓게
 
 
 def title(md: Path) -> str:

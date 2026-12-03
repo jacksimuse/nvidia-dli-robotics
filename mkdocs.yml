@@ -63,5 +63,8 @@ markdown_extensions:
 extra_css:
   - assets/site.css
 
+extra_javascript:
+  - assets/map.js
+
 exclude_docs: |
   practice/results/*.json

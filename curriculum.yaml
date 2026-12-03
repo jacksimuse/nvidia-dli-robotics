@@ -1,0 +1,116 @@
+# 커리큘럼 지도 데이터 — README 의 지도 그림과 사이트 첫 화면 지도가 이 파일에서 만들어진다.
+#   python3 tools/make_map.py   → assets/curriculum-map.svg
+# angle: 모듈이 뻗는 방향 (위 0°, 시계 방향) · span: 모듈 구역 [시작°, 끝°]. 시작점(가운데)에서 바깥으로 일차가 이어진다.
+# 일차가 있는 모듈은 angle 을 0 · 90 · 180 · 270 중 하나로 두면 이름표가 겹치지 않는다.
+# status: done ✅ · wip 🔄 · planned ⏳     mission: true = 🎯 통합 미션 일차
+
+course:
+  title: NVIDIA DLI 로보틱스 과정
+  period: 2026-11-23 ~ 2027-01-05
+  days_total: 30
+  hours_per_day: 8
+
+modules:
+  - id: dli1
+    title: DLI 1 · Robotics Foundations
+    short: Foundations
+    folder: 01-robotics-foundations
+    color: "#76b900"
+    angle: 270
+    span: [240, 315]
+  - id: dli2
+    title: DLI 2 · SIL · HIL 검증
+    short: SIL · HIL
+    folder: 02-sil-hil
+    color: "#2dd4bf"
+    angle: 0
+    span: [315, 30]
+  - id: dli3
+    title: DLI 3 · 로봇 학습
+    short: 로봇 학습 (강화학습)
+    color: "#a78bfa"
+    angle: 60
+    span: [30, 90]
+  - id: dli4
+    title: DLI 4 · ROS 2 가속
+    short: ROS 2 가속 (Isaac ROS)
+    color: "#fbbf24"
+    angle: 120
+    span: [90, 150]
+  - id: dli56
+    title: DLI 5 · 6 · 디지털 트윈
+    short: 디지털 트윈
+    color: "#60a5fa"
+    angle: 172
+    span: [150, 195]
+  - id: dli78
+    title: DLI 7 · 8 · 종합 · 인증
+    short: 종합 · 인증
+    color: "#f472b6"
+    angle: 218
+    span: [195, 240]
+
+days:
+  - id: day01
+    module: dli1
+    folder: day01-autonomous-robots
+    label: 자율로봇 전체 그림
+    topic: 센싱 → 인지 → 위치추정 → 계획 → 제어 · 차동구동 · PID · A*
+    made: 강의 실습 실행 (Python 으로 차동구동 · PID · A* 계산)
+    status: done
+  - id: day02
+    module: dli1
+    folder: day02-first-robot
+    label: 첫 로봇 조립
+    topic: 기본 도형 조립 · OmniGraph 키보드 조종 · 라이다/카메라 → ROS 2 → RViz2
+    made: 달 탐사 로버 게임 · 주행 튜닝 (선회 5°/s → 60°/s)
+    requires: [day01]
+    status: done
+  - id: day03
+    module: dli1
+    folder: day03-robot-assets
+    label: 로봇 에셋 가져오기
+    topic: URDF → USD · ROS 2 그래프 · TF · RViz
+    made: S자 코스 자율주행 1.6 m/s · 충돌 0
+    requires: [day02]
+    status: done
+  - id: day04
+    module: dli1
+    folder: day04-integration-mission
+    label: 통합 미션 · 픽앤플레이스
+    topic: 로봇팔 + 그리퍼 조립 · 창고 장면 · IK
+    made: UR10e 머그컵 픽앤플레이스 3/3
+    requires: [day03]
+    status: done
+    mission: true
+  - id: day05
+    module: dli2
+    folder: day05-sil-hil-ros2
+    label: SIL · HIL · /cmd_vel
+    topic: SIL · HIL 개념 · /cmd_vel 로 Isaac Sim 로봇 구동
+    made: Action Graph 를 코드로 다시 만들기
+    requires: [day02]
+    status: done
+  - id: day06
+    module: dli2
+    folder: day06-isaac-ros-segmentation
+    label: Isaac ROS 영상 분할
+    topic: Isaac ROS 영상 분할 (UNet · TensorRT)
+    made: 사람 수 → 속도 제어 노드 · 안전 감속 자습
+    requires: [day05]
+    status: wip
+  - id: day07
+    module: dli2
+    folder: day07-hil-sdg
+    label: HIL · 합성 데이터
+    topic: HIL (PC 두 대) · 합성 데이터(SDG) · YOLO 미세조정
+    made: 같은 검증셋 비교 — 600장 모델 mAP50 0.95 vs 100장 0.63
+    requires: [day06]
+    status: done
+  - id: day08
+    module: dli2
+    label: 통합 미션
+    topic: DLI 2 통합 미션
+    requires: [day07]
+    status: planned
+    mission: true

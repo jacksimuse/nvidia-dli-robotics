@@ -5,3 +5,24 @@
 /* 차트 SVG 는 흰 배경 — 어두운 화면에서도 카드처럼 보이게 */
 .md-typeset img[src$=".svg"] { border-radius: 10px; border: 1px solid var(--md-default-fg-color--lightest); background: #fff; padding: 4px; }
 .md-typeset table:not([class]) { font-size: .74rem; }
+
+/* 첫 화면 커리큘럼 지도 (tools/make_map.py + map.js) */
+.cmap { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem; align-items: start; margin: 1rem 0 2rem; }
+.cmap-stage svg { width: 100%; height: auto; display: block; }
+.cmap-day { cursor: pointer; transition: opacity .2s; outline: none; }
+.cmap-day:hover .dot, .cmap-day:focus .dot { stroke: #fff; stroke-width: 3; }
+.cmap.has-focus .cmap-day:not(.is-near) { opacity: .35; }
+.cmap-day.is-active .dot { stroke: #fff; stroke-width: 4; }
+.cmap-panel { position: sticky; top: 4.5rem; border: 1px solid var(--md-default-fg-color--lightest); border-top: 4px solid var(--cmap-color, #76b900);
+  border-radius: 12px; padding: .9rem 1rem; font-size: .74rem; background: var(--md-default-bg-color); }
+.cmap-panel h3 { margin: .1rem 0 .3rem; font-size: 1rem; }
+.cmap-module { margin: 0; color: var(--cmap-color); font-weight: 700; font-size: .68rem; }
+.cmap-status { margin: 0 0 .6rem; color: var(--md-default-fg-color--light); }
+.cmap-panel dl { margin: 0 0 .8rem; }
+.cmap-panel dt { font-weight: 700; margin-top: .5rem; }
+.cmap-panel dd { margin: .15rem 0 0; }
+.cmap-chip { border: 1px solid var(--md-default-fg-color--lighter); border-radius: 999px; padding: .1rem .55rem; margin: .1rem 0; font-size: .66rem; cursor: pointer; background: none; color: inherit; }
+.cmap-chip:hover { border-color: var(--cmap-color); color: var(--cmap-color); }
+.cmap-none { color: var(--md-default-fg-color--light); }
+.cmap-hint { color: var(--md-default-fg-color--light); }
+@media (max-width: 960px) { .cmap { grid-template-columns: 1fr; } .cmap-panel { position: static; } }

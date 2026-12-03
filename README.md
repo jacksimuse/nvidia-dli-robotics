@@ -1,26 +1,42 @@
-# 🤖 NVIDIA DLI 로보틱스 과정 — 학습 기록
+<div align="center">
 
-> PinkLAB 이 NVIDIA DLI(Deep Learning Institute) 로보틱스 과정을 **Isaac Sim 5.1 · ROS 2 Jazzy · Ubuntu 24.04** 로 옮겨 진행하는 30일 과정을 들으며 정리하는 저장소입니다.
-> 일차마다 **강의 핵심 요약 + 다이어그램 + 함정 + 내가 실습·확장한 코드와 결과**를 한 폴더에 담습니다.
-> 강의 원본(PDF · 슬라이드 · 강사 배포 코드)은 저작권이 PinkLAB 에 있어 올리지 않습니다.
+# NVIDIA DLI 로보틱스 학습 기록
 
-## 🗺️ 30일 로드맵
+**Isaac Sim 5.1 · ROS 2 Jazzy 로 듣는 30일 로보틱스 과정을, 하루 한 폴더씩 정리하는 공부 블로그**
 
-```mermaid
-flowchart LR
-    A["DLI 1<br/>Robotics Foundations<br/>1~4일차"] --> B["DLI 2<br/>SIL · HIL 검증<br/>5~8일차"]
-    B --> C["DLI 3<br/>로봇 학습<br/>(강화학습)"]
-    C --> D["DLI 4<br/>ROS 2 가속<br/>(Isaac ROS)"]
-    D --> E["DLI 5 · 6<br/>디지털 트윈"]
-    E --> F["DLI 7 · 8<br/>종합 · 인증"]
-    style A fill:#76b900,color:#fff
-    style B fill:#76b900,color:#fff
-```
+[![Days](https://img.shields.io/badge/%EC%99%84%EB%A3%8C-6%20%2F%2030%EC%9D%BC%EC%B0%A8-76b900)](#커리큘럼)
+[![Hours](https://img.shields.io/badge/%EC%88%98%EC%97%85-56%EC%8B%9C%EA%B0%84-818cf8)](#커리큘럼)
+[![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-5.1-76b900?logo=nvidia&logoColor=white)](https://docs.isaacsim.omniverse.nvidia.com/)
+[![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/jazzy/)
+[![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 
-**로봇을 시뮬레이터에 넣고 → 검증하고 → 학습시키고 → ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인증**
-2026-11-23 ~ 2027-01-05 · 하루 8시간 · 30 훈련일 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차 · 목표 자격증 NVIDIA-Certified Professional: OpenUSD Development
+[학습 기록 사이트](https://jacksimuse.github.io/nvidia-dli-robotics/) · [커리큘럼](#커리큘럼) · [이렇게 공부합니다](#이렇게-공부합니다) · [일차 노트](#일차-노트-구성) · [자습](#자습--산업-예제로-다시-풀기) · [저장소 구조](#저장소-구조)
 
-## 📅 진도
+</div>
+
+![커리큘럼 지도. 가운데 시작점에서 DLI 1 은 왼쪽, DLI 2 는 위쪽으로 일차가 이어지고, 아직 시작하지 않은 DLI 3~8 은 점선 원으로 남아 있다](assets/curriculum-map.svg)
+
+## 소개
+
+PinkLAB 이 NVIDIA DLI(Deep Learning Institute) 로보틱스 과정을 **Isaac Sim 5.1 · ROS 2 Jazzy · Ubuntu 24.04** 로 옮겨 진행하는
+30일 과정(2026-11-23 ~ 2027-01-05, 하루 8시간)을 들으며 쓰는 기록입니다. 로봇을 시뮬레이터에 넣고 → 검증하고 → 학습시키고 →
+ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인증까지 갑니다. 목표 자격증은 NVIDIA-Certified Professional: OpenUSD Development 입니다.
+
+강의 원본(PDF · 슬라이드 · 강사 배포 코드)은 저작권이 PinkLAB · NVIDIA 에 있어 올리지 않고, **내가 이해한 내용과 직접 돌린 코드 · 숫자**만 남깁니다.
+
+## 이렇게 공부합니다
+
+- **하루 = 폴더 하나**: 그날 배운 것, 다이어그램, 빠지기 쉬운 함정, 내가 실습 · 확장한 코드와 결과를 일차 폴더 하나에 모읍니다.
+- **숫자로 남기기**: "잘 됐다" 대신 mAP50 0.95 vs 0.63, 선회 5°/s → 60°/s, 자율주행 1.6 m/s 처럼 잰 값을 남깁니다. 직접 돌려 확인한 값은 ✅, 강의 · 강사 PC 값은 따로 표시합니다.
+- **강의 다음 한 걸음**: 강의 실습을 그대로 따라 하는 데서 끝내지 않고, 게임 · 자율주행 코스 · 픽앤플레이스처럼 하나씩 더 만들어 봅니다.
+- **만져 보는 실험실**: 개념은 슬라이더로 바꿔 보는 작은 웹 페이지(`lab/index.html`)로 다시 봅니다 — IoU, 지연 예산 같은 것들.
+- **다음 날 산업 예제로 다시 풀기**: 수업은 "기능이 돈다"까지, 자습은 "남에게 넘길 수 있다"까지 — 테스트 · 데이터셋 카드 · 지연 예산을 붙입니다.
+- **용어집 · 시험 대비**: 새 용어와 퀴즈 문답을 모아 두고 자격시험 준비에 씁니다.
+
+## 커리큘럼
+
+지도에서 원 하나가 일차 하나이고, 선은 먼저 들으면 좋은 일차를 잇습니다. 채운 원은 완료, 반만 채운 원은 일부 실습이 남은 일차, 점선 원은 예정입니다.
+[학습 기록 사이트](https://jacksimuse.github.io/nvidia-dli-robotics/)에서는 원을 누르면 그 일차의 요약과 노트 링크가 열립니다.
 
 | 모듈 | 일차 | 주제 | 내가 만든 것 | 상태 |
 |---|:---:|---|---|:---:|
@@ -34,34 +50,32 @@ flowchart LR
 | | 08 | 🎯 통합 미션 | | ⏳ |
 | DLI 3 ~ 8 | 09~30 | 강화학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
 
-✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정
+✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차
 
-## 🏋️ 자습
+## 일차 노트 구성
 
-수업 노트 다음에 일차 폴더의 `practice/` 에서 **산업 상황으로 다시 푸는 예제**를 한다 — 방법과 체크리스트: [PRACTICE.md](PRACTICE.md)
+![Day 07 대표 차트: 같은 검증셋으로 다시 잰 두 모델의 mAP50](02-sil-hil/day07-hil-sdg/assets/compare_same_val.svg)
+
+일차 노트(`dayNN-<주제>/README.md`)는 위에서 아래로 이렇게 읽힙니다. [Day 07](02-sil-hil/day07-hil-sdg/) 이 가장 잘 정리된 예시입니다.
+
+1. **오늘의 질문** — 이 날 풀려는 물음 한 줄
+2. **한눈에** — 핵심 숫자 카드 3개와 대표 차트, 오늘의 함정 하나
+3. **한 장 요약** — 강의 흐름을 다이어그램 하나로
+4. **강의 내용** — 절마다 개념 → 실습 명령 → 결과
+5. **내 실습** — 강의에서 한 걸음 더 나간 것과 직접 잰 숫자 (✅ 날짜)
+6. **어디에 쓰나** — 실제 로봇 · 현장에서의 응용
+7. **실습 코드 · 자습 · 다음 일차** 링크
+
+## 자습 — 산업 예제로 다시 풀기
+
+수업 다음 날, 같은 일차 폴더의 `practice/` 에서 현장에서 부딪힐 상황으로 다시 풀어 봅니다. 방법은 [PRACTICE.md](PRACTICE.md) 에 있습니다.
 
 | 일차 | 🔧 풀이 예제 | 📝 자습 과제 |
 |:---:|---|---|
 | [06](02-sil-hil/day06-isaac-ros-segmentation/practice/) | 안전 감속 노드 고도화 | rosbag 회귀 테스트 · 화면 영역별 감속 |
 | [07](02-sil-hil/day07-hil-sdg/practice/) | 누수 없는 데이터셋 · 모델 카드 · 배포 지연 예산 | 오탐 줄이기 SDG · 실제 조건 지연 · FP16/INT8 |
 
-## 📂 저장소 구조
-
-```
-├─ README.md                       ← 지금 이 페이지 (로드맵 · 진도)
-├─ 01-robotics-foundations/        DLI 1 (1~4일차)
-│  ├─ README.md                    모듈 요약 · 통합 미션
-│  └─ dayNN-<주제>/
-│     ├─ README.md                 일차 노트
-│     ├─ code/                     내 실습 코드
-│     └─ practice/                 자습 — 산업 예제 (PRACTICE.md)
-├─ 02-sil-hil/                     DLI 2 (5~8일차)
-├─ glossary/                       📗 ROS 2 · 로봇 용어 · 📕 DLI 시험 · 퀴즈 대비
-├─ troubleshooting/                막힌 문제 기록 (TS-번호)
-└─ setup/                          실습 환경 · 코드 실행 방법
-```
-
-## 🧵 일차를 관통하는 흐름
+## 일차를 관통하는 흐름
 
 같은 개념이 일차마다 모양을 바꿔 다시 나옵니다.
 
@@ -92,10 +106,38 @@ flowchart TB
 | OmniGraph (Action Graph) | Day 02 | Day 02 라이다 · 카메라 · Day 05 ROS 2 구동 |
 | ROS 2 ↔ Isaac Sim 브리지 | Day 01 | 모든 일차 |
 
-## 📚 함께 보기
+## 저장소 구조
+
+```text
+nvidia-dli-robotics/
+├── README.md                     # 지금 이 페이지 (지도 · 진도)
+├── curriculum.yaml               # 지도 데이터: 모듈 · 일차 · 먼저 들으면 좋은 일차
+├── 01-robotics-foundations/      # DLI 1 (1~4일차)
+│   ├── README.md                 # 모듈 요약 · 통합 미션
+│   └── dayNN-<주제>/
+│       ├── README.md             # 일차 노트
+│       ├── assets/               # 차트 (charts.json → SVG)
+│       ├── code/                 # 내 실습 코드
+│       ├── lab/index.html        # 만져 보는 실험실
+│       └── practice/             # 자습 — 산업 예제
+├── 02-sil-hil/                   # DLI 2 (5~8일차)
+├── glossary/                     # ROS 2 · 로봇 용어, DLI 시험 · 퀴즈 대비
+├── troubleshooting/              # 오래 막혔던 문제와 해결
+├── setup/                        # 실습 환경 · 코드 실행 방법
+└── tools/                        # 사이트 · 지도 · 차트 만드는 스크립트
+```
+
+## 사이트를 내 컴퓨터에서 보기
+
+```bash
+pip install mkdocs-material mkdocs-callouts
+python3 tools/build_site.py serve     # http://127.0.0.1:8000
+```
+
+`main` 에 올리면 GitHub Actions 가 같은 사이트를 [GitHub Pages](https://jacksimuse.github.io/nvidia-dli-robotics/) 로 배포합니다.
+
+## 함께 보기
 
 - 용어집: [📗 ROS 2 · 로봇 용어](glossary/ros2-robotics.md) · [📕 DLI 시험 · 퀴즈 대비](glossary/dli-exam.md)
 - 실습 환경 · 실행 방법: [setup/](setup/README.md)
 - 문제 해결: [TS-001 컨테이너 ↔ 호스트 ROS 2 통신](troubleshooting/TS-001_container-fastdds-shm.md)
-
-> **표시 규칙** ✅ 직접 실행해서 확인 · ⚠️ 코드만 작성했거나 아직 확인 못 함
