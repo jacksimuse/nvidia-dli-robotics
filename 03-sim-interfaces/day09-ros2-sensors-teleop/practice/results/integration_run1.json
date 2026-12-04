@@ -1,0 +1,32 @@
+{
+  "ROS_DOMAIN_ID": "27",
+  "odom_hz_at_start": 44.0,
+  "A_hold_release": {
+    "peak_cmd_mps": 0.5,
+    "max_cmd_accel_mps2": 1.0,
+    "odom_peak_mps": 0.5,
+    "distance_while_held_m": 0.65,
+    "release_to_zero_cmd_s": 0.817,
+    "distance_after_release_m": 0.294
+  },
+  "B_estop": {
+    "odom_vx_before_space_mps": -0.5,
+    "space_to_zero_cmd_s": 0.013,
+    "distance_after_space_m": 0.062
+  },
+  "C_sigterm": {
+    "exit_code": 0,
+    "zero_sent_s": true
+  },
+  "D_sigkill": {
+    "odom_vx_before_kill_mps": -0.5,
+    "cmd_msgs_after_kill": 0,
+    "odom_vx_1s_after_kill_mps": -0.5,
+    "distance_2s_after_kill_m": 0.7,
+    "robot_kept_moving": true,
+    "stale_publishers_2s_after_kill": 2
+  },
+  "E_bad_config": {
+    "exit_code": 2
+  }
+}
