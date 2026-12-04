@@ -12,6 +12,7 @@
 ## 막힌 것
 
 - RViz 에 점 구름이 안 나옴 — 도메인 불일치(Isaac Sim 27 · 터미널 4) + 라이다 그래프 연결 누락 → [TS-002](../../troubleshooting/TS-002_rviz-lidar-domain-graph.md)
+- 코드(`og.Controller`)로 만든 `/cmd_vel` 그래프의 바퀴 이름이 USD 에 저장 안 됨 — `og.Controller.attribute().set()` 은 Fabric 에만 씀 → [TS-003](../../troubleshooting/TS-003_omnigraph-set-not-saved-to-usd.md)
 
 ## 자습
 

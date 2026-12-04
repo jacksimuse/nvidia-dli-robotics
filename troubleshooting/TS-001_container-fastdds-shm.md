@@ -3,7 +3,7 @@ type: troubleshooting
 id: TS-001
 title: 컨테이너에서 호스트 Isaac Sim ROS 2 토픽 안 보임 — FastDDS 공유메모리
 date: 2026-12-01
-project: nvidia-dli-course
+project: general
 tags: [ros2, isaac-sim, docker, fastdds]
 status: solved
 related: []
