@@ -18,7 +18,7 @@ import termios
 import tty
 
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist, TwistStamped
 from rclpy.node import Node
 
 from keyio import read_available
@@ -41,11 +41,16 @@ class WasdTeleopNode(Node):
             self.declare_parameter(name, default)
         self.declare_parameter("rate", 20.0)
         self.declare_parameter("topic", "cmd_vel")
+        self.declare_parameter("stamped", False)
+        self.declare_parameter("frame_id", "base_link")
 
         cfg = TeleopConfig(**{k: float(self.get_parameter(k).value) for k in vars(d)})
         self.policy = TeleopPolicy(cfg)          # 설정이 잘못되면 여기서 ValueError
         self.topic = self.get_parameter("topic").value
-        self.pub = self.create_publisher(Twist, self.topic, 10)
+        self.stamped = bool(self.get_parameter("stamped").value)
+        self.frame_id = str(self.get_parameter("frame_id").value)
+        msg_type = TwistStamped if self.stamped else Twist
+        self.pub = self.create_publisher(msg_type, self.topic, 10)
         rate = float(self.get_parameter("rate").value)
         if not 5.0 <= rate <= 100.0:
             raise ValueError(f"rate 는 5~100 Hz 여야 합니다 (지금 {rate})")
@@ -56,7 +61,8 @@ class WasdTeleopNode(Node):
 
         domain = os.environ.get("ROS_DOMAIN_ID")
         print(HELP)
-        print(f" topic={self.pub.topic_name}  ROS_DOMAIN_ID={domain if domain else '0 (설정 안 됨!)'}")
+        mode = "TwistStamped" if self.stamped else "Twist"
+        print(f" topic={self.pub.topic_name} ({mode})  ROS_DOMAIN_ID={domain if domain else '0 (설정 안 됨!)'}")
         if not domain:
             self.get_logger().warn("ROS_DOMAIN_ID 가 없어 도메인 0 을 씁니다. Isaac Sim 과 같은지 확인하세요.")
 
@@ -66,15 +72,25 @@ class WasdTeleopNode(Node):
     def read_keys(self):
         return list(read_available(sys.stdin.fileno()))   # keyio.py 의 함정 설명 참고
 
+    def _publish_cmd(self, linear: float, angular: float):
+        if self.stamped:
+            msg = TwistStamped()
+            msg.header.stamp = self.get_clock().now().to_msg()
+            msg.header.frame_id = self.frame_id
+            msg.twist.linear.x = linear
+            msg.twist.angular.z = angular
+        else:
+            msg = Twist()
+            msg.linear.x = linear
+            msg.angular.z = angular
+        self.pub.publish(msg)
+
     def tick(self):
         t = self.now()
         for k in self.read_keys():
             self.policy.on_key(k, t)
         out = self.policy.step(t)
-        msg = Twist()
-        msg.linear.x = out.linear
-        msg.angular.z = out.angular
-        self.pub.publish(msg)
+        self._publish_cmd(out.linear, out.angular)
 
         status = (out.state, round(out.scale, 2))
         if status != self.last_status:
@@ -97,7 +113,7 @@ class WasdTeleopNode(Node):
     def send_stop(self, times=3):
         self.policy.stop_now()
         for _ in range(times):                   # 한 번은 유실될 수 있어 여러 번
-            self.pub.publish(Twist())
+            self._publish_cmd(0.0, 0.0)
 
 
 def main():

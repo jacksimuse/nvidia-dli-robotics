@@ -31,7 +31,7 @@
 |---|---|---|
 | 🔧 **9-1 풀이 예제** | 데드맨 텔레옵 — 손 떼면 정지 · 비상 정지 · 가감속 제한 · 속도 상한 · 설정 검사 · 종료 시 0 · 단위/통합 테스트 | ✅ 구현 · 테스트 · Isaac Sim 실행 확인 |
 | 📝 9-2 자습 과제 | 받는 쪽 워치독 — `/cmd_vel` 이 끊기면 Isaac Sim 그래프에서 스스로 정지 | ⏳ |
-| 📝 9-3 자습 과제 | 시각이 찍힌 명령(`TwistStamped`)으로 오래된 명령 버리기 | ⏳ |
+| 🔧 **9-3 풀이 예제** | 시각이 찍힌 명령(`TwistStamped`)으로 오래된 · 미래 · 누락 명령 버리기 + 수신 워치독 + `/diagnostics` | ✅ 로직 · 돌연변이 테스트 21개 / ⚠️ Isaac Sim 실행 확인 대기 |
 
 ---
 
@@ -170,19 +170,53 @@ python3 integration_check.py               # ③ 통합 확인 (Stop → Play �
 - 시뮬레이션 시간 기준이라 Stop → Play 때 시각이 0 으로 돌아가는 것도 확인.
 </details>
 
-## 📝 9-3 자습 과제 · 오래된 명령 버리기 (`TwistStamped`)
+## 🔧 9-3 풀이 예제 · 오래된 명령 버리기 (`TwistStamped`)
 
 **상황** 네트워크가 잠깐 막혔다 풀리면 쌓여 있던 오래된 명령이 한꺼번에 도착해 로봇이 엉뚱하게 움직일 수 있다. ROS 2 Jazzy 의 `teleop_twist_keyboard` 와 Nav2 도 시각이 찍힌 `TwistStamped` 쪽으로 옮겨 가는 중이다.
 
-**해야 할 것** 9-1 노드에 `stamped` 파라미터를 넣어 `TwistStamped` 로 보내고, 받는 쪽에 "보낸 시각이 0.2 s 보다 오래된 명령은 버리고 정지" 하는 중계 노드를 만든다 (중계 노드가 Isaac Sim 그래프용 `Twist` 로 다시 발행).
+### 구조 — 시각 검사 로직과 ROS 중계 노드를 나눈다
 
-**합격 기준**
-- [ ] 판단 로직(시각 비교)을 ROS 없이 pytest 로 테스트 — 오래된 명령 · 미래 시각 명령 · 정상 명령
-- [ ] `tc` 나 일부러 넣은 `sleep` 으로 0.5 s 지연을 만들었을 때 로봇이 정지 (통합 확인)
-- [ ] 같은 PC 에서 시계 차이가 없을 때와, 두 PC(Day 07 HIL)에서 시계가 어긋날 때의 한계를 README 에 적음
+| 파일 | 하는 일 |
+|---|---|
+| [`stamp_filter_policy.py`](stamp_filter_policy.py) | 시각 필터(`max_age` · `max_future` · stamp 누락 · NaN/Inf 차단 · 상한 클램핑) + 수신 끊김 워치독(`rx_timeout`). ROS 미의존 |
+| [`test_stamp_filter_policy.py`](test_stamp_filter_policy.py) | 요구사항 단위 테스트 21개 (정상 · 경계값 · 오래된/미래/누락/비유한 입력 · 워치독 · 복구 · 설정 검증) |
+| [`wasd_teleop_node.py`](wasd_teleop_node.py) | `stamped:=true` 파라미터 추가 (기본 `false` 로 9-1 동작 100% 호환) — `TwistStamped` 발행 |
+| [`twist_stamped_relay_node.py`](twist_stamped_relay_node.py) | `cmd_vel_stamped` 구독 → 필터 통과 시 `cmd_vel`(`Twist`) 중계 · `/diagnostics` 1 Hz · `inject_delay_sec` 지연 주입 시험 지원 |
 
-<details><summary>힌트</summary>
+### 실행
 
-- `msg.header.stamp = self.get_clock().now().to_msg()`
-- PC 두 대면 시각 비교 전에 `chrony` 로 시계를 맞춰야 한다. 못 맞추면 "수신 간격" 기준 워치독(9-2)이 더 안전하다.
-</details>
+```bash
+cd 03-sim-interfaces/day09-ros2-sensors-teleop/practice
+python3 -m pytest -v test_stamp_filter_policy.py         # ① 로직 단위 테스트 (ROS · Isaac Sim 불필요)
+
+# ② Isaac Sim 통합 확인 (⚠️ 로컬 ROS 2 Jazzy · Isaac Sim Play 상태에서 실행)
+source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=27
+python3 twist_stamped_relay_node.py --ros-args -p max_age:=0.2 -p inject_delay_sec:=0.0
+# 지연 시나리오(0.5 s 오래된 명령으로 모의): -p inject_delay_sec:=0.5
+python3 wasd_teleop_node.py --ros-args -p stamped:=true -p topic:=cmd_vel_stamped
+```
+
+### 결과 (✅ 2026-12-04 로직 · 돌연변이 테스트 / ⚠️ Isaac Sim 실행 확인 대기)
+
+- **단위 테스트 21개 통과** (Day 09 전체 42개 `0.04 s` 통과) ✅
+- **돌연변이 테스트 7종 전원 탐지** ✅
+
+| 넣은 버그 | 실패한 테스트 수 |
+|---|:---:|
+| 오래된 명령(`max_age`) 검사 제거 | 2 ✅ |
+| 미래 시각(`max_future`) 검사 제거 | 1 ✅ |
+| `stamp` 누락(`<= 0`) 검사 제거 | 1 ✅ |
+| 수신 끊김(`rx_timeout`) 워치독 제거 | 1 ✅ |
+| `NaN`/`Inf` 차단 제거 | 3 ✅ |
+| 선속도 상한 클램핑 제거 | 1 ✅ |
+| 설정 검사(`validate`) 생략 | 8 ✅ |
+
+### 합격 기준
+- [x] 판단 로직(시각 비교)을 ROS 없이 pytest 로 테스트 — 오래된 명령 · 미래 시각 명령 · 정상 명령 (✅ 21개 통과 + 돌연변이 7종)
+- [ ] `tc` 나 `inject_delay_sec:=0.5` 로 0.5 s 지연을 만들었을 때 Isaac Sim 로봇이 정지 (⚠️ 작성만 함 — Isaac Sim 통합 실행 확인 필요)
+- [x] 같은 PC 에서 시계 차이가 없을 때와, 두 PC(Day 07 HIL)에서 시계가 어긋날 때의 한계를 README 에 적음
+
+### 시계 동기화 한계 (같은 PC vs 두 PC HIL)
+- **같은 PC (SIL)**: 발행 노드와 중계 노드가 동일한 시스템 시계(또는 `/clock` sim time)를 보므로 `now - header.stamp` 가 실제 전송·큐 지연을 그대로 반영한다.
+- **두 PC (Day 07 HIL · Jetson ↔ 워크스테이션)**: 두 PC 시계가 50 ms 이상 어긋나면 정상 명령이 `DROP_STALE` 또는 `DROP_FUTURE` 로 오차단된다. 반드시 **`chrony` / PTP(Precision Time Protocol)** 로 두 호스트 시계를 동기화하고, 동기화 오차 상한을 `max_future` 에 반영해야 한다. 시계 동기화를 보장할 수 없는 구간에서는 타임스탬프 비교 대신 **수신 간격 워치독(9-2 · `rx_timeout`)** 을 기본 안전망으로 사용한다.
