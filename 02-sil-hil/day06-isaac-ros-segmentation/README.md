@@ -59,6 +59,8 @@ flowchart LR
 | TensorRT | ONNX → **이 GPU 전용** 엔진 `model.plan` (다른 PC 엔진 복사 금지) |
 | 순서 | rosbag 으로 소프트웨어만 먼저 검증 → 그다음 Isaac Sim 카메라 |
 
+> 📚 **더 자세히** — Docker · NITROS · rosbag 을 *왜* 쓰는지, 복사 비용 계산과 지연 측정까지: [용어·기술 정리](../../glossary/docker-isaac-ros.md)
+
 ## 6-2 · Isaac ROS 개발 컨테이너
 
 ```mermaid

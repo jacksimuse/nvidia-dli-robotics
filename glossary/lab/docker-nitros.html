@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NITROS 실험실 · 복사 비용</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--line:#e4e2da;--text:#2c2c2a;--sub:#5f5e5a;--main:#1d9e75;--base:#9a9890;--warn:#ba7517;--bad:#a32d2d;--accent:#185fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--card:#232321;--line:#3a3a37;--text:#ecebe6;--sub:#b4b2a9;--base:#7d7b74;--accent:#85b7eb;--bad:#e07a7a;--warn:#e0a54f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+a{color:var(--accent)}h1{font-size:24px;font-weight:600;margin:6px 0 4px}h2{font-size:18px;font-weight:600;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.row{display:flex;gap:12px;align-items:center;margin:8px 0}.row label{width:170px;font-size:14px;color:var(--sub);flex:none}.row input{flex:1;min-width:0}.row output{width:84px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.metric{background:var(--bg);border-radius:10px;padding:10px 12px}.metric p{margin:0;font-size:13px;color:var(--sub)}.metric b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.btns button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}.btns button:hover{border-color:var(--main)}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.track{height:18px;background:var(--bg);border-radius:4px;position:relative;overflow:hidden}.fill{height:100%;border-radius:4px;transition:width .3s}
+.budget{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--text)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-weight:600;margin:10px 0 0}.ok{color:var(--main)}.no{color:var(--bad)}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+pre{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px;overflow-x:auto;margin:10px 0 0;white-space:pre-wrap}
+@media (max-width:560px){.row{flex-wrap:wrap}.row label{width:100%}.bar{grid-template-columns:90px 1fr 70px}}
+</style>
+</head>
+<body>
+<main>
+<a id="back" href="../docker-isaac-ros/">← 개념 노트 (Docker · NITROS · rosbag 영상 분할)</a>
+<h1>NITROS 실험실 — 복사가 얼마나 비싼가</h1>
+<p class="sub">일반 ROS 2는 노드를 건널 때마다 GPU→CPU→직렬화→CPU→GPU 복사를 한다. NITROS는 같은 프로세스 안에서 GPU 메모리를 그대로 넘긴다. 기본값은 노트 5-3의 숫자 예시다.</p>
+
+<div class="card">
+  <h2>① 영상과 파이프라인</h2>
+  <div class="btns">
+    <button data-p="960,544,3,20,3">노트 예시 960×544 · 20 Hz</button>
+    <button data-p="1280,720,3,30,2">Q3 1280×720 · 30 Hz · 2번</button>
+    <button data-p="3840,2160,3,30,3">4K · 30 Hz</button>
+  </div>
+  <div class="row"><label for="W">가로 W (px)</label><input id="W" type="range" min="320" max="3840" step="16" value="960"><output id="oW"></output></div>
+  <div class="row"><label for="H">세로 H (px)</label><input id="H" type="range" min="240" max="2160" step="16" value="544"><output id="oH"></output></div>
+  <div class="row"><label for="C">채널 C</label><input id="C" type="range" min="1" max="4" step="1" value="3"><output id="oC"></output></div>
+  <div class="row"><label for="F">주기 f (Hz)</label><input id="F" type="range" min="1" max="60" step="1" value="20"><output id="oF"></output></div>
+  <div class="row"><label for="Hp">건너는 횟수 h</label><input id="Hp" type="range" min="1" max="8" step="1" value="3"><output id="oHp"></output></div>
+</div>
+
+<div class="card">
+  <h2>② 가정 (PC마다 다름)</h2>
+  <div class="row"><label for="P">PCIe 대역폭 P (GB/s)</label><input id="P" type="range" min="2" max="32" step="1" value="12"><output id="oP"></output></div>
+  <div class="row"><label for="M">CPU 복사 대역폭 M (GB/s)</label><input id="M" type="range" min="1" max="20" step="0.5" value="5"><output id="oM"></output></div>
+  <div class="row"><label for="K">건널 때 CPU 복사 k</label><input id="K" type="range" min="1" max="4" step="1" value="2"><output id="oK"></output></div>
+  <p class="note">측정값이 아니라 개념을 보여 주는 모형이다. 실제 값은 Isaac ROS Benchmark나 <code>ros2 topic delay</code>로 잰다.</p>
+</div>
+
+<div class="card">
+  <h2>③ 결과</h2>
+  <div class="grid">
+    <div class="metric"><p>한 프레임 크기 B</p><b id="mB"></b></div>
+    <div class="metric"><p>한 번 건널 때 t_hop</p><b id="mHop"></b></div>
+    <div class="metric"><p>일반 ROS 2 · 프레임당</p><b id="mStd"></b></div>
+    <div class="metric"><p>NITROS · 프레임당</p><b id="mNit">≈ 0 ms</b></div>
+    <div class="metric"><p>프레임 예산 1000/f</p><b id="mBud"></b></div>
+    <div class="metric"><p>복사로 바쁜 비율</p><b id="mBusy"></b></div>
+  </div>
+  <div style="margin-top:14px">
+    <div class="bar"><span>일반 ROS 2</span><div class="track"><div id="bStd" class="fill" style="background:var(--warn)"></div><div id="bBud1" class="budget"></div></div><span id="vStd"></span></div>
+    <div class="bar"><span>NITROS</span><div class="track"><div class="fill" style="width:0.6%;background:var(--main)"></div><div id="bBud2" class="budget"></div></div><span>≈ 0 ms</span></div>
+  </div>
+  <p class="note">검은 세로선이 프레임 예산이다. 막대가 선을 넘으면 추론을 시작하기도 전에 복사만으로 시간이 모자라다.</p>
+  <p id="verdict" class="verdict"></p>
+  <pre id="steps"></pre>
+</div>
+
+<div class="card">
+  <h2>④ 지연과 블라인드 거리 (노트 6장)</h2>
+  <div class="row"><label for="D">지연 delay (ms)</label><input id="D" type="range" min="10" max="500" step="1" value="67"><output id="oD"></output></div>
+  <div class="row"><label for="V">로봇 속도 (m/s)</label><input id="V" type="range" min="0.1" max="2" step="0.05" value="0.5"><output id="oV"></output></div>
+  <div class="grid">
+    <div class="metric"><p>못 보고 움직이는 거리</p><b id="mBlind"></b></div>
+    <div class="metric"><p>예: stamp 100.000 s → now</p><b id="mNow"></b></div>
+  </div>
+  <p class="note">delay = now − stamp. rosbag을 재생할 때는 <code>--clock</code>과 <code>use_sim_time:=true</code>로 같은 시간 축을 써야 이 값이 의미를 가진다.</p>
+</div>
+</main>
+<script>
+(function(){
+  if (location.protocol === 'file:' || location.hostname === 'github.com') document.getElementById('back').href = '../docker-isaac-ros.md';
+  const $ = id => document.getElementById(id);
+  const ids = ['W','H','C','F','Hp','P','M','K','D','V'];
+  const fmt = (x, d) => x.toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  function update(){
+    const W=+$('W').value,H=+$('H').value,C=+$('C').value,f=+$('F').value,h=+$('Hp').value,P=+$('P').value,M=+$('M').value,k=+$('K').value;
+    ids.forEach(i => $('o'+i).textContent = $(i).value);
+    const B = W*H*C;
+    const d2h = B/(P*1e9)*1e3, cpu = k*B/(M*1e9)*1e3;
+    const hop = 2*d2h + cpu, frame = h*hop, budget = 1000/f, busy = frame*f/10;
+    $('mB').textContent = (B/1e6).toFixed(2)+' MB';
+    $('mHop').textContent = fmt(hop,4)+' ms';
+    $('mStd').textContent = fmt(frame,3)+' ms';
+    $('mBud').textContent = fmt(budget,2)+' ms';
+    $('mBusy').textContent = fmt(busy,1)+' %';
+    const scale = Math.max(frame, budget)*1.15;
+    $('bStd').style.width = (frame/scale*100)+'%';
+    $('bStd').style.background = frame > budget ? 'var(--bad)' : 'var(--warn)';
+    $('bBud1').style.left = $('bBud2').style.left = (budget/scale*100)+'%';
+    $('vStd').textContent = fmt(frame,2)+' ms';
+    const v = $('verdict');
+    v.className = 'verdict ' + (frame > budget ? 'no' : 'ok');
+    v.textContent = frame > budget ? '⚠️ 복사만으로 프레임 예산 초과 — NITROS 없이는 이 주기를 못 맞춘다'
+                                   : '✅ 예산 안 — 그래도 예산의 '+fmt(frame/budget*100,1)+'%를 복사에 쓴다';
+    $('steps').textContent =
+      'B      = '+W+' × '+H+' × '+C+' = '+B.toLocaleString('ko-KR')+' B\n'+
+      't_D2H  = B / P = '+B.toLocaleString('ko-KR')+' / '+P+'e9 = '+fmt(d2h,4)+' ms  (t_H2D 같음)\n'+
+      't_CPU  = k·B / M = '+k+' × '+B.toLocaleString('ko-KR')+' / '+M+'e9 = '+fmt(cpu,4)+' ms\n'+
+      't_hop  = 2 × '+fmt(d2h,4)+' + '+fmt(cpu,4)+' = '+fmt(hop,4)+' ms\n'+
+      't_frame= '+h+' × '+fmt(hop,4)+' = '+fmt(frame,3)+' ms   (예산 1000/'+f+' = '+fmt(budget,2)+' ms)';
+    const D=+$('D').value, V=+$('V').value;
+    $('mBlind').textContent = fmt(V*D/1000*100,1)+' cm';
+    $('mNow').textContent = fmt(100 + D/1000,3)+' s';
+  }
+  ids.forEach(i => $(i).addEventListener('input', update));
+  document.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => {
+    const [W,H,C,F,Hp] = b.dataset.p.split(',');
+    Object.entries({W,H,C,F,Hp}).forEach(([k,v]) => $(k).value = v);
+    update();
+  }));
+  update();
+})();
+</script>
+</body>
+</html>
