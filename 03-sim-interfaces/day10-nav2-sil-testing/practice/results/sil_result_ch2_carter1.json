@@ -1,0 +1,79 @@
+{
+ "robot": "carter1",
+ "seed": 0,
+ "offset": 0.05,
+ "tables": [
+  {
+   "entity": "/World/Demo_table_1",
+   "before": [
+    -4.717,
+    0.688,
+    1.19
+   ],
+   "after": [
+    -4.0,
+    3.0,
+    1.19
+   ],
+   "yaw_deg": 45.0
+  },
+  {
+   "entity": "/World/Demo_table_2",
+   "before": [
+    7.0,
+    4.0,
+    1.19
+   ],
+   "after": [
+    7.0,
+    1.6,
+    1.19
+   ],
+   "yaw_deg": 30.0
+  }
+ ],
+ "results": [
+  {
+   "trial": 1,
+   "goal": [
+    -4.0,
+    8.0,
+    1.5707963267948966
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 30.1,
+   "cube_to_bin_m": 0.037,
+   "cube_z": 0.341,
+   "pass": true
+  },
+  {
+   "trial": 2,
+   "goal": [
+    -1.5,
+    -8.0,
+    -1.5707963267948966
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 18.0,
+   "cube_to_bin_m": 0.026,
+   "cube_z": 0.275,
+   "pass": true
+  },
+  {
+   "trial": 3,
+   "goal": [
+    4.0,
+    12.0,
+    0.0
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 47.6,
+   "cube_to_bin_m": 0.075,
+   "cube_z": 0.275,
+   "pass": true
+  }
+ ]
+}

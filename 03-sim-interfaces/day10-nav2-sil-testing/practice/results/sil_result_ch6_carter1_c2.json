@@ -1,0 +1,88 @@
+{
+ "robot": "carter1",
+ "to_table": "Demo_table_2",
+ "seed": 0,
+ "offset": 0.05,
+ "cubes": 2,
+ "tables": [],
+ "results": [
+  {
+   "trial": 1,
+   "goal": [
+    5.396,
+    0.783,
+    0.47089386070202405
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 21.6,
+   "cubes": [
+    {
+     "cube": "/sil_cube_1",
+     "cube_to_bin_m": 0.08,
+     "cube_z": 0.276,
+     "in_bin": true
+    },
+    {
+     "cube": "/sil_cube_2",
+     "cube_to_bin_m": 0.09,
+     "cube_z": 0.275,
+     "in_bin": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "trial": 2,
+   "goal": [
+    5.396,
+    0.783,
+    0.47089386070202405
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 21.0,
+   "cubes": [
+    {
+     "cube": "/sil_cube_1",
+     "cube_to_bin_m": 0.09,
+     "cube_z": 0.275,
+     "in_bin": true
+    },
+    {
+     "cube": "/sil_cube_2",
+     "cube_to_bin_m": 0.103,
+     "cube_z": 0.275,
+     "in_bin": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "trial": 3,
+   "goal": [
+    5.396,
+    0.783,
+    0.47089386070202405
+   ],
+   "nav_ok": true,
+   "nav": "status 4",
+   "time_s": 24.3,
+   "cubes": [
+    {
+     "cube": "/sil_cube",
+     "cube_to_bin_m": 0.091,
+     "cube_z": 0.275,
+     "in_bin": true
+    },
+    {
+     "cube": "/sil_cube_1",
+     "cube_to_bin_m": 0.106,
+     "cube_z": 0.275,
+     "in_bin": true
+    }
+   ],
+   "pass": true
+  }
+ ]
+}

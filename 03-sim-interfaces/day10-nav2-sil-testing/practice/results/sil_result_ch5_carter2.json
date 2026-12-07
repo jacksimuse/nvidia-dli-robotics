@@ -1,0 +1,95 @@
+{
+ "robot": "carter2",
+ "steps": 120,
+ "cubes": 2,
+ "seed": 0,
+ "results": [
+  {
+   "trial": 1,
+   "paused": true,
+   "frozen_drift_m": 0.0,
+   "steps_done": 120,
+   "sim_dt_s": 2.0,
+   "sim_dt_expected_s": 2.0,
+   "cubes": [
+    {
+     "cube": "/sil_cube",
+     "z_before": 0.536,
+     "z_after": 0.276,
+     "cube_to_bin_m": 0.08,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    },
+    {
+     "cube": "/sil_cube_1",
+     "z_before": 0.669,
+     "z_after": 0.275,
+     "cube_to_bin_m": 0.09,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "trial": 2,
+   "paused": true,
+   "frozen_drift_m": 0.0,
+   "steps_done": 120,
+   "sim_dt_s": 2.0,
+   "sim_dt_expected_s": 2.0,
+   "cubes": [
+    {
+     "cube": "/sil_cube",
+     "z_before": 0.52,
+     "z_after": 0.275,
+     "cube_to_bin_m": 0.09,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    },
+    {
+     "cube": "/sil_cube_1",
+     "z_before": 0.669,
+     "z_after": 0.275,
+     "cube_to_bin_m": 0.103,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "trial": 3,
+   "paused": true,
+   "frozen_drift_m": 0.0,
+   "steps_done": 120,
+   "sim_dt_s": 2.0,
+   "sim_dt_expected_s": 2.0,
+   "cubes": [
+    {
+     "cube": "/sil_cube",
+     "z_before": 0.536,
+     "z_after": 0.276,
+     "cube_to_bin_m": 0.091,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    },
+    {
+     "cube": "/sil_cube_1",
+     "z_before": 0.669,
+     "z_after": 0.276,
+     "cube_to_bin_m": 0.106,
+     "speed": 0.0,
+     "in_bin": true,
+     "at_rest": true
+    }
+   ],
+   "pass": true
+  }
+ ]
+}
