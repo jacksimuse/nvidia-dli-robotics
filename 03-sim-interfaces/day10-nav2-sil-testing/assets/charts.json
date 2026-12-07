@@ -1,0 +1,17 @@
+{
+  "charts": [
+    {
+      "file": "table_detour_time.svg",
+      "type": "grouped_bar",
+      "title": "carter1 같은 목적지 주행 시간 — 테이블을 길목으로 옮기면",
+      "categories": ["(-4, 8)", "(-1.5, -8)", "(4, 12)"],
+      "series": [
+        {"name": "테이블 원위치 (16:05 시험)", "values": [24.0, 14.8, 39.3], "role": "base"},
+        {"name": "② Demo_table_1 → (-4, 3) 45°", "values": [30.1, 18.0, 47.6], "role": "main"}
+      ],
+      "ylim": [0, 55],
+      "fmt": ".1f",
+      "source": "2026-12-07 직접 실행 · sil_delivery_test.py --robot carter1 --trials 3 (큐브 1개) · 두 번 모두 3/3 PASS"
+    }
+  ]
+}
