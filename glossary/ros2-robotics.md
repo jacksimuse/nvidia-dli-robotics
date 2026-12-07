@@ -73,6 +73,11 @@ flowchart TB
 | `/diagnostics` (`diagnostic_msgs/DiagnosticArray`) | 노드 상태 표준 메시지 — 이름 · level(OK/WARN/ERROR) · 키-값 | 07 |
 | `rqt_runtime_monitor` · `rqt_robot_monitor` | `/diagnostics` 를 바로 보기 · 집계기 출력 `/diagnostics_agg` 보기 | 07 |
 | `docker update --cpus N` | 떠 있는 컨테이너의 CPU 를 바로 제한 (저사양 흉내, `0` 은 해제 안 됨) | 07 |
+| `ros2 service list \| grep -vE 'parameter\|_state\|transition'` | 노드마다 자동으로 생기는 파라미터(6개) · lifecycle(5개) 서비스를 빼고 볼 것만 남김 | 10 |
+| `ros2 service list -t` · `ros2 service find <타입>` | 서비스와 타입을 같이 보기 · 이 타입을 쓰는 서비스만 찾기 | 10 |
+| `ros2 node info <노드>` | 그 노드의 토픽 · 서비스 · 액션을 한 번에 | 10 |
+| `ros2 interface show` | `---` **위가 요청(내가 채움)**, 아래가 응답. 대문자 `=` 는 상수(선택지), 뒤 숫자는 기본값, 들여쓰기는 안에 든 메시지 | 10 |
+| `ros2 interface proto <메시지>` · Tab 두 번 | 채울 값의 빈 틀(YAML) 자동 생성 — 값만 고쳐서 `service call` | 10 |
 
 ## 4. 좌표 · 시간 · 주요 메시지
 
@@ -106,6 +111,12 @@ flowchart TB
 | Pure Pursuit | 경로 위 앞쪽 점(lookahead)을 겨누어 조향 | 03 |
 | **Nav2** | ROS 2 표준 내비게이션 스택 | 01 |
 | 워치독 (Watchdog) | 입력이 끊기면 정지시키는 안전장치 | 06 |
+| **AMCL** (Adaptive Monte Carlo Localization) | 지도가 있을 때 위치만 추정하는 파티클 필터. 오도메트리로 파티클을 옮기고 → 라이다로 채점 → 잘 맞는 것만 남김. 결과는 `map → odom` TF 로 냄 (오도메트리 드리프트 보정분) | 10 |
+| 파티클 · KLD 샘플링 | 위치 후보 `(x, y, θ)` + 가중치. 불확실하면 파티클을 늘리고 수렴하면 줄임 ("Adaptive") | 10 |
+| `initialpose` · 2D Pose Estimate | AMCL 에 "로봇이 여기 있다"고 알려 줌. 안 주면 `map` 프레임이 안 생겨 Nav2 목표가 거절됨 | 10 |
+| `z_hit` · `z_rand` (AMCL) | 라이다 측정 모델 가중치 — 스캔이 지도와 맞는 정도 · 무작위 잡음. 스캔을 더 믿으려면 `z_hit` ↑ | 10 |
+| lifecycle 노드 · `manage_nodes` | Nav2 노드는 `inactive [2]` → `active [3]` 단계를 거침. `lifecycle_manager_*/manage_nodes` 로 RESET(3) · STARTUP(0) | 10 |
+| 네임스페이스 Nav2 | 로봇마다 Nav2 한 벌 (`/carter1/…`), `/tf` 도 `/carter1/tf` 로 나뉨 | 10 |
 
 ## 6. 제어 · 로봇팔
 
@@ -183,5 +194,9 @@ flowchart TB
 | Drive (stiffness · damping) | 관절 모터. 위치 제어 = stiffness, 속도 제어 = damping | 02 |
 | Physics Material | 마찰(정지 · 운동) · 반발 계수 | 02 |
 | 밀도 기본값 1000 kg/m³ | 질량을 안 넣으면 물 밀도로 계산 → 너무 무거움 | 02 |
+| **Simulation Interfaces** (`simulation_interfaces`) | 시뮬레이터를 ROS 2 표준 서비스로 조종: `/spawn_entity` · `/delete_entity` · `/get_entity_state` · `/set_entity_state` · `/set_simulation_state`(0 정지 · 1 재생 · 2 일시정지) · `/step_simulation` · `/simulate_steps`(액션) | 10 |
+| Occupancy Map (Isaac Sim) | 장면에서 바로 2D 점유 격자 지도를 만드는 확장. 움직일 물체는 Deactivate 하고 만든다 | 10 |
+| `ROS2RtxLidarHelper` · `fullScan` · `resetSimulationTimeOnStop` | RTX 라이다 → ROS 2 발행 노드. 한 바퀴 단위로 보내기 · Stop 때 시각을 0 으로 (꺼지면 `/clock` 과 어긋남, TS-004) | 10 |
+| PhysX simulation view (tensors) | 관절 로봇 컨트롤러가 함께 쓰는 물리 텐서 view. 재생 중 관절 로봇을 지우면 무효화 (TS-006) | 10 |
 
 > USD 자체(Stage · Prim · Layer · Composition)는 시험 범위라 [DLI 시험 대비](dli-exam.md#3-openusd-자격시험-ncp-ousd)에 자세히 정리했습니다.
