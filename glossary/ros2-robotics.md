@@ -156,6 +156,8 @@ flowchart TB
 | 정밀도 P · 재현율 R | 찾은 것 중 맞은 비율 · 있는 것 중 찾은 비율 | 07 |
 | **mAP50 · mAP50-95** | 탐지 대표 점수. 상자가 50% 이상 겹치면 정답 · 50~95% 기준 평균 (더 엄격) | 07 |
 | 오탐 (False Positive) · 데이터 누수 | 없는 것을 찾음 · 검증 데이터가 학습에 섞여 점수가 부풀려짐 | 07 |
+| **RT-DETR** · SyntheticaDETR | Real-Time Detection Transformer — 트랜스포머 기반 실시간 물체 검출 모델 · 합성 데이터로 학습한 잡기용 모델(`sdetr_grasp`) | 11 |
+| **FoundationPose** | RGB-D 영상과 3D 메시로 물체의 6D 자세(위치·회전)를 추정하는 파운데이션 모델 | 11 |
 
 ## 8. NVIDIA 로봇 스택
 
@@ -173,6 +175,8 @@ flowchart TB
 | **Replicator** (`omni.replicator.core`) | Isaac Sim 합성 데이터 플러그인 — 랜덤화 · 렌더링 · KITTI/COCO 저장 | 07 |
 | TAO Toolkit | NVIDIA 의 모델 미세조정 도구 (공식 과정은 DetectNet_v2) | 07 |
 | jtop · Isaac ROS Jetson Stats | Jetson 자원을 `/diagnostics` 로 보내는 도구 (이 과정은 `gpu_diag_node.py`, pynvml) | 07 |
+| **Isaac for Manipulation** | 물체 검출(RT-DETR) · 6D 자세(FoundationPose) · 잡기(Grasp) · GPU 경로 계획(cuMotion)을 묶은 매니퓰레이션 스택 | 11 |
+| **cuMotion** | NVIDIA CUDA 가속 충돌 회피 로봇팔 경로 계획기 — MoveIt 2 플러그인으로 연동 | 11 |
 
 ## 9. 시뮬레이션 (Isaac Sim · USD · 물리)
 
@@ -198,5 +202,6 @@ flowchart TB
 | Occupancy Map (Isaac Sim) | 장면에서 바로 2D 점유 격자 지도를 만드는 확장. 움직일 물체는 Deactivate 하고 만든다 | 10 |
 | `ROS2RtxLidarHelper` · `fullScan` · `resetSimulationTimeOnStop` | RTX 라이다 → ROS 2 발행 노드. 한 바퀴 단위로 보내기 · Stop 때 시각을 0 으로 (꺼지면 `/clock` 과 어긋남, TS-004) | 10 |
 | PhysX simulation view (tensors) | 관절 로봇 컨트롤러가 함께 쓰는 물리 텐서 view. 재생 중 관절 로봇을 지우면 무효화 (TS-006) | 10 |
+| **Grasp Editor** · `isaac_grasp` YAML | Isaac Sim 에서 물체 기준 그리퍼 상대 자세와 손가락 닫힘(`finger_joint`)을 시험해 YAML 로 내보내는 도구 | 11 |
 
 > USD 자체(Stage · Prim · Layer · Composition)는 시험 범위라 [DLI 시험 대비](dli-exam.md#3-openusd-자격시험-ncp-ousd)에 자세히 정리했습니다.
