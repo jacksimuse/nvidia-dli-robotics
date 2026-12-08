@@ -45,7 +45,7 @@ def collect():
             shutil.copy2(src, dst)
         n += 1
     (SRC / "assets").mkdir(exist_ok=True)
-    for f in ("site.css", "map.js"):
+    for f in ("site.css", "map.js", "mathjax.js"):
         shutil.copy2(ROOT / "tools" / "site" / f, SRC / "assets" / f)
     interactive_map()
     print(f"파일 {n}개 → {SRC.relative_to(ROOT)}/")

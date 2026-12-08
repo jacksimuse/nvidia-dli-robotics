@@ -3,6 +3,7 @@
 
   python3 tools/make_charts.py                      # 저장소 전체의 charts.json
   python3 tools/make_charts.py 02-sil-hil/day07-hil-sdg
+  python3 tools/make_charts.py --png 03-sim-interfaces/day10-nav2-sil-testing   # 노션 업로드용 PNG 도 함께 생성 (assets/_notion/*.png, gitignore)
 
 charts.json 형식 (차트 하나 = 항목 하나):
   {"charts": [
@@ -70,6 +71,9 @@ def pull(base: Path, src: str):
     return names, vals
 
 
+EXPORT_PNG = False
+
+
 def finish(fig, ax, spec, out: Path):
     if spec.get("title"):
         ax.set_title(spec["title"], loc="left", fontsize=12, color=C_TEXT, pad=12)
@@ -77,6 +81,12 @@ def finish(fig, ax, spec, out: Path):
         fig.text(0.01, 0.01, spec["source"], fontsize=8, color="#888780")
     fig.tight_layout(rect=(0, 0.04 if spec.get("source") else 0, 1, 1))
     fig.savefig(out, format="svg", transparent=False, facecolor="white", metadata={"Date": None})
+    if EXPORT_PNG:
+        png_dir = out.parent / "_notion"
+        png_dir.mkdir(exist_ok=True)
+        png_out = png_dir / (out.stem + ".png")
+        fig.savefig(png_out, format="png", dpi=180, transparent=False, facecolor="white")
+        print(png_out.relative_to(ROOT).as_posix())
     plt.close(fig)
 
 
@@ -184,8 +194,11 @@ def build(spec_file: Path):
 
 
 def main():
+    global EXPORT_PNG
     set_font()
-    targets = [ROOT / a for a in sys.argv[1:]] or [ROOT]
+    args = [a for a in sys.argv[1:] if a != "--png"]
+    EXPORT_PNG = "--png" in sys.argv[1:]
+    targets = [ROOT / a for a in args] or [ROOT]
     files = sorted(f for t in targets for f in t.rglob("assets/charts.json"))
     if not files:
         print("charts.json 이 없습니다.")

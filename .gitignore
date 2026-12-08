@@ -49,6 +49,10 @@ checkpoints/
 *.ckpt
 *.pt
 *.onnx
+*.plan
+
+# ── 노션 업로드용 임시 PNG 차트 ──
+_notion/
 
 # ── OS · 에디터 ──
 .DS_Store
@@ -59,6 +63,7 @@ desktop.ini
 
 # ── 로컬 전용: 기록 도구 (GitHub · 노션에 올리지 않음, 로컬에서 /daily 등은 그대로 동작) ──
 CLAUDE.md
+GEMINI.md
 SETUP.md
 ADDON_README.md
 .claude/
