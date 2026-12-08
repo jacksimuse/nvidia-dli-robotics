@@ -7,12 +7,14 @@
 ```mermaid
 flowchart LR
     D9["Day 09<br/>RTX 라이다 · RViz<br/>/cmd_vel 텔레옵"] --> D10["Day 10<br/>Occupancy Map · Nav2 × 2<br/>Simulation Interfaces · SIL 시험"]
+    D10 --> D11["Day 11<br/>Isaac for Manipulation<br/>Grasp Editor · RT-DETR · cuMotion"]
 ```
 
 | 일차 | 핵심 | 내 확장 실습 · 자습 | 상태 |
 |:---:|---|---|:---:|
 | [09](day09-ros2-sensors-teleop/) | Nova Carter RTX 라이다(`/point_cloud`) · RViz · `/cmd_vel` 텔레옵 | 데드맨 키보드 텔레옵 · `TwistStamped` 오래된 명령 필터 (단위 테스트 포함) | 🔄 |
 | [10](day10-nav2-sil-testing/) | 창고 Occupancy Map · 로봇 두 대 Nav2 · Simulation Interfaces · 자동 SIL 시험 | 14-5 챌린지 7/7 단계 · 42번 시험 전부 PASS (`sil_step_test.py` · `sil_limo_push_test.py`) | ✅ |
+| [11](day11-isaac-manipulation/) | Isaac for Manipulation · Grasp Editor(M1) · RT-DETR(CPU vs GPU) · cuMotion Pick and Place(M2) | RT-DETR `11.73 Hz` · CPU `102.8 ms` vs GPU `9.07 ms`(11배) · cuMotion Pick & Place (`Mac & Cheese 0.415 m` · `수프 캔 0.722 m`) | ✅ |
 
 ## 이 모듈에서 꼭 가져갈 것
 

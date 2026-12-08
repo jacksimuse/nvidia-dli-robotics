@@ -28,6 +28,8 @@
 <path d="M555.1,150.5 Q518.2,165.8 480.5,78.4" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M533.2,292.8 Q607.3,331.8 627.2,413.2" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M627.2,413.2 Q637.0,395.1 698.2,374.9" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M198.4,439.5 Q467.8,454.1 769.5,435.1" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M698.2,374.9 Q695.4,404.1 769.5,435.1" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <circle cx="663.4" cy="604.8" r="34" fill="#0f172a" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="663.4" y="609.8" text-anchor="middle" font-size="13" fill="#fbbf24">예정</text>
 <text x="663.4" y="660.8" text-anchor="middle" font-size="13" fill="#94a3b8">RL · Isaac ROS</text>
@@ -105,11 +107,17 @@
 <text x="698.2" y="380.9" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">10</text>
 <text x="698.2" y="339.9" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">Nav2 두 대 · SIL 시험</text>
 </g>
+<g >
+<title>Day 11 · Isaac Manipulation</title>
+<circle class="dot" cx="769.5" cy="435.1" r="24" fill="#a78bfa"/>
+<text x="769.5" y="441.1" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">11</text>
+<text x="769.5" y="480.1" text-anchor="middle" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">Isaac Manipulation</text>
+</g>
 <g font-size="12" fill="#94a3b8">
 <circle cx="38" cy="708" r="8" fill="#e2e8f0"/><text x="54" y="712">완료</text>
 <circle cx="38" cy="732" r="8" fill="#e2e8f0" fill-opacity=".28" stroke="#e2e8f0" stroke-width="2"/><path d="M38,724 A8,8 0 0 1 38,740 Z" fill="#e2e8f0"/><text x="54" y="736">일부 실습 남음</text>
 <circle cx="38" cy="756" r="8" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="54" y="760">예정</text>
 <circle cx="38" cy="780" r="7" fill="none" stroke="#e2e8f0"/><circle cx="38" cy="780" r="10" fill="none" stroke="#e2e8f0"/><text x="54" y="784">통합 미션</text>
 </g>
-<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">7 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
+<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">8 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
 </svg>

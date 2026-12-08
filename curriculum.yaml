@@ -133,3 +133,11 @@ days:
     made: 챌린지 7/7 단계 · 42번 시험 PASS (단계 진행 · limo 큐브 밀기)
     requires: [day09]
     status: done
+  - id: day11
+    module: dli3
+    folder: day11-isaac-manipulation
+    label: Isaac Manipulation
+    topic: Grasp Editor(M1) · RT-DETR(CPU vs GPU) · cuMotion Pick and Place(M2)
+    made: RT-DETR(11.73 Hz · GPU 9.07 ms, 11x) · cuMotion Pick&Place(Mac&Cheese 0.415 m · 수프 캔 0.722 m) 실측 완료
+    requires: [day04, day10]
+    status: done
