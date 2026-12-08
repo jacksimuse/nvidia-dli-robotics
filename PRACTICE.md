@@ -43,7 +43,8 @@ dayNN-<주제>/
 |:---:|---|---|---|
 | [06](02-sil-hil/day06-isaac-ros-segmentation/practice/) | 사람과 통로를 같이 쓰는 창고 AMR | 6-1 안전 감속 노드 고도화 (히스테리시스 · 워치독 · `/diagnostics` · pytest) | 6-2 rosbag 회귀 테스트 · 6-3 화면 영역별 감속 |
 | [07](02-sil-hil/day07-hil-sdg/practice/) | 합성 데이터 탐지 모델을 로봇 팀에 넘기기 | 7-1 누수 없는 데이터셋 · 모델 카드 · 7-2 배포 형식별 지연 예산 | 7-3 오탐 줄이기 SDG · 7-4 실제 조건 지연 · 7-5 FP16 · INT8 |
-| [09](03-sim-interfaces/day09-ros2-sensors-teleop/practice/) | 정비 모드에서 사람이 직접 모는 AMR | 9-1 데드맨 키보드 텔레옵 (손 떼면 정지 · 비상 정지 · 가감속 · 종료 시 0 · 통합 확인) | 9-2 받는 쪽 워치독 · 9-3 TwistStamped 로 오래된 명령 버리기 |
+| [09](03-sim-interfaces/day09-ros2-sensors-teleop/practice/) | 정비 모드에서 사람이 직접 모는 AMR | 9-1 데드맨 키보드 텔레옵 (손 떼면 정지 · 비상 정지 · 가감속 · 종료 시 0 · 통합 확인) · 9-3 `TwistStamped` 오래된 명령 필터 | 9-2 받는 쪽 워치독 |
+| [10](03-sim-interfaces/day10-nav2-sil-testing/practice/) | 창고 다중 AMR 배송 SIL 자동 검증 | 14-5 챌린지 ①~⑦ 풀이 (42/42 PASS · 테이블 재배치 · 큐브 2개 · 병렬 실행 · 단계 진행 · limo 밀기) | carter2 테이블 각도 일반화 · 의도적 FAIL 검증 · 교차로 우선순위 |
 
 ## 실무 도약 트랙 (Lab A~H)
 

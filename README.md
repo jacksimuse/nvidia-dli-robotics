@@ -4,8 +4,8 @@
 
 **Isaac Sim 5.1 · ROS 2 Jazzy 로 듣는 30일 로보틱스 과정을, 하루 한 폴더씩 정리하는 공부 블로그**
 
-[![Days](https://img.shields.io/badge/%EC%99%84%EB%A3%8C-6%20%2F%2030%EC%9D%BC%EC%B0%A8-76b900)](#커리큘럼)
-[![Hours](https://img.shields.io/badge/%EC%88%98%EC%97%85-64%EC%8B%9C%EA%B0%84-818cf8)](#커리큘럼)
+[![Days](https://img.shields.io/badge/%EC%99%84%EB%A3%8C-7%20%2F%2030%EC%9D%BC%EC%B0%A8-76b900)](#커리큘럼)
+[![Hours](https://img.shields.io/badge/%EC%88%98%EC%97%85-80%EC%8B%9C%EA%B0%84-818cf8)](#커리큘럼)
 [![Isaac Sim](https://img.shields.io/badge/Isaac%20Sim-5.1-76b900?logo=nvidia&logoColor=white)](https://docs.isaacsim.omniverse.nvidia.com/)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)](https://docs.ros.org/en/jazzy/)
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
@@ -48,7 +48,9 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | | [06](02-sil-hil/day06-isaac-ros-segmentation/) | Isaac ROS 영상 분할 (UNet · TensorRT) | 🚶 사람 수 → 속도 제어 노드 | 🔄 |
 | | [07](02-sil-hil/day07-hil-sdg/) | HIL (PC 두 대) · 합성 데이터(SDG) · YOLO 미세조정 | 📦 같은 검증셋 비교: 600장 모델 mAP50 0.95 vs 100장 0.63 | ✅ |
 | | [08](02-sil-hil/day08-kit-app-streaming/) | 🎯 Kit App Streaming · 웹 ↔ Kit 메시지 · DLI 2 미션 | 🖥️ USD Viewer 앱 첫 실행 81 s (강사 PC 449 s) · 스트리밍 앱 10 s | 🔄 |
-| DLI 3 ~ 8 | 09~30 | 강화학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
+| [**DLI 3** · ROS 2 · Simulation Interfaces](03-sim-interfaces/) | [09](03-sim-interfaces/day09-ros2-sensors-teleop/) | Nova Carter RTX 라이다 · RViz · `/cmd_vel` 텔레옵 | ⌨️ 데드맨 키보드 텔레옵 · `TwistStamped` 필터 | 🔄 |
+| | [10](03-sim-interfaces/day10-nav2-sil-testing/) | Occupancy Map · Nav2 두 대 · Simulation Interfaces · SIL 시험 | 🤖 챌린지 7/7 단계 · 42번 시험 PASS (단계 진행 · limo 밀기) | ✅ |
+| DLI 4 ~ 8 | 11~30 | 로봇 학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
 
 ✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차
 
@@ -74,6 +76,8 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 |:---:|---|---|
 | [06](02-sil-hil/day06-isaac-ros-segmentation/practice/) | 안전 감속 노드 고도화 | rosbag 회귀 테스트 · 화면 영역별 감속 |
 | [07](02-sil-hil/day07-hil-sdg/practice/) | 누수 없는 데이터셋 · 모델 카드 · 배포 지연 예산 | 오탐 줄이기 SDG · 실제 조건 지연 · FP16/INT8 |
+| [09](03-sim-interfaces/day09-ros2-sensors-teleop/practice/) | 데드맨 키보드 텔레옵 · `TwistStamped` 필터 | 받는 쪽 워치독 |
+| [10](03-sim-interfaces/day10-nav2-sil-testing/practice/) | 14-5 챌린지 ①~⑦ 풀이 (42/42 PASS) | carter2 각도 일반화 · 실패 검증 · 우선순위 규칙 |
 
 ## 일차를 관통하는 흐름
 
@@ -121,6 +125,7 @@ nvidia-dli-robotics/
 │       ├── lab/index.html        # 만져 보는 실험실
 │       └── practice/             # 자습 — 산업 예제
 ├── 02-sil-hil/                   # DLI 2 (5~8일차)
+├── 03-sim-interfaces/            # DLI 3 (9일차~)
 ├── glossary/                     # ROS 2 · 로봇 용어, DLI 시험 · 퀴즈 대비
 ├── troubleshooting/              # 오래 막혔던 문제와 해결
 ├── setup/                        # 실습 환경 · 코드 실행 방법

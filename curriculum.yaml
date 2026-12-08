@@ -26,29 +26,30 @@ modules:
     angle: 0
     span: [315, 30]
   - id: dli3
-    title: DLI 3 · 로봇 학습
-    short: 로봇 학습 (강화학습)
+    title: DLI 3 · ROS 2 · Simulation Interfaces
+    short: Sim Interfaces
+    folder: 03-sim-interfaces
     color: "#a78bfa"
-    angle: 60
-    span: [30, 90]
+    angle: 90
+    span: [30, 120]
   - id: dli4
-    title: DLI 4 · ROS 2 가속
-    short: ROS 2 가속 (Isaac ROS)
+    title: DLI 4 · 로봇 학습 · ROS 2 가속
+    short: RL · Isaac ROS
     color: "#fbbf24"
-    angle: 120
-    span: [90, 150]
+    angle: 145
+    span: [120, 170]
   - id: dli56
     title: DLI 5 · 6 · 디지털 트윈
     short: 디지털 트윈
     color: "#60a5fa"
-    angle: 172
-    span: [150, 195]
+    angle: 190
+    span: [170, 210]
   - id: dli78
     title: DLI 7 · 8 · 종합 · 인증
     short: 종합 · 인증
     color: "#f472b6"
-    angle: 218
-    span: [195, 240]
+    angle: 225
+    span: [210, 240]
 
 days:
   - id: day01
@@ -116,3 +117,19 @@ days:
     requires: [day07]
     status: wip
     mission: true
+  - id: day09
+    module: dli3
+    folder: day09-ros2-sensors-teleop
+    label: ROS 2 센서 · 텔레옵
+    topic: Nova Carter RTX 라이다 · RViz · /cmd_vel Differential Controller
+    made: 데드맨 키보드 텔레옵 · TwistStamped 오래된 명령 필터 자습
+    requires: [day05]
+    status: wip
+  - id: day10
+    module: dli3
+    folder: day10-nav2-sil-testing
+    label: Nav2 두 대 · SIL 시험
+    topic: Occupancy Map · 다중 로봇 Nav2 · Simulation Interfaces · 자동 SIL 시험
+    made: 챌린지 7/7 단계 · 42번 시험 PASS (단계 진행 · limo 큐브 밀기)
+    requires: [day09]
+    status: done
