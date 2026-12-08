@@ -1,6 +1,6 @@
 # Day 10 · Nav2 두 대와 SIL 자동 시험 — 지도 · Simulation Interfaces · 챌린지
 
-[← Day 09](../day09-ros2-sensors-teleop/README.md) · [전체 로드맵](../../README.md)
+[← Day 09](../day09-ros2-sensors-teleop/README.md) · [DLI 3 모듈](../README.md) · [Day 11 →](../day11-isaac-manipulation/README.md) · [전체 로드맵](../../README.md)
 
 > 공식 과정: 14-1 창고 지도(Occupancy Map) · 14-2 로봇 두 대 Nav2 · 14-3 Simulation Interfaces · 14-4 SIL 자동 시험 · 14-5 챌린지
 > **오늘의 질문** — 시뮬레이터를 ROS 2 서비스로 조종할 수 있으면, "로봇이 큐브를 싣고 목적지까지 간다"를 사람 없이 몇 번이고 시험할 수 있을까?

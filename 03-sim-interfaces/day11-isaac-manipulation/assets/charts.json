@@ -1,0 +1,54 @@
+{
+  "charts": [
+    {
+      "file": "rtdetr_cpu_vs_gpu.svg",
+      "type": "hbar",
+      "title": "RT-DETR 추론",
+      "categories": [
+        "CPU (onnxruntime · 32스레드)",
+        "GPU (TensorRT 엔진)"
+      ],
+      "values": [102.8, 9.07],
+      "limit": 33.3,
+      "limit_label": "30 fps 예산",
+      "unit": "ms",
+      "fmt": "{:.2f}",
+      "highlight": "min",
+      "source": "2026-12-08 직접 실행 · rtdetr_cpu_vs_gpu.py (640x640, RTX 5070 Ti Laptop 12 GB · GPU 약 11배 빠름)"
+    },
+    {
+      "file": "cumotion_plan_time.svg",
+      "type": "hbar",
+      "title": "cuMotion 경로 계획 시간 — 잡기(Pick) vs 놓기(Place)",
+      "categories": [
+        "Mac & Cheese 잡기 (Pick)",
+        "Mac & Cheese 놓기 (Place)",
+        "수프 캔 잡기 (Pick)",
+        "수프 캔 놓기 (Place)"
+      ],
+      "values": [1.63, 10.9, 1.53, 18.14],
+      "unit": "s",
+      "fmt": "{:.2f}",
+      "highlight": "min",
+      "source": "2026-12-08 직접 실행 · pick_and_place.launch.py (RTX 5070 Ti Laptop 12 GB)"
+    },
+    {
+      "file": "vram_usage.svg",
+      "type": "hbar",
+      "title": "실습 단계별 GPU 메모리(VRAM) 최대 사용량",
+      "categories": [
+        "유휴 (Isaac Sim 종료)",
+        "15-3 RT-DETR + Isaac Sim",
+        "15-4 수프 캔 Pick & Place",
+        "15-4 Mac & Cheese Pick & Place"
+      ],
+      "values": [2.03, 8.34, 10.72, 11.12],
+      "limit": 11.94,
+      "limit_label": "한계",
+      "unit": "GiB",
+      "fmt": "{:.2f}",
+      "highlight": "none",
+      "source": "2026-12-08 직접 실행 · nvidia-smi (RTX 5070 Ti Laptop 12,227 MiB = 11.94 GiB)"
+    }
+  ]
+}
