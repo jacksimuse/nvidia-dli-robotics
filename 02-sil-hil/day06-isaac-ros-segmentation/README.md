@@ -21,7 +21,7 @@
 
     마스크 1초 끊김 → 워치독이 0 m/s ✅
 
--   **[실험실 열기](lab/index.html)**
+-   **[실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/02-sil-hil/day06-isaac-ros-segmentation/lab/index.html)**
 
     마스크 → 속도 판단 · 인식이 끊겼을 때 블라인드 거리
 

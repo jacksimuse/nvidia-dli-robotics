@@ -1,6 +1,6 @@
 # 🐳 Docker · NITROS · rosbag 영상 분할 — 용어·기술 정리
 
-[← 용어집 목차](README.md) · [ROS 2 · 로봇 용어](ros2-robotics.md) · [Day 06 노트](../02-sil-hil/day06-isaac-ros-segmentation/README.md) · **[🧪 실험실 열기](lab/docker-nitros.html)**
+[← 용어집 목차](README.md) · [ROS 2 · 로봇 용어](ros2-robotics.md) · [Day 06 노트](../02-sil-hil/day06-isaac-ros-segmentation/README.md) · **[🧪 실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/glossary/lab/docker-nitros.html)**
 
 > **한 문장 요약** — 이 실습은 **"녹화 데이터로 개발·검증한 GPU 인식 파이프라인을, 입력만 실제 카메라로 바꿔 로봇에 올리는"** 현업 흐름을 작게 줄여서 경험하는 것이다.
 > Docker는 환경을, rosbag은 입력을, NITROS는 속도를, U-Net 분할은 "무엇을 보는가"를 맡는다.

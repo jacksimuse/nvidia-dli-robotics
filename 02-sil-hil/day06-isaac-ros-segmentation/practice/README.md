@@ -21,7 +21,7 @@
 
     0.5 m/s · timeout 1 s · 감속 1.5 m/s² 일 때 끊김 뒤 더 가는 거리
 
--   **[실험실 열기](../lab/index.html)**
+-   **[실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/02-sil-hil/day06-isaac-ros-segmentation/lab/index.html)**
 
     블라인드 거리 · 속도표를 직접 바꿔 보기
 

@@ -24,7 +24,7 @@
 
     WebRTC 신호 포트 — 브라우저는 이 포트로 붙고, 웹 ↔ 앱은 JSON 메시지로 이야기
 
--   **[실험실 열기](lab/index.html)**
+-   **[실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/02-sil-hil/day08-kit-app-streaming/lab/index.html)**
 
     센서 값 → 색 · 메시지 JSON 만들기 · "success 인데 색이 안 바뀜" 재질 함정
 

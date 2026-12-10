@@ -21,7 +21,7 @@
 
     예산 33.3 ms 안 · 4개 형식 정확도 하락 0 ✅
 
--   **[실험실 열기](lab/index.html)**
+-   **[실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/02-sil-hil/day07-hil-sdg/lab/index.html)**
 
     IoU 슬라이더 · 같은 시험지 비교 · 지연 예산 계산기
 

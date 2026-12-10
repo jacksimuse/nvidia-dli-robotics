@@ -21,7 +21,7 @@
 
     미끄럼 3% + 바퀴 마모 1% — 엔코더만 믿으면 오차가 쌓임
 
--   **[실험실 열기](lab/index.html)**
+-   **[실험실 열기](https://jacksimuse.github.io/nvidia-dli-robotics/01-robotics-foundations/day01-autonomous-robots/lab/index.html)**
 
     차동구동 바퀴 속도 · 미끄럼과 마모로 틀어지는 경로
 
