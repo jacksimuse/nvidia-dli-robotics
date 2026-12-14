@@ -1,0 +1,27 @@
+{
+  "charts": [
+    {
+      "file": "mission_phase_seconds.svg",
+      "type": "hbar",
+      "title": "컵 하나를 상담 테이블로 — 모드별 걸린 시간 (강사 PC)",
+      "categories": ["Nav2 (방 안 이동)", "도킹 (마커 두 장 · 마지막 1 m)", "팔 (집기 · 놓기)", "물러나기"],
+      "values": [40, 54, 46, 22],
+      "unit": "s",
+      "fmt": "{:g}",
+      "highlight": "max",
+      "source": "강의 자료 STEP 6-3 실행 결과 (강사 PC) · mission.py --cup cup_pink --to consult_1 · 합계 약 3분 · 내 측정값 아님"
+    },
+    {
+      "file": "dock_vs_nav2_error.svg",
+      "type": "grouped_bar",
+      "title": "Nav2 로 도착했을 때 vs 도킹한 뒤 — 자리 · 방향 오차의 최대 (강사 PC)",
+      "categories": ["자리 오차 (cm)", "방향 오차 (°)"],
+      "series": [
+        {"name": "Nav2 도착", "values": [23, 10], "role": "base"},
+        {"name": "도킹 뒤", "values": [2.5, 1.0], "role": "main"}
+      ],
+      "fmt": ".1f",
+      "source": "강의 자료 STEP 6-3 (강사 PC) · Nav2 9 ~ 23 cm · 5 ~ 10° → 도킹 0.3 ~ 2.5 cm · 1.0° 안 · 손가락 여유 1.9 cm"
+    }
+  ]
+}
