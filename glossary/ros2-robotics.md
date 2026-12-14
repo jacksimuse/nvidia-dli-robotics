@@ -205,3 +205,51 @@ flowchart TB
 | **Grasp Editor** · `isaac_grasp` YAML | Isaac Sim 에서 물체 기준 그리퍼 상대 자세와 손가락 닫힘(`finger_joint`)을 시험해 YAML 로 내보내는 도구 | 11 |
 
 > USD 자체(Stage · Prim · Layer · Composition)는 시험 범위라 [DLI 시험 대비](dli-exam.md#3-openusd-자격시험-ncp-ousd)에 자세히 정리했습니다.
+
+## 10. 로봇 학습 (강화학습 · Sim-to-Real)
+
+| 용어 | 뜻 | 처음 |
+|---|---|:---:|
+| **강화학습** (RL) · 정책 (policy) | 관측 → 행동을 내는 신경망을 "결과의 점수"(보상)로 고치는 학습. "어떻게"는 알려 주지 않음 | 12 |
+| **PPO** (Proximal Policy Optimization) | 여러 환경에서 경험을 모으고(rollout) 정책을 조금씩 고치는 일을 되풀이하는 알고리즘. Actor(정책) + Critic(가치) | 12 |
+| Isaac Lab · rsl_rl · skrl | Isaac Sim 위의 로봇 학습 프레임워크 · 그 위에서 쓰는 학습 라이브러리 둘 | 12 |
+| **Manager-Based** vs **Direct** | 항(관측 · 보상 · 끝 · 이벤트)을 Cfg 에 나열하면 매니저가 계산 vs 환경 클래스 안에 식을 직접 적음 | 12 |
+| decimation | 물리 몇 번마다 정책이 한 번 결정하나 (진자: 700 Hz ÷ 12 = 58.33 Hz) | 13 |
+| QDD (Quasi-Direct Drive) · 반사 관성 | 낮은 감속비 구동기. 모터 관성이 관절에 $N^2$ 배로 보임 → 감속비가 작을수록 백드라이브 · 충격에 유리 | 12 |
+| 보상 해킹 (reward hacking) | 정책이 보상의 빈틈으로 점수만 올리고 과제는 안 푸는 것 → 과제 평가 기준을 따로 둔다 | 13 |
+| **Reality Gap** · Sim-to-Real | 시뮬레이션에서 된 정책이 실물에서 안 되는 차이 · 그 차이를 줄여 옮기는 일 | 13 |
+| **Real-to-Sim** · 시스템 식별 | 실물을 재서(자유진동 · 스텝 응답) 시뮬레이션의 값(마찰 · 지연 · 가속)을 맞추는 것 | 14 |
+| **Domain Randomization** | 값을 하나로 두지 않고 범위에서 환경마다 뽑아, 정책이 여러 조건을 겪게 함. 넓힐수록 sim 점수는 떨어짐 | 14 |
+| 점성 마찰 · 쿨롱 마찰 | 속도에 비례 (봉우리가 같은 비율로 줄어듦) · 방향만 따름 (같은 양씩 줄어듦) | 14 |
+| 스텝 응답 | 명령을 계단처럼 바꾸고 출력을 봄 — 평평한 곳 = 지연, 휜 곳 = 가속 한계 | 14 |
+| 관측 정규화 | 관측을 학습 때 모은 평균 · 표준편차로 맞춤. 정책을 내보낼 때 함께 담아야 함 | 14 |
+| **ONNX** · onnxruntime | 신경망 계산을 학습 프로그램과 떼어 담는 파일 형식 · 그것을 읽어 돌리는 실행기 | 14 |
+| Actuator Net | 실제 모터 입력 · 출력 기록으로 학습해 관절 토크를 계산하는 신경망 (ANYmal 의 ANYdrive) | 14 |
+| 특권 정보 · Teacher-Student | Critic(또는 Teacher)만 참값을 보고 정책(Student)은 센서 값만 보게 학습 | 14 |
+| TF · tree | 부모-자식 좌표계 한 쌍의 관계 · 부모가 하나뿐이라 tree 가 되고 길을 따라 곱해 계산 | 15 |
+| `robot_state_publisher` | URDF + `/joint_states` → 모든 TF 를 내는 노드 | 15 |
+| Implicit actuator · kp · kv | 물리 엔진 안의 PD drive: $\tau = k_p(q^* - q) - k_v\dot q$ | 15 |
+| 중력 보상 | 자세마다 필요한 토크를 물리 스텝마다 더함. PD 만 쓰면 처짐(정상 상태 오차)이 남음 | 15 |
+| Reach task · Commands · Curriculum | 손을 목표 자세로 보내는 과제 · 목표를 뽑는 항 · 학습 도중 가중치를 바꾸는 항 | 15 |
+| hydra 명령줄 override | `env.rewards.<항>.weight=0.0` 처럼 파일을 고치지 않고 Cfg 값을 바꿈 | 15 |
+
+## 11. OpenUSD · Kit · 디지털트윈 · mission
+
+| 용어 | 뜻 | 처음 |
+|---|---|:---:|
+| opinion | 어느 레이어가 어떤 속성에 적은 값 하나. 위 레이어의 opinion 이 이김 | 16 |
+| **LIVERPS** | composition 강력함 순서: Local · Inherits · VariantSets · Relocates · References · Payloads · Specializes | 16 |
+| reference · **payload** | 다른 파일을 이 자리에 가져옴 · 같지만 열 때 안 불러올 수 있음 (큰 부스 · 로봇) | 16 |
+| Variant · variantSet | 한 Prim 안의 여러 모습 가운데 하나를 고름 (컵 색) | 16 |
+| 서브레이어 · `over` · mute | 파일을 위아래로 쌓음 · 새로 만들지 않고 값만 덮음 · 이 장면에서만 레이어 끄기 | 16 |
+| 세션 레이어 | 열어 둔 Stage 맨 위의 임시 레이어. 저장되지 않음 | 16 |
+| `GetPropertyStack` | 한 속성 값을 적은 레이어들을 강력한 순서로 돌려줌 | 16 |
+| `kind` (component · group) | 에셋 단위 표시 Metadata. 조상에도 있어야 모델로 잡힘 | 16 |
+| instanceable | 같은 것을 메모리에 한 벌만 두는 인스턴싱 | 16 |
+| Kit 익스텐션 · `extension.toml` · `omni.ext.IExt` | 폴더 하나로 된 Kit 기능 · 이름표 · `on_startup`/`on_shutdown` 클래스 | 16 |
+| `omni.kit.commands` | 되돌리기(Ctrl+Z)가 되는 명령으로 값을 바꿈 | 16 |
+| 디지털트윈 | 실제 공간을 옮겨 놓고 결정 전에 먼저 물어보는 것 (길 막힘 · 무너짐) | 16 |
+| ArUco 마커 · 도킹 | 카메라로 자리 · 방향을 재는 흑백 마커 · 마지막 구간을 마커를 보고 정밀하게 서는 것 | 17 |
+| 모드 (mode) 기반 mission | 한 번에 한쪽(베이스 또는 팔)만 움직이고, 넘기기 전에 멈춤 · 접힘을 확인 | 17 |
+| 핀홀 역투영 | 픽셀 $(u, v)$ + depth $Z$ → $X = (u - c_x)Z/f_x$, $Y = (v - c_y)Z/f_y$ | 17 |
+| ground truth (`/cups/truth`) | 시뮬레이터가 아는 정답. 채점에만 쓰고 로봇 프로그램은 쓰지 않음 | 17 |
