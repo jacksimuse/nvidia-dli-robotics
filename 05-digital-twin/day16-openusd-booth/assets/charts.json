@@ -1,0 +1,21 @@
+{
+  "charts": [
+    {
+      "file": "layer_file_sizes.svg",
+      "type": "hbar",
+      "title": "부스 장면을 이루는 파일의 크기 — 여는 파일은 156 바이트",
+      "categories": [
+        "scene.usda (서브레이어 둘을 쌓을 뿐)",
+        "rearrange.usda (over 만 적은 검토 안)",
+        "cup.usda (컵 부품 · Variant 셋)",
+        "layout.usda (reference · payload 로 배치)",
+        "booth.usd (부스 392 도형 · 조명)"
+      ],
+      "values": [156, 935, 1038, 1319, 62213],
+      "unit": "B",
+      "fmt": "{:,}",
+      "highlight": "min",
+      "source": "2026-12-14 직접 만든 work/booth_layers · work/booth 의 파일 크기 · 로봇 pl2m_scene.usd 는 112,418,444 B (막대에서 뺌)"
+    }
+  ]
+}
