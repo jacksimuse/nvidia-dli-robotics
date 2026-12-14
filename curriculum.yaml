@@ -35,12 +35,14 @@ modules:
   - id: dli4
     title: DLI 4 · 로봇 학습 · ROS 2 가속
     short: RL · Isaac ROS
+    folder: 04-robot-learning
     color: "#fbbf24"
     angle: 145
     span: [120, 170]
   - id: dli56
     title: DLI 5 · 6 · 디지털 트윈
     short: 디지털 트윈
+    folder: 05-digital-twin
     color: "#60a5fa"
     angle: 190
     span: [170, 210]
@@ -141,3 +143,51 @@ days:
     made: RT-DETR(11.73 Hz · GPU 9.07 ms, 11x) · cuMotion Pick&Place(Mac&Cheese 0.415 m · 수프 캔 0.722 m) 실측 완료
     requires: [day04, day10]
     status: done
+  - id: day12
+    module: dli4
+    folder: day12-isaac-lab-rl
+    label: Isaac Lab RL
+    topic: QDD · 보상 설계 · Manager-Based vs Direct · ANYmal-C 보행 PPO 300회
+    made: Mean reward 20.74 · 에피소드 963 (강사 21.24) · 약 60,600 steps/s 실측
+    requires: [day11]
+    status: done
+  - id: day13
+    module: dli4
+    folder: day13-pendulum-reward
+    label: 진자 보상 설계
+    topic: 진자 Direct task · 빈칸 ① 세운 정도 · ② 에너지 · 정책 고르기 · "실물" 진자
+    made: upright 0.549 → 0.941 · sim 1.25 s 에 섬 vs "실물" 87° 앞까지
+    requires: [day12]
+    status: done
+  - id: day14
+    module: dli4
+    folder: day14-sim-to-real
+    label: Sim-to-Real
+    topic: Reality Gap · 지연 · 자유진동/스텝 응답 측정 · 센서 모형 · Domain Randomization · ONNX
+    made: 지연 40 ms · 가속 0.8 · 마찰 2배 측정 → "실물" 첫 시도 1.73 s 에 섬 · policy.onnx
+    requires: [day13]
+    status: done
+  - id: day15
+    module: dli4
+    folder: day15-pl2m-reach
+    label: PL-2M Reach
+    topic: TF · URDF · actuator 강성/감쇠 · 중력 보상 · Manager-Based Reach · 목표 상자
+    made: 방향 보상 0 → 64.4° · PL-2M 24.1 mm vs 넓은 상자 85.4 mm · 팔 0.5 s 에 32.7°
+    requires: [day14]
+    status: done
+  - id: day16
+    module: dli56
+    folder: day16-openusd-booth
+    label: OpenUSD 부스
+    topic: Stage · 레이어 · reference/payload · Variant · LIVERPS · Kit 익스텐션 · 디지털트윈
+    made: 부스 레이어 파일 넷 (scene 156 B) · rearrange 검토 안 · 5-5 ~ 5-8 남음
+    requires: [day15]
+    status: wip
+  - id: day17
+    module: dli56
+    folder: day17-pl2m-mission
+    label: PL-2M mission
+    topic: 모드 기반 mission · Nav2 + ArUco 도킹 · 합성 데이터 YOLO · 상자+depth · 그만두기 판단
+    made: MoveIt 설정 빌드까지 · 6-3 ~ 6-8 실습 남음
+    requires: [day16]
+    status: wip

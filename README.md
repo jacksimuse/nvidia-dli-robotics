@@ -51,7 +51,13 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | [**DLI 3** · ROS 2 · Simulation Interfaces](03-sim-interfaces/) | [09](03-sim-interfaces/day09-ros2-sensors-teleop/) | Nova Carter RTX 라이다 · RViz · `/cmd_vel` 텔레옵 | ⌨️ 데드맨 키보드 텔레옵 · `TwistStamped` 필터 | 🔄 |
 | | [10](03-sim-interfaces/day10-nav2-sil-testing/) | Occupancy Map · Nav2 두 대 · Simulation Interfaces · SIL 시험 | 🤖 챌린지 7/7 단계 · 42번 시험 PASS (단계 진행 · limo 밀기) | ✅ |
 | | [11](03-sim-interfaces/day11-isaac-manipulation/) | Isaac for Manipulation · Grasp Editor · RT-DETR · cuMotion | 🦾 RT-DETR 11.73 Hz(GPU 9.07 ms, 11배) · cuMotion Pick & Place (Mac & Cheese 0.415 m · 수프 캔 0.722 m) | ✅ |
-| DLI 4 ~ 8 | 12~30 | 로봇 학습 · Isaac ROS 가속 · 디지털 트윈 · 종합 | | ⏳ |
+| [**DLI 4** · 로봇 학습 · Sim-to-Real](04-robot-learning/) | [12](04-robot-learning/day12-isaac-lab-rl/) | Isaac Lab · PPO · ANYmal-C 보행 · 보상 설계 | 🐕 Mean reward 20.74 · 에피소드 963 (강사 21.24) | ✅ |
+| | [13](04-robot-learning/day13-pendulum-reward/) | 진자 Direct task · 보상 빈칸 ① 세운 정도 · ② 에너지 | 🎯 upright 0.549 → 0.941 · sim 섬 vs "실물" 87° 앞 | ✅ |
+| | [14](04-robot-learning/day14-sim-to-real/) | Reality Gap · 지연 · 마찰 · 센서 측정 · ONNX | 📏 지연 40 ms · 가속 0.8 · 마찰 2배 → "실물" 1.73 s 에 섬 | ✅ |
+| | [15](04-robot-learning/day15-pl2m-reach/) | TF · URDF · actuator · 중력 · PL-2M Reach | 🦾 방향 보상 0 → 64° · 목표 상자 24 mm vs 85 mm | ✅ |
+| [**DLI 5 · 6** · 디지털 트윈](05-digital-twin/) | [16](05-digital-twin/day16-openusd-booth/) | OpenUSD 레이어 · reference · payload · Variant · 익스텐션 | 🏗️ 부스 레이어 파일 넷 (여는 파일 156 B) · 검토 안 | 🔄 |
+| | [17](05-digital-twin/day17-pl2m-mission/) | PL-2M mission · 도킹 · 합성 데이터 YOLO · 그만두기 | | ⏳ |
+| DLI 7 · 8 | 18~30 | 종합 · 인증 | | ⏳ |
 
 ✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차
 
@@ -126,7 +132,9 @@ nvidia-dli-robotics/
 │       ├── lab/index.html        # 만져 보는 실험실
 │       └── practice/             # 자습 — 산업 예제
 ├── 02-sil-hil/                   # DLI 2 (5~8일차)
-├── 03-sim-interfaces/            # DLI 3 (9일차~)
+├── 03-sim-interfaces/            # DLI 3 (9~11일차)
+├── 04-robot-learning/           # DLI 4 (12~15일차)
+├── 05-digital-twin/             # DLI 5 · 6 (16일차~)
 ├── glossary/                     # ROS 2 · 로봇 용어, DLI 시험 · 퀴즈 대비
 ├── troubleshooting/              # 오래 막혔던 문제와 해결
 ├── setup/                        # 실습 환경 · 코드 실행 방법
