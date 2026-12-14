@@ -1,0 +1,98 @@
+{
+  "charts": [
+    {
+      "file": "arm_step_error.svg",
+      "type": "line",
+      "title": "PL-2M 팔 계단 응답 — 관절 14개 가운데 가장 큰 오차",
+      "x": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "series": [
+        {
+          "name": "Importer 기본값",
+          "role": "base",
+          "values": [
+            136.0,
+            115.0,
+            76.1,
+            4.3,
+            0.3,
+            0.3,
+            0.3
+          ]
+        },
+        {
+          "name": "원본 kp 500 · kv 35",
+          "role": "main",
+          "values": [
+            136.0,
+            110.2,
+            32.7,
+            0.9,
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        {
+          "name": "원본 값 + 팔 중력 끔",
+          "role": "base",
+          "values": [
+            136.0,
+            110.6,
+            34.8,
+            1.0,
+            0.3,
+            0.3,
+            0.3
+          ]
+        }
+      ],
+      "xlabel": "목표를 바꾼 뒤 (초)",
+      "ylabel": "가장 큰 관절 오차 (°)",
+      "source": "2026-12-11 직접 실행 · 39_pl2m_drive/pl2m_drive.py --test arms · 0 s 값 136° 는 목표 변화량"
+    },
+    {
+      "file": "reach_errors.svg",
+      "type": "grouped_bar",
+      "title": "Reach 학습 4번 — 마지막 반복의 손 오차 (자리 mm · 방향 °)",
+      "categories": [
+        "OpenArm 기본",
+        "OpenArm 방향 보상 0",
+        "PL-2M 고친 상자",
+        "PL-2M 넓은 상자"
+      ],
+      "series": [
+        {
+          "name": "자리 오차 (mm)",
+          "values": [
+            14.9,
+            3.9,
+            24.1,
+            85.4
+          ],
+          "role": "main"
+        },
+        {
+          "name": "방향 오차 (°)",
+          "values": [
+            14.4,
+            64.4,
+            7.0,
+            13.9
+          ],
+          "role": "base"
+        }
+      ],
+      "ylabel": "오차",
+      "source": "2026-12-11 직접 실행 · rsl_rl 1000회 · Metrics/ee_pose 의 마지막 값 (모든 스텝 평균)",
+      "fmt": ".1f"
+    }
+  ]
+}
