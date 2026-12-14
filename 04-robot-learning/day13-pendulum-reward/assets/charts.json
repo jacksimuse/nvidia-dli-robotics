@@ -1,0 +1,36 @@
+{
+  "charts": [
+    {
+      "file": "reward_variants_upright.svg",
+      "type": "hbar",
+      "title": "보상만 바꾼 학습의 마지막 upright (1 = 늘 섬)",
+      "categories": [
+        "① 세운 정도만 (300회)",
+        "① + ② 에너지 0.2 (600회)",
+        "① + ② 에너지 0.5 · 팔 가운데 0.1",
+        "① + ② 에너지 0.5 (기본, 600회)",
+        "① + ② 에너지 0.5 · seed 2"
+      ],
+      "values": [0.549, 0.793, 0.914, 0.941, 0.941],
+      "unit": "",
+      "fmt": "{:.3f}",
+      "highlight": "max",
+      "source": "2026-12-09 직접 실행 · seongsu_step2 pendulum/train.py · 4096대 · TensorBoard Episode/upright 마지막 반복 값"
+    },
+    {
+      "file": "sim_vs_real_peak.svg",
+      "type": "line",
+      "title": "같은 정책 · 같은 시작 — 1초마다 진자가 가장 높이 올라간 자리",
+      "x": [0, 1, 2, 3, 4, 5, 6, 7],
+      "xticklabels": ["0~1", "1~2", "2~3", "3~4", "4~5", "5~6", "6~7", "7~8"],
+      "series": [
+        {"name": "내 시뮬레이션", "role": "main", "values": [77, 0, 0, 0, 0, 0, 0, 0]},
+        {"name": "\"실물\" 진자", "role": "base", "values": [125, 89, 87, 87, 87, 87, 89, 88]}
+      ],
+      "hline": {"y": 10, "label": "±10° = 섰다"},
+      "xlabel": "시간 구간 (초)",
+      "ylabel": "선 자세에서 벗어난 각 (°)",
+      "source": "2026-12-09 직접 실행 · play.py --trace · run_on_real.py --trace (첫 시도) · 0° = 똑바로 섬, 180° = 매달림"
+    }
+  ]
+}
