@@ -1,0 +1,19 @@
+{
+  "charts": [
+    {
+      "file": "g1_episode_seconds.svg",
+      "type": "line",
+      "title": "G1 — 넘어지지 않고 버틴 평균 시간 (최대 12 s)",
+      "x": [0, 1, 2, 3, 4, 5, 6, 7],
+      "xticklabels": ["0", "100", "200", "300", "500", "1000", "1500", "2000"],
+      "series": [
+        {"name": "걷기 (2000회)", "role": "base", "values": [0.48, 11.97, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0]},
+        {"name": "이소룡 쿵푸 (3000회)", "role": "main", "values": [0.36, 3.12, 5.29, 11.01, 11.87, 11.58, 11.9, 11.51]}
+      ],
+      "hline": {"y": 12, "label": "에피소드 끝 12 s"},
+      "xlabel": "학습 반복 (iteration)",
+      "ylabel": "평균 에피소드 길이 (s)",
+      "source": "2026-12-14 직접 실행 · rl_shortcut g1_walk 09-28-38 · g1_bruce_lee 10-30-22 · Train/mean_episode_length ÷ 50 Hz"
+    }
+  ]
+}

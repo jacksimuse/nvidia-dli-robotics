@@ -1,0 +1,15 @@
+{
+  "charts": [
+    {
+      "file": "pinky_in_lane.svg",
+      "type": "hbar",
+      "title": "Pinky 300회 학습 — 하나만 바꿨을 때 차로 가운데 보상 (in_lane)",
+      "categories": ["기본 (flip 0.03)", "in_lane 가중치 0", "flip 0 (잡음 없이 학습)"],
+      "values": [0.956, 0.0, 0.919],
+      "unit": "",
+      "fmt": "{:.3f}",
+      "highlight": "max",
+      "source": "2026-12-14 직접 실행 · rl_shortcut pinky 11-31-17 · 11-49-22 · 11-56-11 · Episode_Reward/in_lane 마지막 반복"
+    }
+  ]
+}

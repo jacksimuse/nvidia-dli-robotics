@@ -58,6 +58,8 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | [**DLI 5 · 6** · 디지털 트윈](05-digital-twin/) | [16](05-digital-twin/day16-openusd-booth/) | OpenUSD 레이어 · reference · payload · Variant · 익스텐션 | 🏗️ 부스 레이어 파일 넷 (여는 파일 156 B) · 검토 안 | 🔄 |
 | | [17](05-digital-twin/day17-pl2m-mission/) | PL-2M mission · 도킹 · 합성 데이터 YOLO · 그만두기 | | ⏳ |
 | DLI 7 · 8 | 18~30 | 종합 · 인증 | | ⏳ |
+| [**번외편** · G1 · Pinky Pro](bonus/) | [b01](bonus/bonus01-g1-motion-imitation/) | 모션 모방 · RSI · 걷기 → 이소룡 쿵푸 | 🤸 걷기 2000회 · 쿵푸 3000회 (300회에 11 s 버팀) | ✅ |
+| | [b02](bonus/bonus02-pinky-road-rl/) | 합성 데이터 YOLO 도로 분할 · 도로 시야 주행 | 🛣️ mask mAP50 0.981 · in_lane 0.956 · 가중치 0 · flip 0 비교 | ✅ |
 
 ✅ 완료 · 🔄 일부 실습 남음 · ⏳ 예정 · 통합 미션 4 · 8 · 12 · 16 · 19 · 23일차
 
@@ -135,6 +137,7 @@ nvidia-dli-robotics/
 ├── 03-sim-interfaces/            # DLI 3 (9~11일차)
 ├── 04-robot-learning/           # DLI 4 (12~15일차)
 ├── 05-digital-twin/             # DLI 5 · 6 (16일차~)
+├── bonus/                        # 번외편 (G1 · Pinky Pro, rl_shortcut)
 ├── glossary/                     # ROS 2 · 로봇 용어, DLI 시험 · 퀴즈 대비
 ├── troubleshooting/              # 오래 막혔던 문제와 해결
 ├── setup/                        # 실습 환경 · 코드 실행 방법
