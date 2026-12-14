@@ -1,0 +1,30 @@
+{
+  "charts": [
+    {
+      "file": "anymal_learning_curve.svg",
+      "type": "line",
+      "title": "ANYmal-C 평지 보행 학습 — 반복 100회 무렵 넘어지지 않는 법을 배움",
+      "x": [0, 30, 60, 100, 150, 200, 299],
+      "series": [
+        {"name": "평균 에피소드 길이 (스텝, 최대 1000)", "role": "main",
+         "values": [13, 208, 220, 926, 985, 970, 963]}
+      ],
+      "hline": {"y": 900, "label": "900 스텝 (18초 버팀)"},
+      "xlabel": "학습 반복 (iteration)",
+      "ylabel": "스텝",
+      "source": "2026-12-09 직접 실행 · Isaac-Velocity-Flat-Anymal-C-v0 · rsl_rl 300회 · 4096대 · seed 42 (TensorBoard 기록에서 읽음)"
+    },
+    {
+      "file": "anymal_mine_vs_lecture.svg",
+      "type": "grouped_bar",
+      "title": "같은 과제 · 같은 300회 — 내 PC vs 강사 PC",
+      "categories": ["마지막 Mean reward", "평균 에피소드 길이 ÷ 50"],
+      "series": [
+        {"name": "강사 PC (강의 자료)", "values": [21.24, 19.64], "role": "base"},
+        {"name": "내 PC (RTX 5070 Ti Laptop)", "values": [20.74, 19.26], "role": "main"}
+      ],
+      "fmt": ".2f",
+      "source": "내 값: 2026-12-09 직접 실행 (반복 299) · 강사 값: 강의 자료 1-6 의 마지막 반복 화면 (982.1 스텝 → 19.64)"
+    }
+  ]
+}
