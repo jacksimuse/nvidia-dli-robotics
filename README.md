@@ -57,7 +57,8 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | | [15](04-robot-learning/day15-pl2m-reach/) | TF · URDF · actuator · 중력 · PL-2M Reach | 🦾 방향 보상 0 → 64° · 목표 상자 24 mm vs 85 mm | ✅ |
 | [**DLI 5 · 6** · 디지털 트윈](05-digital-twin/) | [16](05-digital-twin/day16-openusd-booth/) | OpenUSD 레이어 · reference · payload · Variant · 익스텐션 | 🏗️ 부스 레이어 파일 넷 (여는 파일 156 B) · 검토 안 | 🔄 |
 | | [17](05-digital-twin/day17-pl2m-mission/) | PL-2M mission · 도킹 · 합성 데이터 YOLO · 그만두기 | | ⏳ |
-| DLI 7 · 8 | 18~30 | 종합 · 인증 | | ⏳ |
+| | [18](05-digital-twin/day18-mobilitygen-motion-data/) | MobilityGen 모션 데이터 · 기록 · 재생 렌더링 · 선별 · 학습 | 🗺️ 데이터셋 v1 69개 · 커버리지 22.7 → 48.2 % · 거리 MAE 2.21 → 0.26 m | ✅ |
+| DLI 7 · 8 | 20~30 | 종합 · 인증 | | ⏳ |
 | [**번외편** · G1 · Pinky Pro](bonus/) | [b01](bonus/bonus01-g1-motion-imitation/) | 모션 모방 · RSI · 걷기 → 이소룡 쿵푸 | 🤸 걷기 2000회 · 쿵푸 3000회 (300회에 11 s 버팀) | ✅ |
 | | [b02](bonus/bonus02-pinky-road-rl/) | 합성 데이터 YOLO 도로 분할 · 도로 시야 주행 | 🛣️ mask mAP50 0.981 · in_lane 0.956 · 가중치 0 · flip 0 비교 | ✅ |
 

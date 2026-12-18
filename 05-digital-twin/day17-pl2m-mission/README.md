@@ -1,6 +1,6 @@
 # Day 17 · PL-2M mission — 보고, 가서, 집어 나른다
 
-[← Day 16](../day16-openusd-booth/README.md) · [DLI 5 · 6 모듈](../README.md) · [전체 로드맵](../../README.md)
+[← Day 16](../day16-openusd-booth/README.md) · [DLI 5 · 6 모듈](../README.md) · [Day 18 →](../day18-mobilitygen-motion-data/README.md) · [전체 로드맵](../../README.md)
 
 > 공식 과정: STEP 6 · 6-1 로봇의 눈에서 행동까지 · 6-2 부스에서 PL-2M 을 ROS 2 로 · 6-3 mission 으로 잇기 (이동 · 도킹 · 팔) · 6-4 머리 카메라로 컵 찾기 · 6-5 찾은 컵 집기 · 6-6 AI 모델 붙이기 · 6-7 실물로 옮길 때 · 6-8 통합 mission · 6-9 정리
 > **오늘의 질문** — Nav2 로 음료대 앞에 도착했는데 손끝이 컵에서 2 cm 만 벗어나도 컵을 밀어 버린다면, 로봇은 마지막 1 m 를 무엇을 보고 가야 할까? 그리고 카메라와 모델이 "컵이 저기 있다"고 할 때, 그 말을 언제 믿고 언제 그만둬야 할까?

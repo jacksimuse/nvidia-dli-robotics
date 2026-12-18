@@ -1,0 +1,110 @@
+{
+  "charts": [
+    {
+      "file": "coverage_by_dataset.svg",
+      "type": "hbar",
+      "title": "고른 기록에 따라 달라진 커버리지 (자유 공간 중 지나간 칸, 0.5 m 칸)",
+      "categories": [
+        "v0 · 33개 (H1 2 · 가속 1 · 순찰 30)",
+        "v0 새 지도 · 32개",
+        "Carter 만 · 31개",
+        "v1 · 69개 (+ 무작위 경로 38)"
+      ],
+      "values": [
+        23.9,
+        24.2,
+        22.7,
+        48.2
+      ],
+      "unit": "%",
+      "highlight": "max",
+      "fmt": "{:.1f}",
+      "source": "2026-12-17 직접 실행 · 실습 l6 선별 결과 (5 초 미만 · 넘어진 기록 제외)"
+    },
+    {
+      "file": "replay_size_by_option.svg",
+      "type": "hbar",
+      "title": "같은 3.6 초 기록 하나를 재생 옵션만 바꿔 렌더링한 크기",
+      "categories": [
+        "간격 40",
+        "간격 10",
+        "간격 40 + rt_subframes 4 · normals · instance id",
+        "간격 1"
+      ],
+      "values": [
+        13,
+        40,
+        354,
+        381
+      ],
+      "unit": "MB",
+      "highlight": "min",
+      "fmt": "{:.0f}",
+      "source": "2026-12-17 직접 실행 · replay_directory.py · 원본 기록 726 스텝 · 5.1 MB · du -sh"
+    },
+    {
+      "file": "dist_mae_v0_v1.svg",
+      "type": "grouped_bar",
+      "title": "앞 장애물 거리 맞히기 — 검증 MAE (낮을수록 좋음)",
+      "categories": [
+        "v0 (20-8 실습)",
+        "v1 (미션 데이터셋)"
+      ],
+      "series": [
+        {
+          "name": "이미지 안 보고 평균만",
+          "values": [
+            2.63,
+            2.21
+          ],
+          "role": "base"
+        },
+        {
+          "name": "작은 CNN (40 에포크)",
+          "values": [
+            1.07,
+            0.26
+          ],
+          "role": "main"
+        }
+      ],
+      "ylabel": "MAE (m)",
+      "fmt": ".2f",
+      "source": "2026-12-17 직접 실행 · l7 --task dist · 마지막 에포크 값을 학습 곡선 그림에서 읽음 (≈)"
+    },
+    {
+      "file": "side_acc_v0_v1.svg",
+      "type": "grouped_bar",
+      "title": "더 트인 쪽(왼 / 오) 맞히기 — 검증 정답률",
+      "categories": [
+        "v0 (20-8 실습)",
+        "v1 (미션 데이터셋)"
+      ],
+      "series": [
+        {
+          "name": "많은 쪽으로만 답함",
+          "values": [
+            79.9,
+            72.4
+          ],
+          "role": "base"
+        },
+        {
+          "name": "작은 CNN (40 에포크)",
+          "values": [
+            94.4,
+            96.5
+          ],
+          "role": "main"
+        }
+      ],
+      "ylabel": "정답률 (%)",
+      "ylim": [
+        50,
+        100
+      ],
+      "fmt": ".1f",
+      "source": "2026-12-17 직접 실행 · l7 --task side · 마지막 에포크 값을 학습 곡선 그림에서 읽음 (≈)"
+    }
+  ]
+}

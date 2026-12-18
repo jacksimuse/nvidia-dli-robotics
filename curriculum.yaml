@@ -191,3 +191,11 @@ days:
     made: MoveIt 설정 빌드까지 · 6-3 ~ 6-8 실습 남음
     requires: [day16]
     status: wip
+  - id: day18
+    module: dli56
+    folder: day18-mobilitygen-motion-data
+    label: MobilityGen 모션 데이터
+    topic: Occupancy Map · H1 키보드 · Carter 순찰 · 재생 렌더링 · 커버리지 선별 · 깊이 정답 CNN
+    made: 데이터셋 v1 69개 · 커버리지 22.7 → 48.2 % · 거리 MAE 2.21 → 약 0.26 m
+    requires: [day17]
+    status: done
