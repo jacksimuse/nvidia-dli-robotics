@@ -199,3 +199,11 @@ days:
     made: 데이터셋 v1 69개 · 커버리지 22.7 → 48.2 % · 거리 MAE 2.21 → 약 0.26 m
     requires: [day17]
     status: done
+  - id: day19
+    module: dli56
+    folder: day19-warehouse-digital-twin
+    label: Kit 앱 창고 디지털트윈
+    topic: USD Explorer 앱 · subLayer · payload · Variant · Measure · Markup · 강체 · 컨베이어 · 마찰
+    made: 통로 2.96 m 통과 · 0.70 m 불가 · 앱 app ready 8.7 → 25.7 s (PhysX) · 장면 검토 요약 스크립트
+    requires: [day18]
+    status: done

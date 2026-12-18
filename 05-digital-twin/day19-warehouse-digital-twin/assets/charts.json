@@ -1,0 +1,63 @@
+{
+  "charts": [
+    {
+      "file": "aisle_measurements.svg",
+      "type": "hbar",
+      "title": "통로 폭 측정 — 지게차 기준 1.8 m (폭 1.2 m + 양옆 0.3 m)",
+      "categories": [
+        "검토 장면 · 사물함 ↔ 팔레트",
+        "후보 A · crate_04 ↔ 선반",
+        "후보 B · crate_03 ↔ 선반"
+      ],
+      "values": [
+        1.21,
+        2.96,
+        0.7
+      ],
+      "unit": "m",
+      "limit": 1.8,
+      "limit_label": "통로 기준",
+      "fmt": "{:.2f}",
+      "source": "2026-12-18 직접 측정 · Review 모드 Measure (Snap To Vertex) · 장면 파일에 저장된 값",
+      "limit_is_min": true
+    },
+    {
+      "file": "app_ready_seconds.svg",
+      "type": "hbar",
+      "title": "USD Explorer 앱이 켜지기까지 (app ready)",
+      "categories": [
+        "첫 실행",
+        "다시 실행 (4번 평균)",
+        "PhysX 를 넣은 뒤"
+      ],
+      "values": [
+        8.7,
+        4.0,
+        25.7
+      ],
+      "unit": "s",
+      "highlight": "min",
+      "fmt": "{:.1f}",
+      "source": "2026-12-18 직접 실행 · Kit 로그의 app ready 시각 (4.18 · 3.95 · 4.01 · 3.93 s 평균)"
+    },
+    {
+      "file": "friction_vs_slope.svg",
+      "type": "hbar",
+      "title": "15° 기울인 팔레트 — 마찰 계수가 tan 15° 보다 작으면 미끄러짐",
+      "categories": [
+        "마찰 0.9 (physics.usda)",
+        "마찰 0.05 (physics.usda)"
+      ],
+      "values": [
+        0.9,
+        0.05
+      ],
+      "unit": "",
+      "limit": 0.268,
+      "limit_label": "미끄러지기 시작 tan 15° ≈",
+      "fmt": "{:.2f}",
+      "source": "마찰 값은 2026-12-18 직접 만든 physics.usda 설정 · 한계 0.268 은 계산값 (가정 · 측정 아님)",
+      "limit_is_min": true
+    }
+  ]
+}

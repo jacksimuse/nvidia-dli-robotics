@@ -37,6 +37,7 @@
 <path d="M736.8,640.8 Q654.3,649.4 488.4,503.3" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M488.4,503.3 Q504.5,516.1 513.7,579.9" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M513.7,579.9 Q485.5,572.0 442.1,639.7" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M442.1,639.7 Q481.1,630.9 503.0,723.6" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <circle cx="343.2" cy="576.8" r="34" fill="#0f172a" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="343.2" y="581.8" text-anchor="middle" font-size="13" fill="#f472b6">예정</text>
 <text x="343.2" y="632.8" text-anchor="middle" font-size="13" fill="#94a3b8">종합 · 인증</text>
@@ -158,11 +159,17 @@
 <text x="442.1" y="645.7" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">18</text>
 <text x="408.6" y="637.7" text-anchor="end" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">MobilityGen 모션 데이터</text>
 </g>
+<g >
+<title>Day 19 · Kit 앱 창고 디지털트윈</title>
+<circle class="dot" cx="503.0" cy="723.6" r="24" fill="#60a5fa"/>
+<text x="503.0" y="729.6" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">19</text>
+<text x="536.5" y="735.5" text-anchor="start" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">Kit 앱 창고 디지털트윈</text>
+</g>
 <g font-size="12" fill="#94a3b8">
 <circle cx="38" cy="708" r="8" fill="#e2e8f0"/><text x="54" y="712">완료</text>
 <circle cx="38" cy="732" r="8" fill="#e2e8f0" fill-opacity=".28" stroke="#e2e8f0" stroke-width="2"/><path d="M38,724 A8,8 0 0 1 38,740 Z" fill="#e2e8f0"/><text x="54" y="736">일부 실습 남음</text>
 <circle cx="38" cy="756" r="8" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="54" y="760">예정</text>
 <circle cx="38" cy="780" r="7" fill="none" stroke="#e2e8f0"/><circle cx="38" cy="780" r="10" fill="none" stroke="#e2e8f0"/><text x="54" y="784">통합 미션</text>
 </g>
-<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">13 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
+<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">14 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
 </svg>

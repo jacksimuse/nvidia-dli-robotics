@@ -15,6 +15,7 @@ charts.json 형식 (차트 하나 = 항목 하나):
     {"type": "hbar", ..., "highlight": "min" | "max" | "none"}   # 초록 강조 막대 (기본 min)
      "ylim": [0, 1], "fmt": ".2f", "source": "출처 한 줄"},   # fmt = 막대 값 표시 형식 (기본 .2f)
     {"type": "hbar", "categories": [...], "values": [...], "limit": 33.3, "limit_label": "...", "unit": "ms"},
+    #   "limit_is_min": true → 한계보다 작은 막대를 경고(주황), 나머지를 초록으로 (통로 폭처럼 모자라면 안 되는 값)
     {"type": "line", "x": [...], "series": [...], "xlabel": "...", "ylabel": "...", "invert_x": true}
   ]}
 
@@ -134,7 +135,11 @@ def hbar(spec, base, out):
     fig, ax = plt.subplots(figsize=(7.2, 0.55 * len(cats) + 1.2))
     hl = spec.get("highlight", "min")          # min · max · none — 초록으로 강조할 막대
     best = {"min": min(vals), "max": max(vals)}.get(hl)
-    colors = [C_WARN if (limit and v > limit) else (C_MAIN if v == best else C_BASE) for v in vals]
+    floor = spec.get("limit_is_min", False)    # True: 한계보다 작으면 경고 (통로 폭 · 마찰처럼 모자라면 안 되는 값)
+    if floor:
+        colors = [C_WARN if v < limit else C_MAIN for v in vals]
+    else:
+        colors = [C_WARN if (limit and v > limit) else (C_MAIN if v == best else C_BASE) for v in vals]
     ys = range(len(cats))[::-1]
     ax.barh(list(ys), vals, color=colors, height=0.6, zorder=2)
     for y, v in zip(ys, vals):
@@ -142,8 +147,10 @@ def hbar(spec, base, out):
     ax.set_yticks(list(ys), cats)
     if limit:
         ax.axvline(limit, color=C_WARN, ls="--", lw=1.2, zorder=3)
-        ax.text(limit, len(cats) - 0.45, f" {spec.get('limit_label', '한계')} {limit:g} {unit}", color=C_WARN,
-                fontsize=9, va="bottom")
+        if floor:   # 아래쪽 빈자리에 표시 (제목 · 눈금과 겹치지 않게)
+            ax.set_ylim(-1.0, len(cats) - 0.5)
+        ax.text(limit, -0.7 if floor else len(cats) - 0.45, f" {spec.get('limit_label', '한계')} {limit:g} {unit}",
+                color=C_WARN, fontsize=9, va="center" if floor else "bottom")
     ax.set_xlim(0, max(vals + ([limit] if limit else [])) * 1.22)
     ax.xaxis.grid(True, color=C_GRID, zorder=0)
     if "," in spec.get("fmt", ""):
