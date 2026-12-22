@@ -215,3 +215,11 @@ days:
     made: 6단 더미 2개 낙하 시험 · 주행 기록 78개로 자리 세 곳 간섭 계산 · 22-7 앱 미션 남음
     requires: [day19]
     status: wip
+  - id: day21
+    module: dli56
+    folder: day21-synthetic-data-duck
+    label: 오리 로봇 합성 데이터
+    topic: URDF · 머리 카메라 · 시맨틱 레이블 · 무작위화 · seed · COCO · 분포 점검 · 배치 단위 나누기
+    made: 먼 공 9 → 80개 · 벽 너머 공 33개 발견 · 배치 누수 24 → 0
+    requires: [day20]
+    status: done

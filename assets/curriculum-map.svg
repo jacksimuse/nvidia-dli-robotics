@@ -39,6 +39,7 @@
 <path d="M513.7,579.9 Q485.5,572.0 442.1,639.7" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M442.1,639.7 Q481.1,630.9 503.0,723.6" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <path d="M503.0,723.6 Q468.3,688.7 410.8,780.7" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
+<path d="M410.8,780.7 Q461.9,747.5 487.4,866.9" fill="none" stroke="#e2e8f0" stroke-opacity="0.55" stroke-width="2"/>
 <circle cx="343.2" cy="576.8" r="34" fill="#0f172a" stroke="#f472b6" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="343.2" y="581.8" text-anchor="middle" font-size="13" fill="#f472b6">예정</text>
 <text x="343.2" y="632.8" text-anchor="middle" font-size="13" fill="#94a3b8">종합 · 인증</text>
@@ -173,11 +174,17 @@
 <text x="410.8" y="786.7" text-anchor="middle" font-size="16" font-weight="700" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="3">20</text>
 <text x="377.4" y="778.7" text-anchor="end" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">창고 검토 익스텐션</text>
 </g>
+<g >
+<title>Day 21 · 오리 로봇 합성 데이터</title>
+<circle class="dot" cx="487.4" cy="866.9" r="24" fill="#60a5fa"/>
+<text x="487.4" y="872.9" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">21</text>
+<text x="520.8" y="878.8" text-anchor="start" font-size="13" fill="#e2e8f0" paint-order="stroke" stroke="#0f172a" stroke-width="4">오리 로봇 합성 데이터</text>
+</g>
 <g font-size="12" fill="#94a3b8">
 <circle cx="38" cy="708" r="8" fill="#e2e8f0"/><text x="54" y="712">완료</text>
 <circle cx="38" cy="732" r="8" fill="#e2e8f0" fill-opacity=".28" stroke="#e2e8f0" stroke-width="2"/><path d="M38,724 A8,8 0 0 1 38,740 Z" fill="#e2e8f0"/><text x="54" y="736">일부 실습 남음</text>
 <circle cx="38" cy="756" r="8" fill="none" stroke="#e2e8f0" stroke-dasharray="3 3"/><text x="54" y="760">예정</text>
 <circle cx="38" cy="780" r="7" fill="none" stroke="#e2e8f0"/><circle cx="38" cy="780" r="10" fill="none" stroke="#e2e8f0"/><text x="54" y="784">통합 미션</text>
 </g>
-<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">14 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
+<text x="1012" y="772" text-anchor="end" font-size="12" fill="#94a3b8">15 / 30 일차 · 선은 먼저 들으면 좋은 일차를 잇습니다</text>
 </svg>

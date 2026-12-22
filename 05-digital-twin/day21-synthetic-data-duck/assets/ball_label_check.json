@@ -1,0 +1,48 @@
+[
+ {
+  "name": "seeded_100",
+  "방 안": {
+   "drawn": 115,
+   "labelled": 112
+  },
+  "벽 앞": {
+   "drawn": 0,
+   "labelled": 0
+  },
+  "벽 너머": {
+   "drawn": 0,
+   "labelled": 0
+  },
+  "2 m 미만": {
+   "drawn": 106,
+   "labelled": 103
+  },
+  "2 m 이상": {
+   "drawn": 9,
+   "labelled": 9
+  }
+ },
+ {
+  "name": "far_ball",
+  "방 안": {
+   "drawn": 69,
+   "labelled": 63
+  },
+  "벽 앞": {
+   "drawn": 13,
+   "labelled": 8
+  },
+  "벽 너머": {
+   "drawn": 33,
+   "labelled": 0
+  },
+  "2 m 미만": {
+   "drawn": 0,
+   "labelled": 0
+  },
+  "2 m 이상": {
+   "drawn": 115,
+   "labelled": 71
+  }
+ }
+]

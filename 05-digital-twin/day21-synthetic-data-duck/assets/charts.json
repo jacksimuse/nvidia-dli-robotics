@@ -1,0 +1,41 @@
+{
+  "charts": [
+    {
+      "file": "ball_distance_labels.svg",
+      "type": "grouped_bar",
+      "title": "먼 공(2 ~ 3 m) — 뽑은 수와 실제 레이블 수",
+      "categories": ["seeded_100", "far_ball", "합친 200장"],
+      "series": [
+        {"name": "뽑힌 공", "values": [9, 115, 124], "role": "base"},
+        {"name": "레이블이 생긴 공", "values": [9, 71, 80], "role": "main"}
+      ],
+      "ylim": [0, 140],
+      "fmt": ".0f",
+      "source": "2026-12-22 직접 실행 · code/ball_label_check.py · COCO 변환에서 작은 상자를 빼기 전"
+    },
+    {
+      "file": "far_ball_missing.svg",
+      "type": "hbar",
+      "title": "far_ball 에서 레이블이 없는 공 44개는 어디에 있었나",
+      "categories": ["벽 너머 (3.0 m 밖)", "벽 앞 (2.4 ~ 3.0 m)", "방 안 (2.4 m 안)"],
+      "values": [33, 5, 6],
+      "unit": "개",
+      "highlight": "none",
+      "fmt": "{:.0f}",
+      "source": "2026-12-22 직접 실행 · code/ball_label_check.py · 뽑힌 공 115개 중"
+    },
+    {
+      "file": "ball_size_bins.svg",
+      "type": "grouped_bar",
+      "title": "공 상자 크기 분포 — 작은 공 구간이 채워짐",
+      "categories": ["< 16 px", "16 ~ 32", "32 ~ 64", "≥ 64"],
+      "series": [
+        {"name": "처음 100장 (109개)", "values": [5, 26, 38, 40], "role": "base"},
+        {"name": "먼 공을 더한 200장 (178개)", "values": [35, 63, 40, 40], "role": "main"}
+      ],
+      "ylim": [0, 75],
+      "fmt": ".0f",
+      "source": "2026-12-22 직접 실행 · 분포 점검 결과 · COCO 상자 수"
+    }
+  ]
+}
