@@ -268,3 +268,7 @@ flowchart TB
 | Kinematic · Surface Velocity | 물리에 밀리지 않는 강체 · 표면에 닿은 물체에만 주는 속도 (컨베이어 벨트) | 19 |
 | 충돌 모양 근사 (approximation) | Convex Hull · Bounding Cube 처럼 실제 모양을 단순하게 바꿔 계산을 줄임 | 19 |
 | 미끄러짐 조건 $\mu < \tan\theta$ | 경사 $\theta$ 위의 물체는 마찰 계수가 $\tan\theta$ 보다 작으면 미끄러짐 (15° → 0.268) | 19 |
+| 수명주기 · 핫 리로드 (Hot Reload) | 익스텐션이 켜지고 꺼지는 과정 · 저장하면 앱을 끄지 않고 다시 불러옴. 켜질 때 만든 메뉴 · 창은 꺼질 때 지워야 함 | 20 |
+| Commands 창 · `CreatePayloadCommand` | 손으로 한 동작을 파이썬 명령으로 보여 주는 창 · 에셋을 payload 로 놓는 명령 | 20 |
+| `next_update_async` | 앱을 멈추지 않고 한 프레임씩 기다림. `time.sleep` 은 물리까지 멈춤 | 20 |
+| 경로 간섭 (clearance) | 놓을 물건과 로봇이 다닌 길 사이의 최소 거리. 로봇 중심 기준이면 반폭을 따로 고려 | 20 |

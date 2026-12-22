@@ -207,3 +207,11 @@ days:
     made: 통로 2.96 m 통과 · 0.70 m 불가 · 앱 app ready 8.7 → 25.7 s (PhysX) · 장면 검토 요약 스크립트
     requires: [day18]
     status: done
+  - id: day20
+    module: dli56
+    folder: day20-warehouse-review-extension
+    label: 창고 검토 익스텐션
+    topic: 익스텐션 수명주기 · 핫 리로드 · Commands 창 · 버튼 도구 · 낙하 시험 · 로봇 경로 간섭
+    made: 6단 더미 2개 낙하 시험 · 주행 기록 78개로 자리 세 곳 간섭 계산 · 22-7 앱 미션 남음
+    requires: [day19]
+    status: wip
