@@ -1,6 +1,6 @@
 # Day 09 · ROS 2 센서 · 조종 — Nova Carter 라이다 · RViz · 텔레옵
 
-[← 전체 로드맵](../../README.md)
+[← Day 08](../../02-sil-hil/day08-kit-app-streaming/README.md) · [DLI 3 모듈](../README.md) · [Day 10 →](../day10-nav2-sil-testing/README.md) · [전체 로드맵](../../README.md)
 
 > 🔄 수업 노트는 아직 정리 전입니다. 지금은 실습 중 겪은 문제와 자습만 있습니다.
 

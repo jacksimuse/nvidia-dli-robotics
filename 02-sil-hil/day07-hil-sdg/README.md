@@ -1,6 +1,6 @@
 # Day 07 · HIL 과 합성 데이터(SDG) — 인식 모델을 옮기고, 만들고, 검증하기
 
-[← Day 06](../day06-isaac-ros-segmentation/README.md) · [DLI 2 모듈](../README.md) · [전체 로드맵](../../README.md)
+[← Day 06](../day06-isaac-ros-segmentation/README.md) · [DLI 2 모듈](../README.md) · [Day 08 →](../day08-kit-app-streaming/README.md) · [전체 로드맵](../../README.md)
 
 > **공식 과정** HIL 과정(S-OV-32) L3~L4 · 합성 데이터 생성 과정(S-OV-30) L1~L5
 > **오늘의 질문** 인식 소프트웨어를 로봇 컴퓨터로 옮겨도 버티나? 그 인식 모델을 학습시킬 데이터는 시뮬레이터로 만들 수 있나?

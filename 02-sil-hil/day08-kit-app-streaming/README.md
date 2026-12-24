@@ -1,6 +1,6 @@
 # Day 08 · Kit App Streaming — 디지털 트윈 앱을 브라우저로 보내기
 
-[← Day 07](../day07-hil-sdg/README.md) · [DLI 2 모듈](../README.md) · [전체 로드맵](../../README.md)
+[← Day 07](../day07-hil-sdg/README.md) · [DLI 2 모듈](../README.md) · [Day 09 →](../../03-sim-interfaces/day09-ros2-sensors-teleop/README.md) · [전체 로드맵](../../README.md)
 
 > **공식 과정** Kit App Streaming (S-OV-43, 1.5시간) · DLI 2 리뷰 · 미션
 > **오늘의 질문** RTX GPU 가 없는 노트북 · 태블릿에서도 디지털 트윈을 보고 조작하게 하려면? 웹 페이지의 버튼 · 센서 값이 3D 장면을 어떻게 움직이나?

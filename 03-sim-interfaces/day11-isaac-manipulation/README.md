@@ -1,6 +1,6 @@
 # Day 11 · Isaac for Manipulation — Grasp Editor · RT-DETR · cuMotion
 
-[← Day 10](../day10-nav2-sil-testing/README.md) · [DLI 3 모듈](../README.md) · [전체 로드맵](../../README.md)
+[← Day 10](../day10-nav2-sil-testing/README.md) · [DLI 3 모듈](../README.md) · [Day 12 →](../../04-robot-learning/day12-isaac-lab-rl/README.md) · [전체 로드맵](../../README.md)
 
 > 공식 과정: 15-1 Isaac for Manipulation 구조 · 15-2 Grasp Editor 잡기 자세(M1) · 15-3 RT-DETR 물체 검출(CPU vs GPU) · 15-4 정답 자세 + cuMotion Pick and Place(M2) · 15-5 내 PC 측정값 · 미션
 > **오늘의 질문** — 카메라 검출(RT-DETR)부터 잡기 자세(Grasp Editor), GPU 충돌 회피 경로 계획(cuMotion)까지, 로봇팔 Pick and Place 파이프라인을 단일 GPU(12 GB)에서 어떻게 나누어 검증하고 가속할 수 있을까?
