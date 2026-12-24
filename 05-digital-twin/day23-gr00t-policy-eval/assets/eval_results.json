@@ -1,0 +1,875 @@
+{
+ "기본": {
+  "n": 10,
+  "success": 3,
+  "rate": 30.0,
+  "ci95": [
+   10.8,
+   60.3
+  ],
+  "kinds": {
+   "성공": 3,
+   "놓친 채 끝": 3,
+   "잡은 채 끝": 4,
+   "못 잡음": 0
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 5,
+    "racks": 1,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 5,
+    "success": true,
+    "grasps": 4,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 6,
+    "success": false,
+    "grasps": 3,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 5,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 8,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 9,
+    "success": true,
+    "grasps": 4,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 10,
+    "success": false,
+    "grasps": 5,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   }
+  ]
+ },
+ "모두": {
+  "n": 10,
+  "success": 2,
+  "rate": 20.0,
+  "ci95": [
+   5.7,
+   51.0
+  ],
+  "kinds": {
+   "성공": 2,
+   "놓친 채 끝": 4,
+   "잡은 채 끝": 3,
+   "못 잡음": 1
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": false,
+    "grasps": 3,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 2,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 4,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 6,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 8,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 10,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   }
+  ]
+ },
+ "조명만": {
+  "n": 10,
+  "success": 6,
+  "rate": 60.0,
+  "ci95": [
+   31.3,
+   83.2
+  ],
+  "kinds": {
+   "성공": 6,
+   "놓친 채 끝": 2,
+   "잡은 채 끝": 1,
+   "못 잡음": 1
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 2,
+    "success": true,
+    "grasps": 4,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 3,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 4,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 6,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 7,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 8,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 10,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   }
+  ]
+ },
+ "색만": {
+  "n": 10,
+  "success": 2,
+  "rate": 20.0,
+  "ci95": [
+   5.7,
+   51.0
+  ],
+  "kinds": {
+   "성공": 2,
+   "놓친 채 끝": 3,
+   "잡은 채 끝": 1,
+   "못 잡음": 4
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 5,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 6,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 8,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 10,
+    "success": false,
+    "grasps": 4,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   }
+  ]
+ },
+ "매트만": {
+  "n": 10,
+  "success": 3,
+  "rate": 30.0,
+  "ci95": [
+   10.8,
+   60.3
+  ],
+  "kinds": {
+   "성공": 3,
+   "놓친 채 끝": 1,
+   "잡은 채 끝": 2,
+   "못 잡음": 4
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 6,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 8,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 3,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 10,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   }
+  ]
+ },
+ "모두끔": {
+  "n": 10,
+  "success": 2,
+  "rate": 20.0,
+  "ci95": [
+   5.7,
+   51.0
+  ],
+  "kinds": {
+   "성공": 2,
+   "놓친 채 끝": 4,
+   "잡은 채 끝": 0,
+   "못 잡음": 4
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 10,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 6,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 8,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 10,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   }
+  ]
+ },
+ "조명만_주황": {
+  "n": 10,
+  "success": 4,
+  "rate": 40.0,
+  "ci95": [
+   16.8,
+   68.7
+  ],
+  "kinds": {
+   "성공": 4,
+   "놓친 채 끝": 3,
+   "잡은 채 끝": 1,
+   "못 잡음": 2
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": false,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 2,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 4,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 5,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 6,
+    "success": false,
+    "grasps": 2,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 7,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 8,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 10,
+    "success": true,
+    "grasps": 4,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   }
+  ]
+ },
+ "매트만_주황": {
+  "n": 10,
+  "success": 6,
+  "rate": 60.0,
+  "ci95": [
+   31.3,
+   83.2
+  ],
+  "kinds": {
+   "성공": 6,
+   "놓친 채 끝": 1,
+   "잡은 채 끝": 3,
+   "못 잡음": 0
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 1,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 3,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 3,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 5,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 6,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   },
+   {
+    "ep": 7,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 8,
+    "success": false,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 9,
+    "success": false,
+    "grasps": 4,
+    "racks": 0,
+    "last": "GRASP",
+    "kind": "잡은 채 끝"
+   },
+   {
+    "ep": 10,
+    "success": true,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   }
+  ]
+ },
+ "모두끔_주황": {
+  "n": 10,
+  "success": 6,
+  "rate": 60.0,
+  "ci95": [
+   31.3,
+   83.2
+  ],
+  "kinds": {
+   "성공": 6,
+   "놓친 채 끝": 2,
+   "잡은 채 끝": 0,
+   "못 잡음": 2
+  },
+  "episodes": [
+   {
+    "ep": 1,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 2,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 3,
+    "success": false,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 4,
+    "success": false,
+    "grasps": 2,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "놓친 채 끝"
+   },
+   {
+    "ep": 5,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 6,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 7,
+    "success": false,
+    "grasps": 0,
+    "racks": 0,
+    "last": null,
+    "kind": "못 잡음"
+   },
+   {
+    "ep": 8,
+    "success": true,
+    "grasps": 4,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 9,
+    "success": true,
+    "grasps": 3,
+    "racks": 1,
+    "last": "RELEASE",
+    "kind": "성공"
+   },
+   {
+    "ep": 10,
+    "success": true,
+    "grasps": 1,
+    "racks": 1,
+    "last": "RACK",
+    "kind": "성공"
+   }
+  ]
+ }
+}

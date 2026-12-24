@@ -1,0 +1,28 @@
+{
+  "charts": [
+    {
+      "file": "one_condition_at_a_time.svg",
+      "type": "hbar",
+      "title": "조건을 하나씩 바꾼 성공률 — 로봇을 주황으로 고정한 비교",
+      "categories": ["모두 끔 (기준)", "매트 각도만", "하늘 조명만", "로봇 색만", "세 조건 모두"],
+      "values": [60, 60, 40, 20, 20],
+      "unit": "%",
+      "highlight": "none",
+      "fmt": "{:.0f}",
+      "source": "2026-12-24 직접 실행 · 조건마다 10회 · 10회라서 95 % 구간의 폭이 45 ~ 52 %p 로 넓음"
+    },
+    {
+      "file": "none_vs_orange.svg",
+      "type": "grouped_bar",
+      "title": "색 이벤트를 None 으로 껐을 때와 주황으로 고정했을 때",
+      "categories": ["하늘 조명만", "매트 각도만", "모두 끔"],
+      "series": [
+        {"name": "None 으로 끔 (노란 로봇)", "values": [60, 30, 20], "role": "base"},
+        {"name": "주황으로 고정", "values": [40, 60, 60], "role": "main"}
+      ],
+      "ylim": [0, 100],
+      "fmt": ".0f",
+      "source": "2026-12-24 직접 실행 · 조건마다 10회 · 성공률 %"
+    }
+  ]
+}

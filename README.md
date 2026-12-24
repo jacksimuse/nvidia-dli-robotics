@@ -61,6 +61,7 @@ ROS 2 로 가속하고 → 디지털 트윈으로 묶은 뒤 → 종합 · 인�
 | | [19](05-digital-twin/day19-warehouse-digital-twin/) | Kit 앱으로 창고 디지털트윈 · 검토 도구 · 물리 | 🏭 통로 후보 2.96 m 통과 · 0.70 m 불가 · 마찰 0.9 / 0.05 | ✅ |
 | | [20](05-digital-twin/day20-warehouse-review-extension/) | Kit 익스텐션으로 창고 검토 도구 · 낙하 시험 · 경로 간섭 | 🧰 6단 더미 2개 · 안 무너져도 기록 78개 중 9개와 겹침 | 🔄 |
 | | [21](05-digital-twin/day21-synthetic-data-duck/) | 오리 로봇 카메라 · 합성 데이터 · 무작위화 · 분포 점검 | 🦆 먼 공 9 → 80개 · 배치 누수 24 → 0 | ✅ |
+| | [23](05-digital-twin/day23-gr00t-policy-eval/) | GR00T N1.6 정책 평가 · 성공률 · 조건별 비교 | 🧪 비교 기준 오류 발견 20 → 60 % · 로봇 색만 바꾸면 20 % | ✅ |
 | DLI 7 · 8 | 22~30 | 종합 · 인증 | | ⏳ |
 | [**번외편** · G1 · Pinky Pro](bonus/) | [b01](bonus/bonus01-g1-motion-imitation/) | 모션 모방 · RSI · 걷기 → 이소룡 쿵푸 | 🤸 걷기 2000회 · 쿵푸 3000회 (300회에 11 s 버팀) | ✅ |
 | | [b02](bonus/bonus02-pinky-road-rl/) | 합성 데이터 YOLO 도로 분할 · 도로 시야 주행 | 🛣️ mask mAP50 0.981 · in_lane 0.956 · 가중치 0 · flip 0 비교 | ✅ |

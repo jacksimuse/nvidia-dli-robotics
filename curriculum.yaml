@@ -223,3 +223,11 @@ days:
     made: 먼 공 9 → 80개 · 벽 너머 공 33개 발견 · 배치 누수 24 → 0
     requires: [day20]
     status: done
+  - id: day23
+    module: dli56
+    folder: day23-gr00t-policy-eval
+    label: GR00T 정책 평가
+    topic: VLA · 모방 학습 · 정책 서버 · 성공률 구간 · 실패 분류 · 조건 하나씩 비교
+    made: 비교 기준의 노란 로봇 발견 20 → 60 % · 로봇 색만 바꾸면 20 % · 10회씩 9조건
+    requires: [day21]
+    status: done
