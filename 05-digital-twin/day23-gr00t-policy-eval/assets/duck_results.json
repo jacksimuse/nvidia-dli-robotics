@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-24",
+ "command_m_s": 0.3,
+ "goal_m": 1.5,
+ "time_limit_s": 20,
+ "bump_cm": {
+  "0": [
+   {
+    "result": "성공",
+    "seconds": 10.5,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.5,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.3,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.3,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.4,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.3,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.5,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.4,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.3,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 10.3,
+    "distance_m": 1.5
+   }
+  ],
+  "0.5": [
+   {
+    "result": "성공",
+    "seconds": 16.1,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 16.5,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 15.6,
+    "distance_m": 1.5
+   },
+   {
+    "result": "시간 초과",
+    "seconds": 20.0,
+    "distance_m": 1.07
+   },
+   {
+    "result": "시간 초과",
+    "seconds": 20.0,
+    "distance_m": 1.06
+   },
+   {
+    "result": "성공",
+    "seconds": 16.1,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 19.2,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 14.3,
+    "distance_m": 1.5
+   },
+   {
+    "result": "성공",
+    "seconds": 15.0,
+    "distance_m": 1.5
+   },
+   {
+    "result": "시간 초과",
+    "seconds": 20.0,
+    "distance_m": 0.77
+   }
+  ],
+  "1.5": [
+   {
+    "result": "넘어짐",
+    "seconds": 10.8,
+    "distance_m": 0.52
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 7.9,
+    "distance_m": 0.87
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 9.0,
+    "distance_m": 0.55
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 8.6,
+    "distance_m": 0.69
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 19.9,
+    "distance_m": 1.1
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 13.1,
+    "distance_m": 0.72
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 7.8,
+    "distance_m": 0.33
+   },
+   {
+    "result": "시간 초과",
+    "seconds": 20.0,
+    "distance_m": 1.06
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 12.5,
+    "distance_m": 1.05
+   },
+   {
+    "result": "넘어짐",
+    "seconds": 9.0,
+    "distance_m": 0.52
+   }
+  ]
+ }
+}
