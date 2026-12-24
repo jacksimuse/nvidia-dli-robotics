@@ -1,0 +1,52 @@
+{
+  "charts": [
+    {
+      "file": "golf_contrast.svg",
+      "type": "hbar",
+      "title": "골프공이 배경과 구별되는 정도 (Lab 색 거리, 클수록 잘 보임)",
+      "categories": [
+        "렌더링 (원본)",
+        "골프공을 안 적음",
+        "골프공을 적음",
+        "밤",
+        "나무 바닥"
+      ],
+      "values": [
+        30.7,
+        11.5,
+        21.2,
+        8.5,
+        30.9
+      ],
+      "unit": "",
+      "highlight": "none",
+      "fmt": "{:.1f}",
+      "source": "직접 측정 · code/check_restyle.py · 골프공이 크게 잘리지 않은 28장의 중앙값"
+    },
+    {
+      "file": "edge_match.svg",
+      "type": "hbar",
+      "title": "원본 윤곽선과의 일치 — 0.5 만 무너진다",
+      "categories": [
+        "환경 1 · 부엌",
+        "환경 2 · 욕조",
+        "환경 3 · 도서관",
+        "control_guidance 0.5",
+        "1.5 (기본)",
+        "2.5"
+      ],
+      "values": [
+        97.3,
+        97.2,
+        97.1,
+        26.2,
+        97.0,
+        97.5
+      ],
+      "unit": "%",
+      "highlight": "none",
+      "fmt": "{:.1f}",
+      "source": "직접 측정 · code/check_restyle.py · 로봇팔 영상 121장 가운데 25장 · 좌우로 뒤집은 비교는 20 ~ 36 %"
+    }
+  ]
+}

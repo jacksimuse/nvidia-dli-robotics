@@ -1,6 +1,6 @@
 # Day 21 · 오리 로봇의 눈으로 합성 데이터 — 만들고, 세고, 채운다
 
-[← Day 20](../day20-warehouse-review-extension/README.md) · [DLI 5 · 6 모듈](../README.md) · [Day 23 →](../day23-gr00t-policy-eval/README.md) · [전체 로드맵](../../README.md)
+[← Day 20](../day20-warehouse-review-extension/README.md) · [DLI 5 · 6 모듈](../README.md) · [Day 22 →](../day22-cosmos-restyle/README.md) · [전체 로드맵](../../README.md)
 
 > 공식 과정: Day 23 · 23-1 합성 데이터와 정답 레이블 · 23-2 오리 로봇을 URDF 에서 가져오기 · 23-3 로봇 카메라로 첫 데이터셋 · 23-4 무작위화 · 23-5 분포 점검과 학습 · 검증 나누기 · 23-6 미션 부족한 구간 채우기 · 23-7 정리
 > **오늘의 질문** — 키 20 cm 인 오리 로봇이 방 건너편 공을 못 찾는다. 이미지를 더 만들면 될까? 무엇이 모자란지, 그리고 정말 채워졌는지는 무엇을 세어야 알 수 있을까?
